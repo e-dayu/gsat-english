@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfaf7">
+<title>Day15 批改｜骨架寫對了，再把小錯抓乾淨</title>
+<style>
+:root{--ink:#1b2733;--muted:#566473;--blue:#0f5f8c;--blue-light:#e6f2f9;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--red:#c81e2d;--red-bg:#fdf1f1;--del:#7b8794;--warn:#fff3d6;--good:#0e7a55;--good-bg:#eaf7f1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.85}
+button,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 90px}
+a{color:var(--blue)}
+a.back{font-size:16px;text-decoration:none}
+.course-id{font-weight:800;letter-spacing:.08em;color:var(--blue);font-size:13.5px;margin-top:12px}
+h1{font-size:26px;line-height:1.4;margin:4px 0 8px}
+.sub{color:var(--muted);font-size:17px;margin:4px 0 14px}
+.step{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.06em;margin-top:40px}
+h2{font-size:22px;line-height:1.45;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(27,39,51,.04)}
+.goal{background:var(--blue-light);border-color:#c3deee}
+.praise{background:var(--good-bg);border-color:#c4e6d6}
+.praise li{margin-bottom:8px}
+ul{padding-left:22px;margin:6px 0}
+.tip{background:var(--warn);border-left:5px solid #e0a43a;border-radius:10px;padding:10px 13px;font-size:17.5px;margin:12px 0}
+.en{font-family:"Helvetica Neue",Arial,system-ui,sans-serif;font-size:20px;line-height:1.75;letter-spacing:.005em;color:var(--ink)}
+.fix{color:var(--red);font-weight:400}
+del{color:var(--del);text-decoration-thickness:1.5px}
+.must{color:var(--red);font-weight:700}
+.must u{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:4px}
+.zh{font-size:16.5px;color:var(--muted)}
+.n{display:inline-block;font-size:13.5px;font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:2px}
+.fixed{margin-top:10px;padding:10px 12px;background:var(--red-bg);border-radius:12px}
+.okbox{margin-top:10px;padding:10px 12px;background:var(--good-bg);border-radius:12px}
+.note{font-size:17px;line-height:1.8;color:#2a3a49;margin-top:10px}
+.note .en{font-size:18px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:first-child{padding-top:0}.q:last-child{border-bottom:0;padding-bottom:0}
+.show{display:block;margin-top:10px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:9px 18px;font-size:17px;font-weight:700;min-height:44px}
+.ans{display:none;margin-top:10px;background:var(--red-bg);border-radius:12px;padding:11px 13px}
+.ans.open{display:block}
+.why{color:#2a3a49;font-size:16.5px;display:block;margin-top:4px;line-height:1.7}
+.pt{display:inline-block;font-size:13.5px;font-weight:700;color:var(--blue);background:var(--blue-light);border-radius:999px;padding:2px 11px;margin-bottom:6px}
+textarea{width:100%;border:1.5px solid #a9bac7;border-radius:12px;padding:12px;font-size:19px;line-height:1.7;font-family:"Helvetica Neue",Arial,system-ui,sans-serif;color:var(--ink);background:#fff;resize:vertical;margin-top:8px}
+textarea:focus{outline:3px solid #0f5f8c33;border-color:var(--blue)}
+.zhta{font-family:inherit;font-size:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:12px 20px;font-size:18px;min-height:48px}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.msg{font-size:16px;color:var(--good);min-height:1.7em;margin-top:6px}
+.foot{font-size:15px;color:var(--muted);margin-top:30px;text-align:center}
+.tapline{line-height:2.4}
+.w{display:inline-block;padding:1px 5px;margin:0 1px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.w.on{border-color:var(--red);background:var(--red-bg)}
+.tapline.done .w{cursor:default}
+.w.hit{border-color:var(--good);background:var(--good-bg);font-weight:700}
+.w.missed{border:2px dashed var(--good);font-weight:700}
+.w.bad{background:#e9edf1;color:var(--del)}
+.res{font-size:16.5px;margin-top:8px;color:#2a3a49}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-height:44px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;padding:6px 12px;font-family:"Helvetica Neue",Arial,system-ui,sans-serif;font-size:18px;text-align:left}
+.chip.on{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.chip.miss{background:#e9edf1;color:var(--del);text-decoration:line-through}
+.mine{background:#f3f1ec;border-radius:10px;padding:8px 10px;margin-top:6px}
+.fxres{font-size:16px;margin-top:6px}
+.fxres.good{color:var(--good);font-weight:700}
+.pics{display:flex;gap:8px;margin-top:8px}
+.pics figure{flex:1;margin:0}
+.pics img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.pics figcaption{font-size:14.5px;color:var(--muted);text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.two>div{border-radius:12px;padding:10px 12px;background:var(--blue-light)}
+.two b{display:block;font-size:16px;color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← 回課程首頁</a>
+<div class="course-id">GSAT ENGLISH · DAY 15 · 批改 · 約 12 分鐘</div>
+<h1>骨架寫對了，<br>再把小錯抓乾淨</h1>
+<p class="sub">這一頁是 Day15 第一段和翻譯的批改。沒有新題目，只改你自己寫的句子。</p>
+
+<div class="card goal">
+<b>今天的路線</b>（每一段都會自動儲存）<br>
+① 你進步的地方 → ② 自己抓 5 個小錯 → ③ Although 和 Despite → ④ 只寫看得到的 → ⑤ 改寫三句 → ⑥ 翻譯
+</div>
+
+<div class="step">01 / 1 分鐘 / 看</div>
+<h2>一、這一次進步的地方</h2>
+<div class="card praise"><ul>
+<li><b>第 ③ 句寫對了。</b><span class="en">the right-hand picture shows a man choosing his food</span>。前兩課你都寫成 <span class="en">shows … are V-ing</span>，這次沒有錯。</li>
+<li><b>四句骨架都在，順序也對。</b>上一課不見的開頭句回來了。</li>
+<li><b>變快了。</b>上一課 15 分鐘寫 64 字，這次 9 分鐘寫 76 字。</li>
+<li><b>兩題改寫其實都改對了。</b>改寫 1 你後來改成 <span class="en">shows some students helping</span>，只是改完沒有再按一次。改寫 2 系統只認有逗號的寫法，是系統太嚴格。寫 <span class="en">…the floor, and another…</span> 會更好。</li>
+</ul></div>
+<div class="tip">下一個目標：寫的時候你點開「句構」6 次。骨架已經寫得對，下次試著<b>不看</b>就寫出來。</div>
+
+<div class="step">02 / 2 分鐘 / 用點的</div>
+<h2>二、自己抓 5 個小錯</h2>
+<p class="sub">下面是你交的段落，一個字都沒改。裡面有 <b>5 個字</b>要改：<b>拼錯 3 個、a / an 1 個、少 s 1 個</b>。點一下選起來，選完按對答案。</p>
+<div class="card">
+<div class="en tapline" id="tap"></div>
+<button class="show" id="tapGo" type="button">對答案</button>
+<div class="res" id="tapRes"></div>
+</div>
+<div class="card">
+<b>為什麼要練這個</b>
+<div class="note" style="margin-top:4px">你三項檢查都打勾了，但檢查後只改了 1 個字（<span class="en">family → families</span>，其實兩個都對），這 5 個都沒有看到。<br><span class="en">people</span>、<span class="en">enjoy</span> 你在同一段的別的地方都拼對了，所以這是<b>手滑</b>，不是不會。手滑只能靠最後再讀一次抓出來。</div>
+<div class="fixed"><b>檢查多加第 4 項：</b>從第一個字開始，<b>一個字一個字</b>讀，只看拼字。考試手寫沒有紅線提醒，拼錯就扣分。</div>
+</div>
+
+<div class="step">03 / 3 分鐘 / 用點的</div>
+<h2>三、Although 和 Despite</h2>
+<div class="card">
+<div class="note" style="margin-top:0">你寫的最後一句：</div>
+<div class="en"><del>Despite</del> they have different preference, they all can have a wonderful experience.</div>
+<div class="note">這一句是你自己加的，想法很好：先說不同，再說相同。問題在第一個字。</div>
+<div class="two">
+<div><b>Although ＋ 句子</b><span class="en">Although <u>they are different</u>, …</span><div class="zh">後面有主詞和動詞</div></div>
+<div><b>Despite ＋ 名詞</b><span class="en">Despite <u>the rain</u>, …</span><div class="zh">後面只有名詞，沒有動詞</div></div>
+</div>
+<div class="note"><span class="en">they have different preferences</span> 有主詞 they、有動詞 have，是一個句子 → 用 <span class="en">Although</span>。<br>上一課你寫 <span class="en">Although they are all helping others</span> 就是對的。作文裡用 <span class="en">Although</span> 就夠了。</div>
+<div class="fixed"><div class="en"><span class="fix">Although</span> they have different preference<span class="fix">s</span>, they <span class="fix">can all</span> have a wonderful experience.</div>
+<div class="zh"><span class="en">different</span> 後面的名詞要加 s。<span class="en">all</span> 放在 <span class="en">can</span> 後面比較自然（<span class="en">they all can</span> 不算錯）。</div></div>
+</div>
+<div class="card"><b>三題小測驗</b><div id="q1"></div></div>
+
+<div class="step">04 / 2 分鐘 / 看＋點</div>
+<h2>四、第一段只寫「看得到的」</h2>
+<div class="card">
+<div class="pics">
+<figure><img src="img/meal-left.jpg" alt="圖 A"><figcaption>圖 A（左）banquet</figcaption></figure>
+<figure><img src="img/meal-right.jpg" alt="圖 B"><figcaption>圖 B（右）buffet</figcaption></figure>
+</div>
+<div class="note">題目問的是：兩種用餐方式<b>各有什麼特色</b>。再看一次圖，你有兩個地方寫了圖裡沒有的事。</div>
+<div class="fixed"><span class="pt">左圖</span>
+<div class="en">sharing <del>the</del> dishes <del>during a unforgettable wedding</del> → <span class="fix">at a banquet</span></div>
+<div class="zh">圖裡看不出是婚禮，也看不出難不難忘。題目已經給你 <span class="en">banquet</span> 這個字，直接用。第一次提到的菜不用加 <span class="en">the</span>。</div></div>
+<div class="fixed"><span class="pt">收尾句</span>
+<div class="en">while others prefer <del>enjoying him or his food alone</del> → <span class="fix">choosing their own food</span></div>
+<div class="zh">① 右圖後面還有別人，題目也說是「聚會用餐」，所以不是一個人吃。自助餐的特色是<b>自己選想吃的</b>。<br>② <span class="en">others</span> 是很多人 → 用 <span class="en">their</span>，不是 <span class="en">him or his</span>。</div></div>
+<div class="note">收尾句兩邊要對得起來：</div>
+<div class="en must">some people enjoy <u>sharing dishes with their friends or family</u>, while others prefer <u>choosing their own food</u>.</div>
+<div class="zh">一起分享同樣的菜 ↔ 各自選自己的。<span class="en">sharing dishes</span> 是你自己在第 ② 句用過的字。</div>
+</div>
+<div class="card"><b>一題</b><div id="q2"></div></div>
+
+<div class="step">05 / 3 分鐘 / 打字</div>
+<h2>五、改寫自己的三句</h2>
+<p class="sub">把改對的整句打出來，再按「對一下」。前面教的都用得上。</p>
+<div class="card">
+<b>改寫 1｜左圖這一句</b>
+<div class="mine en">In the picture on the left, many people are sharing the dishes during a unforgettable wedding.</div>
+<textarea id="fx1" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="In the picture on the left, …"></textarea>
+<button class="show" id="fx1Go" type="button">對一下</button>
+<div class="fxres" id="fx1Res"></div>
+</div>
+<div class="card">
+<b>改寫 2｜收尾句</b>
+<div class="mine en">These two pictures show that some people enioy eating food with their friends or families, while others prefer enjoying him or his food alone.</div>
+<textarea id="fx2" rows="4" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="These two pictures show that …"></textarea>
+<button class="show" id="fx2Go" type="button">對一下</button>
+<div class="fxres" id="fx2Res"></div>
+</div>
+<div class="card">
+<b>改寫 3｜你自己加的最後一句</b>
+<div class="mine en">Despite they have different preference, they all can have a wonderful experience.</div>
+<textarea id="fx3" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="…"></textarea>
+<button class="show" id="fx3Go" type="button">對一下</button>
+<div class="fxres" id="fx3Res"></div>
+</div>
+
+<div class="step">06 / 1 分鐘 / 看</div>
+<h2>六、翻譯</h2>
+<div class="card">
+<b>人類的想像和創意是科技進步最大的驅動力。</b>
+<div class="note">你寫的：</div>
+<div class="en"><del>Human' s</del> imagination and creativity are the biggest driving force of <del>technology advance</del>.</div>
+<div class="okbox"><b>寫對的</b><div class="zh" style="color:#2a3a49"><span class="en">are</span>（兩樣東西，不是 is）、<span class="en">the biggest driving force</span>（最高級，有 the）。這兩個是最容易錯的地方，你都對。</div></div>
+<div class="fixed"><div class="en"><span class="fix">Human</span> imagination and creativity</div>
+<div class="zh"><span class="en">human</span> 可以直接當形容詞「人類的」，不用加 <span class="en">'s</span>。</div></div>
+<div class="fixed"><div class="en"><span class="fix">technological progress</span>　或　<span class="fix">the progress of technology</span></div>
+<div class="zh">兩個名詞不能直接疊在一起。「科技的」用形容詞 <span class="en">technological</span>，後面再接名詞 <span class="en">progress</span>。這和 Day11 的詞性是同一件事。</div></div>
+<div class="note">整句：</div>
+<div class="en">Human imagination and creativity are the biggest driving force <span class="fix">behind</span> technological progress.</div>
+<div class="zh">「…背後的驅動力」習慣用 <span class="en">behind</span>，你寫 <span class="en">of</span> 不算錯。你自評 3 / 4，和老師看的一樣。</div>
+</div>
+
+<div class="step">加一題 / 1 分鐘 / 打中文</div>
+<h2>下一課要用：一次聚餐</h2>
+<div class="card">
+<div class="note" style="margin-top:0">下一課寫第二段：跟朋友聚餐，你比較喜歡<b>合菜</b>還是<b>吃到飽</b>？<br>你有沒有跟朋友或家人吃過其中一種？想一次就好，用<b>中文</b>寫：跟誰、在哪裡、吃了什麼、你喜歡（或不喜歡）哪一點。</div>
+<textarea id="meal" class="zhta" rows="3" placeholder="用中文寫 2–3 句；真的沒有就寫「沒有」"></textarea>
+</div>
+<div class="card">
+<b>你的中文，已經可以變成英文了（看過就好）</b>
+<div class="zh">這是老師照你 Day15 寫的中文翻的，下一課會教你怎麼用。</div>
+<div class="okbox"><div class="zh" style="color:#2a3a49">科學研究社：我在裡面做實驗，學到很多科學知識</div>
+<div class="en">I joined the science research club at school. I did experiments there and learned a lot about science.</div></div>
+<div class="okbox"><div class="zh" style="color:#2a3a49">Gemini：問了作業，學到原本不會的觀念</div>
+<div class="en">Once I asked Gemini about my homework, and it helped me understand an idea I didn't know before.</div></div>
+</div>
+
+<div class="card">
+<b>交給老師</b>
+<div class="btns"><button class="btn" id="copy">複製我的作答</button><button class="btn ghost" id="export">匯出 TXT</button></div>
+<div class="msg" id="msg"></div>
+<div class="zh">作答只暫存在這個瀏覽器，完成後請複製貼到 LINE。</div>
+</div>
+
+<div class="card">
+<b>交出後再看：改完的整段</b>
+<div class="zh">紅色是改過的地方。句子和想法都是你自己的。</div>
+<button class="show">看完成版</button><div class="ans">
+<div class="en">The two pictures show different scenes of <span class="fix">people</span> eating together. In the picture on the left, many people are sharing dishes <span class="fix">at a banquet</span>. In <span class="fix">contrast</span>, the right-hand picture shows a man choosing his food at a buffet. These two pictures show that some people <span class="fix">enjoy sharing dishes</span> with their friends or family, while others prefer <span class="fix">choosing their own food</span>. <span class="fix">Although</span> they have different <span class="fix">preferences</span>, they <span class="fix">can all</span> have a wonderful experience.</div>
+<span class="why">還想加字的話，右圖後面可以補一句細節：<span class="en">There are many kinds of food on the counter.</span></span></div>
+</div>
+
+<p class="foot">Day 15 批改｜Although ＋ 句子；只寫看得到的；最後一個字一個字讀。</p>
+</div>
+<script>
+(function(){
+var KEY='gsat-day15-review-v1',data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+/* 二、自己抓錯 */
+var ORIG="The two pictures show different scenes of peaple eating together. In the picture on the left, many people are sharing the dishes during a unforgettable wedding. In constrast, the right-hand picture shows a man choosing his food at a buffet. These two pictures show that some people enioy eating food with their friends or families, while others prefer enjoying him or his food alone. Despite they have different preference, they all can have a wonderful experience.";
+var FIXES={peaple:'people',constrast:'contrast',enioy:'enjoy',preference:'preferences',a:'an'};
+var toks=ORIG.split(' '),tapBox=document.getElementById('tap'),tapRes=document.getElementById('tapRes'),spans=[];
+function bare(t){return t.replace(/[.,]/g,'')}
+function isTarget(i){var b=bare(toks[i]);if(b==='a')return bare(toks[i+1]||'')==='unforgettable';return b in FIXES}
+data.tap=data.tap||{};
+toks.forEach(function(t,i){
+  var s=el('span','w',t);if(data.tap[i])s.classList.add('on');
+  s.addEventListener('click',function(){if(data.tapDone)return;data.tap[i]=!data.tap[i];s.classList.toggle('on',!!data.tap[i]);save()});
+  tapBox.appendChild(s);tapBox.appendChild(document.createTextNode(' '));spans.push(s);
+});
+function markTap(){
+  var hit=0,extra=0;tapBox.classList.add('done');
+  toks.forEach(function(t,i){
+    var on=!!data.tap[i],s=spans[i];s.classList.remove('on');
+    if(isTarget(i)){if(on){hit++;s.classList.add('hit')}else s.classList.add('missed')}
+    else if(on){extra++;s.classList.add('bad')}
+  });
+  tapRes.innerHTML='';
+  tapRes.appendChild(el('div',null,'抓到 '+hit+' / 5'+(extra?'，多點了 '+extra+' 個（灰色）':'')+'。虛線框是沒抓到的。'));
+  var b=el('div','fixed');
+  b.innerHTML='<div class="en"><del>peaple</del> → <span class="fix">people</span>　<del>constrast</del> → <span class="fix">contrast</span>　<del>enioy</del> → <span class="fix">enjoy</span></div><div class="en"><del>a</del> unforgettable → <span class="fix">an</span> unforgettable</div><div class="zh">後面的字是 a e i o u 的音開頭 → an。</div><div class="en">different <del>preference</del> → different <span class="fix">preferences</span></div><div class="zh">different 後面的名詞加 s。</div><div class="zh" style="margin-top:6px">這一段還有別的地方要改（例如 Despite），下面第三、四節會教，這裡沒點到沒關係。</div>';
+  tapRes.appendChild(b);
+  return [hit,extra];
+}
+document.getElementById('tapGo').addEventListener('click',function(){
+  if(data.tapDone)return;
+  var any=false;for(var k in data.tap){if(data.tap[k])any=true}
+  if(!any){tapRes.textContent='先點，再對答案。';return}
+  var r=markTap();data.tapFirst='抓到 '+r[0]+' / 5，多點 '+r[1]+' 個';data.tapDone=true;save();
+});
+if(data.tapDone)markTap();
+
+/* 三、四：選擇題 */
+data.qz=data.qz||{};data.qzMiss=data.qzMiss||0;
+function chipQuiz(box,list){
+  list.forEach(function(o){
+    var q=el('div','q');q.appendChild(el('div',o.zh?'':'en',o.q));
+    var cs=el('div','chips'),why=el('span','why');why.style.display='none';
+    o.o.forEach(function(t,i){
+      var c=el('button','chip',t);c.type='button';
+      if(data.qz[o.k]&&i===o.a){c.classList.add('on');why.textContent='✓ '+o.w;why.style.display='block'}
+      c.addEventListener('click',function(){
+        if(data.qz[o.k])return;
+        if(i===o.a){data.qz[o.k]=true;c.classList.add('on');why.textContent='✓ '+o.w}
+        else{data.qzMiss++;c.classList.add('miss');why.textContent='再想一下：'+(o.h||o.w)}
+        why.style.display='block';save();
+      });
+      cs.appendChild(c);
+    });
+    q.appendChild(cs);q.appendChild(why);box.appendChild(q);
+  });
+}
+var Q1=[
+ {k:'a1',q:'____ they have different preferences, they can all have a good time.',o:['Despite','Although','But'],a:1,w:'後面是句子（they have …）→ Although。',h:'後面有主詞 they 和動詞 have，是句子還是名詞？'},
+ {k:'a2',q:'Despite ____, the children went out to play.',o:['it was raining','the rain','it rained'],a:1,w:'Despite 後面只能放名詞：the rain。',h:'Despite 後面不能有動詞。'},
+ {k:'a3',q:'哪一句完全正確？',zh:true,o:['Although buffets are expensive, but many people like them.','Despite buffets are expensive, many people like them.','Although buffets are expensive, many people like them.'],a:2,w:'用了 Although，後半句就不能再加 but。中文說「雖然…但是…」，英文只能留一個。',h:'中文說「雖然…但是…」，英文 although 和 but 只能留一個。'}
+];
+var Q2=[
+ {k:'b1',q:'… some people enjoy sharing dishes at a table, while others prefer ____.',o:['enjoying him or his food alone','choose their own food','choosing their own food'],a:2,w:'prefer ＋ V-ing，和前面的 sharing 對稱；others 是很多人 → their。',h:'前半句是 enjoy sharing，後半句要對稱；others 是很多人。'}
+];
+chipQuiz(document.getElementById('q1'),Q1);
+chipQuiz(document.getElementById('q2'),Q2);
+
+/* 五、改寫 */
+var FX={
+ fx1:{tests:[[function(v){return !/\ba unforgettable\b/i.test(v)},'a unforgettable 還在。'],
+        [function(v){return !/\bwedding\b/i.test(v)},'圖裡看不出是婚禮。用題目給的字。'],
+        [/\bat an? (\w+ )?banquet\b/i,'在哪裡還沒寫對：at a banquet。'],
+        [/\b(many|some) people are sharing\b/i,'前半句骨架照原來的寫：many people are sharing …']],
+      ans:'In the picture on the left, many people are sharing dishes at a banquet.'},
+ fx2:{tests:[[function(v){return !/\benioy\b/i.test(v)&&/\benjoy\b/i.test(v)},'enjoy 的拼字。'],
+        [function(v){return !/\bhim\b/i.test(v)},'others 是很多人，不能用 him or his。'],
+        [function(v){return !/\balone\b/i.test(v)},'圖裡不是一個人吃，alone 要拿掉。'],
+        [/\bprefer choosing their own food\b/i,'後半句：prefer ＋ V-ing，自己選自己的食物。'],
+        [/\btwo pictures show that some people enjoy \w+ing\b/i,'骨架：These two pictures show that some people enjoy V-ing, …'],
+        [/,\s*while others\b/i,'while others 前面要有逗號。']],
+      ans:'These two pictures show that some people enjoy sharing dishes with their friends or family, while others prefer choosing their own food.'},
+ fx3:{tests:[[function(v){return /^\s*although\b/i.test(v)&&!/\bdespite\b/i.test(v)},'第一個字。後面是句子還是名詞？'],
+        [/\bdifferent preferences\b/i,'different 後面的名詞。'],
+        [function(v){return !/,\s*but\b/i.test(v)},'用了 Although，後半句不能再有 but。'],
+        [/\bexperience\b/i,'後半句也要寫完：they can all have a wonderful experience.']],
+      ans:'Although they have different preferences, they can all have a wonderful experience.'}
+};
+Object.keys(FX).forEach(function(id){
+  var t=document.getElementById(id),res=document.getElementById(id+'Res'),x=FX[id];
+  if(data[id])t.value=data[id];
+  data[id+'Try']=data[id+'Try']||0;
+  function run(){var v=t.value.trim(),msgs=[];
+    x.tests.forEach(function(c){var ok=typeof c[0]==='function'?c[0](v):c[0].test(v);if(!ok)msgs.push(c[1])});return msgs}
+  function show(ok,msgs){res.innerHTML='';res.className='fxres'+(ok?' good':'');
+    if(ok){res.appendChild(el('div',null,'✓ 改對了。'));res.appendChild(el('div','zh','老師的寫法（你的不一樣也可以）：'));res.appendChild(el('div','en',x.ans))}
+    else{msgs.forEach(function(m){res.appendChild(el('div',null,'還有：'+m))});
+      res.appendChild(el('div','zh','改完再按一次。'));
+      if(data[id+'Try']>=3){res.appendChild(el('div','zh','參考：'));res.appendChild(el('div','en',x.ans))}}}
+  t.addEventListener('input',function(){data[id]=t.value;save()});
+  document.getElementById(id+'Go').addEventListener('click',function(){
+    if(!t.value.trim()){res.textContent='先打出整句再對。';return}
+    data[id+'Try']++;if(data[id+'First']==null)data[id+'First']=t.value.trim();
+    var m=run();if(!m.length&&!data[id+'OkAt'])data[id+'OkAt']=data[id+'Try'];save();show(!m.length,m);
+  });
+  if(data[id+'Try']){var m0=run();show(!m0.length,m0)}
+});
+
+/* 聚餐經驗 */
+var meal=document.getElementById('meal');
+if(data.meal)meal.value=data.meal;
+meal.addEventListener('input',function(){data.meal=meal.value;save()});
+
+document.querySelectorAll('.show').forEach(function(b){
+  if(b.id||b.nextElementSibling==null||!b.nextElementSibling.classList.contains('ans'))return;
+  var label=b.textContent;
+  b.addEventListener('click',function(){var a=b.nextElementSibling,open=a.classList.toggle('open');b.textContent=open?'收起':label});
+});
+
+function output(){
+  var qd=Q1.concat(Q2).filter(function(o){return data.qz[o.k]}).length;
+  var fx=function(id){return '第一次：'+(data[id+'First']||'（未作答）')+'\n最後：'+((data[id]||'').trim()||'（未作答）')+'\n按了 '+(data[id+'Try']||0)+' 次'+(data[id+'OkAt']?'，第 '+data[id+'OkAt']+' 次通過':'，未通過')};
+  return 'Day15 批改｜學生作答\n\n【自己抓 5 個小錯｜第一次對答案】\n'+(data.tapFirst||'未對答案')+'\n\n【選擇題】\n完成 '+qd+' / 4，點錯 '+data.qzMiss+' 次\n\n【改寫 1｜左圖句】\n'+fx('fx1')+'\n\n【改寫 2｜收尾句】\n'+fx('fx2')+'\n\n【改寫 3｜Although 句】\n'+fx('fx3')+'\n\n【一次聚餐（中文）】\n'+((data.meal||'').trim()||'（空白）');
+}
+var msg=document.getElementById('msg');
+function fallback(v){var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+function copyText(v){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(v).then(function(){return true},function(){return fallback(v)})}
+  return Promise.resolve(fallback(v));
+}
+document.getElementById('copy').addEventListener('click',function(){
+  copyText(output()).then(function(ok){msg.textContent=ok?'已複製，請貼到 LINE 傳給老師。':'無法自動複製，請改用匯出 TXT 或手動選取。'});
+});
+document.getElementById('export').addEventListener('click',function(){
+  var blob=new Blob(['﻿'+output()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='Day15批改_我的作答.txt';document.body.appendChild(a);a.click();a.remove();
+  msg.textContent='已匯出 Day15批改_我的作答.txt。';
+});
+})();
+</script>
+</body>
+</html>
