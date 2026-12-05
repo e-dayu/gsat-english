@@ -311,7 +311,7 @@ textarea:focus{outline:3px solid #0f5f8c33;border-color:var(--blue)}
 
 <div class="step">05 / 4 分鐘 / 打字</div>
 <h2>五、翻譯一句</h2>
-<p class="sub">115 學測中譯英第 1 題。<b>先不看答案寫一次。</b>寫完拿中文一個詞一個詞對，再按鈕。</p>
+<p class="sub">113 學測中譯英第 1 題。<b>先不看答案寫一次。</b>寫完拿中文一個詞一個詞對，再按鈕。</p>
 <div class="card">
 <b>每逢選舉季節，總會看到政治人物造訪各地著名廟宇。</b>
 <div class="zh">提示：選舉 election　·　政治人物 politician　·　廟宇 temple</div>
@@ -360,7 +360,7 @@ function count(v){return words(v).length}
 var FX={fx1:{tests:[[/^\s*for example, I once went\b/i,'開頭照骨架：For example, I once went to …'],
    [/101/,'卡片上的 101 還沒寫進去。'],
    [/\b(bubble|milk) tea\b/i,'卡片上的珍珠奶茶還沒寫進去（bubble tea）。'],
-   [function(v){return !/\b(like|love|enjoy|is|are)\b/i.test(v)},'過去的事 → 動詞用過去式（liked、was）。'],
+   [function(v){return !/\b(like|love|is|are)\b/i.test(v)},'過去的事 → 動詞用過去式（liked、was）。'],
    [function(v){return !/\bwith family\b/i.test(v)},'with family 少一個字：with my family。'],
    [function(v){return !/\bwich\b/i.test(v)},'which 的拼字。']],
   ok:'細節寫進去了，動詞也是過去式。今天的例子照這樣寫。',
