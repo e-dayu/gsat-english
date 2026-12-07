@@ -1,307 +1,477 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbfaf7">
 <title>單字複習 01｜把想法連成句</title>
 <style>
-:root { color-scheme:light; --paper:#fbfaf7; --ink:#1b2733; --muted:#637079; --blue:#115e83; --line:#dfe3e3; }
+:root { color-scheme:light; --paper:#fbfaf7; --ink:#1d302f; --muted:#626e70; --teal:#125d5c; --line:#d4dcd7; --rust:#92442e; }
 * { box-sizing:border-box; }
-body { background:var(--paper); margin:0; font:17px/1.6 system-ui,"Microsoft JhengHei",sans-serif; color:var(--ink); }
-main { max-width:720px; margin:auto; padding:20px 16px 56px; }
-a, summary { color:var(--blue); }
-a { font-size:16px; }
-h1 { font-size:clamp(24px,5vw,32px); line-height:1.35; margin:4px 0 10px; }
-h2,h3 { font-family:"Times New Roman",Times,serif; line-height:1.15; margin:0; }
-h2 { font-size:clamp(34px,6vw,40px); color:#8e252a; }
-h3 { font-size:clamp(29px,5vw,34px); }
-.sentence { font-family:Arial,sans-serif; }
-.kicker { color:var(--blue); font-size:15px; margin:20px 0 4px; font-weight:700; }
-.intro { margin:0 0 15px; }
-.tools { background:#ecf3f5; padding:12px 15px; border-radius:12px; }
-.tools p { margin:0 0 7px; font-size:15px; }
-.filters, .marks { display:flex; flex-wrap:wrap; gap:8px; }
-button, label { min-height:44px; display:inline-flex; align-items:center; cursor:pointer; font:inherit; }
-button { background:white; color:var(--blue); padding:5px 16px; border:1px solid #9baeb6; border-radius:9px; }
-.word-toggle { display:block; max-width:100%; text-align:left; font:inherit; color:inherit; background:transparent; border:0; border-radius:3px; padding:0; }
-button[aria-pressed="true"] { background:var(--blue); color:white; border-color:var(--blue); }
-.card { background:white; border:1px solid var(--line); margin:14px 0; border-radius:14px; padding:16px 19px 5px; }
-.sentence { font-size:19px; line-height:1.45; margin:9px 0 0; }
-.zh { color:var(--muted); font-size:14px; margin:3px 0; }
-.entry:not(.show-zh) > .zh { visibility:hidden; }
-.marks label { gap:6px; padding-right:12px; font-size:15px; }
-input { width:18px; height:18px; margin:0; accent-color:var(--blue); }
-details { border-top:1px solid var(--line); margin-top:4px; }
-summary { padding:10px 0; font-size:16px; font-weight:650; cursor:pointer; min-height:44px; }
-details .entry { background:#f5f7f7; border-radius:8px; margin:3px 0 12px; padding:12px; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Times New Roman",Times,"Microsoft JhengHei","PingFang TC",serif; }
+main { max-width:620px; margin:auto; padding:14px 16px max(30px,env(safe-area-inset-bottom)); }
+h1 { margin:0 0 12px; font-size:clamp(25px,5vw,32px); line-height:1.25; }
+a,summary { color:var(--teal); }
+a { display:inline-flex; min-height:44px; align-items:center; text-underline-offset:3px; }
+.kicker { font-size:14px; font-weight:bold; margin:5px 0; color:var(--teal); }
+button { font:inherit; color:inherit; cursor:pointer; min-height:44px; background:white; border:1px solid var(--line); border-radius:10px; padding:6px 14px; }
+button:disabled { opacity:.42; cursor:default; }
+:focus-visible { outline:3px solid #9b591c; outline-offset:3px; }
+.filters,.row,.links,.actions,.navigation { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.filters button { flex:1; padding:6px; }
+.filters button[aria-pressed="true"] { color:white; background:var(--teal); border-color:var(--teal); }
+.help { font-size:15px; margin:12px 0 6px; }
+.row,.navigation { justify-content:space-between; }
+.row { padding:3px 2px 6px; color:var(--muted); font-size:14px; }
+.stage { overflow:hidden; padding:7px 7px 10px; margin:0 -7px; }
+#card { display:flex; flex-direction:column; text-align:start; width:100%; min-height:250px; position:relative;
+  padding:clamp(18px,4vw,28px); border:1px solid #b8c9c0; border-top:4px solid var(--teal); border-radius:16px;
+  box-shadow:0 3px 9px #253e3212; background:white; touch-action:pan-y pinch-zoom; cursor:grab;
+  user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+#card.dragging { cursor:grabbing; }
+.meta { display:flex; width:100%; justify-content:space-between; gap:8px; align-items:center; font-size:14px; color:var(--muted); }
+.tag { font-weight:bold; color:var(--teal); }
+.term { display:block; font-size:clamp(36px,8vw,48px); line-height:1.1; font-weight:bold; margin:17px 0 3px; }
+[lang="en"] { font-family:"Times New Roman",Times,serif; }
+.zh { display:block; color:var(--muted); font-size:14px; }
+.sentence { display:block; border-top:1px solid var(--line); width:100%; padding-top:14px; margin:15px 0 4px; font-size:clamp(21px,4vw,25px); line-height:1.24; }
+#card[aria-expanded="false"] .zh { visibility:hidden; }
+.cue { position:absolute; top:10px; right:12px; background:#f1f7f4; color:var(--teal); border:2px solid currentColor; border-radius:7px; padding:4px 12px; font-weight:bold; pointer-events:none; }
+.cue.left { right:auto; left:12px; color:var(--rust); background:#fff7f1; }
+.actions { flex-wrap:nowrap; margin:2px 0 6px; }
+.actions button { flex:1; min-height:48px; font-weight:bold; }
+#left { color:var(--rust); background:#fff4ec; border-color:#dec2af; }
+#right { color:var(--teal); background:#eaf4ef; border-color:#b5d2c2; }
+.navigation button,.plain { border:0; background:none; text-decoration:underline; text-underline-offset:3px; color:var(--teal); }
+.navigation button { padding:6px; }
+details { border-top:1px solid var(--line); margin:3px 0; }
+summary { padding:10px 2px; cursor:pointer; min-height:44px; }
+.links { padding:1px 0 10px; }
+.links button[aria-current="true"] { border-color:var(--teal); color:var(--teal); }
+#feedback { font-size:15px; }
+.feedback-row { min-height:44px; }
+.empty { background:white; padding:24px; border:1px solid var(--line); border-radius:15px; }
 [hidden] { display:none !important; }
-.card.filtered { padding-bottom:10px; }
-:focus-visible { outline:3px solid #a34e11; outline-offset:2px; }
-footer { margin:26px 0 0; }
 </style>
 </head>
 <body>
 <main>
 <a href="../index.html#review">← 回錯題補強專區</a>
-<p class="kicker">單字複習 · 第 1 份／共 10 份</p>
+<p class="kicker">單字複習 · 第 1 份</p>
 <h1>把想法連成句</h1>
-<p class="intro">點英文單字可看中文釋義和例句翻譯，再點一次就收起。每個詞都能單獨勾選，記在這個瀏覽器。</p>
-<div class="tools">
-<p id="counts" role="status"></p>
-<div class="filters" role="group" aria-label="篩選字詞">
-<button data-filter="all" aria-pressed="true">全部</button><button data-filter="review" aria-pressed="false">只看不熟</button><button data-filter="known" aria-pressed="false">只看已背</button>
+<div class="filters" role="group" aria-label="篩選單字">
+<button data-filter="all" aria-pressed="true">全部 <span>25</span></button>
+<button data-filter="review" aria-pressed="false">不熟 <span>0</span></button>
+<button data-filter="known" aria-pressed="false">已背 <span>0</span></button>
 </div>
+<p class="help" id="guide"><b>點卡看中文，再點收起。</b>左滑標「不熟」，右滑標「已背」，放手換下一張。也可以點卡片下方的按鈕。</p>
+<section id="deck" aria-label="單字卡">
+<div class="row"><span id="position"></span><span id="status"></span></div>
+<div class="stage">
+<button type="button" id="card" aria-expanded="false" aria-describedby="guide" aria-controls="meaning translation">
+<span id="family" class="meta"></span>
+<span id="term" lang="en" class="term"></span>
+<span id="meaning" class="zh"></span>
+<span id="example" lang="en" class="sentence"></span>
+<span id="translation" class="zh"></span>
+<span id="cue" aria-hidden="true" class="cue" hidden></span>
+</button>
 </div>
-<p id="warning" role="status" hidden>瀏覽器無法保存目前的標記。</p>
-<p id="empty" role="status" hidden></p>
-<article class="card">
-<div class="entry" data-word="thanks-to">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="thanks-to-meaning thanks-to-translation">thanks to</button></h2><p class="zh" id="thanks-to-meaning">由於，多虧</p>
-  <p class="sentence" lang="en">Thanks to the volunteers, the library can stay open on Sundays.</p><p class="zh" id="thanks-to-translation">多虧志工幫忙，圖書館星期日也能開放。</p>
-  <div class="marks" role="group" aria-label="thanks to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（2）</summary>
-<div class="entry" data-word="due-to">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="due-to-meaning due-to-translation">due to</button></h3><p class="zh" id="due-to-meaning">由於，因為</p>
-  <p class="sentence" lang="en">The match was canceled due to heavy rain.</p><p class="zh" id="due-to-translation">比賽因大雨而取消。</p>
-  <div class="marks" role="group" aria-label="due to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<div class="entry" data-word="contribute-to">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="contribute-to-meaning contribute-to-translation">contribute to</button></h3><p class="zh" id="contribute-to-meaning">促成，有助於</p>
-  <p class="sentence" lang="en">Regular feedback can contribute to better writing.</p><p class="zh" id="contribute-to-translation">定期回饋有助於改善寫作。</p>
-  <div class="marks" role="group" aria-label="contribute to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<article class="card">
-<div class="entry" data-word="regardless-of">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="regardless-of-meaning regardless-of-translation">regardless of</button></h2><p class="zh" id="regardless-of-meaning">不論，不管</p>
-  <p class="sentence" lang="en">Everyone can join the club regardless of experience.</p><p class="zh" id="regardless-of-translation">無論有沒有經驗，每個人都能加入社團。</p>
-  <div class="marks" role="group" aria-label="regardless of 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（2）</summary>
-<div class="entry" data-word="despite">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="despite-meaning despite-translation">despite</button></h3><p class="zh" id="despite-meaning">儘管，雖然有</p>
-  <p class="sentence" lang="en">Despite the rain, we finished the race.</p><p class="zh" id="despite-translation">儘管下雨，我們還是跑完了比賽。</p>
-  <div class="marks" role="group" aria-label="despite 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<div class="entry" data-word="whether-or">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="whether-or-meaning whether-or-translation">whether … or …</button></h3><p class="zh" id="whether-or-meaning">無論是……還是……</p>
-  <p class="sentence" lang="en">Whether you walk or take the bus, leave before eight.</p><p class="zh" id="whether-or-translation">無論你走路還是搭公車，都要在八點前出發。</p>
-  <div class="marks" role="group" aria-label="whether … or … 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<article class="card">
-<div class="entry" data-word="though">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="though-meaning though-translation">though</button></h2><p class="zh" id="though-meaning">不過，然而（句尾用法）</p>
-  <p class="sentence" lang="en">The room was tiny. It had a great view, though.</p><p class="zh" id="though-translation">房間很小，不過景色很棒。</p>
-  <div class="marks" role="group" aria-label="though 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（2）</summary>
-<div class="entry" data-word="although">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="although-meaning although-translation">although</button></h3><p class="zh" id="although-meaning">雖然（後接完整子句）</p>
-  <p class="sentence" lang="en">Although the room was tiny, it had a great view.</p><p class="zh" id="although-translation">雖然房間很小，景色卻很棒。</p>
-  <div class="marks" role="group" aria-label="although 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<div class="entry" data-word="however">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="however-meaning however-translation">however</button></h3><p class="zh" id="however-meaning">然而，不過</p>
-  <p class="sentence" lang="en">The plan sounded simple. However, it took weeks to carry out.</p><p class="zh" id="however-translation">計畫聽起來簡單，實行起來卻花了好幾週。</p>
-  <div class="marks" role="group" aria-label="however 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<article class="card">
-<div class="entry" data-word="in-short">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="in-short-meaning in-short-translation">in short</button></h2><p class="zh" id="in-short-meaning">簡言之</p>
-  <p class="sentence" lang="en">The bus is cheaper and faster. In short, it is our best option.</p><p class="zh" id="in-short-translation">公車更便宜也更快。簡言之，這是我們最佳的選擇。</p>
-  <div class="marks" role="group" aria-label="in short 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（2）</summary>
-<div class="entry" data-word="to-sum-up">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="to-sum-up-meaning to-sum-up-translation">to sum up</button></h3><p class="zh" id="to-sum-up-meaning">總結來說</p>
-  <p class="sentence" lang="en">To sum up, the garden gives students a place to learn and relax.</p><p class="zh" id="to-sum-up-translation">總結來說，這座花園讓學生有個學習和放鬆的地方。</p>
-  <div class="marks" role="group" aria-label="to sum up 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<div class="entry" data-word="summary">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="summary-meaning summary-translation">summary</button></h3><p class="zh" id="summary-meaning">摘要，概要（名詞）</p>
-  <p class="sentence" lang="en">Write a brief summary of the article in your own words.</p><p class="zh" id="summary-translation">用自己的話寫一段文章摘要。</p>
-  <div class="marks" role="group" aria-label="summary 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<article class="card">
-<div class="entry" data-word="among-others">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="among-others-meaning among-others-translation">among others</button></h2><p class="zh" id="among-others-meaning">其中包括……等（列舉一部分）</p>
-  <p class="sentence" lang="en">Our volunteers include teachers and nurses, among others.</p><p class="zh" id="among-others-translation">我們的志工包括老師、護理師等人。</p>
-  <div class="marks" role="group" aria-label="among others 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（1）</summary>
-<div class="entry" data-word="including">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="including-meaning including-translation">including</button></h3><p class="zh" id="including-meaning">包括（放在例子前面）</p>
-  <p class="sentence" lang="en">Several clubs, including the art club, helped paint the wall.</p><p class="zh" id="including-translation">好幾個社團幫忙彩繪牆面，其中包括美術社。</p>
-  <div class="marks" role="group" aria-label="including 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<article class="card">
-<div class="entry" data-word="at-best">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="at-best-meaning at-best-translation">at best</button></h2><p class="zh" id="at-best-meaning">往好處估計也只有，充其量</p>
-  <p class="sentence" lang="en">Without more volunteers, we can help ten families at best.</p><p class="zh" id="at-best-translation">如果沒有更多志工，我們充其量只能幫十戶家庭。</p>
-  <div class="marks" role="group" aria-label="at best 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（1）</summary>
-<div class="entry" data-word="at-most">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="at-most-meaning at-most-translation">at most</button></h3><p class="zh" id="at-most-meaning">最多，至多（數量上限）</p>
-  <p class="sentence" lang="en">Each team may have at most ten members.</p><p class="zh" id="at-most-translation">每隊最多可以有十名成員。</p>
-  <div class="marks" role="group" aria-label="at most 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<article class="card">
-<div class="entry" data-word="interestingly">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="interestingly-meaning interestingly-translation">interestingly</button></h2><p class="zh" id="interestingly-meaning">有趣的是（副詞，評論整件事）</p>
-  <p class="sentence" lang="en">Interestingly, the quietest student asked the most questions.</p><p class="zh" id="interestingly-translation">有趣的是，最安靜的那位學生反而問了最多問題。</p>
-  <div class="marks" role="group" aria-label="interestingly 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（2）</summary>
-<div class="entry" data-word="interesting">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="interesting-meaning interesting-translation">interesting</button></h3><p class="zh" id="interesting-meaning">有趣的，引人注意的（描述事物）</p>
-  <p class="sentence" lang="en">The survey revealed an interesting pattern.</p><p class="zh" id="interesting-translation">這份調查顯示了一個有趣的規律。</p>
-  <div class="marks" role="group" aria-label="interesting 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<div class="entry" data-word="be-interested-in">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="be-interested-in-meaning be-interested-in-translation">be interested in</button></h3><p class="zh" id="be-interested-in-meaning">對……感興趣（描述人的感受）</p>
-  <p class="sentence" lang="en">I am interested in finding out why birds migrate.</p><p class="zh" id="be-interested-in-translation">我對探究鳥類遷徙的原因很感興趣。</p>
-  <div class="marks" role="group" aria-label="be interested in 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<article class="card">
-<div class="entry" data-word="on-this-ground">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="on-this-ground-meaning on-this-ground-translation">on this ground</button></h2><p class="zh" id="on-this-ground-meaning">基於這個理由，根據這一點</p>
-  <p class="sentence" lang="en">The report contained several errors. On this ground, the editor requested a revision.</p><p class="zh" id="on-this-ground-translation">這篇報告有幾個錯誤。基於這個理由，編輯要求修改。</p>
-  <div class="marks" role="group" aria-label="on this ground 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（2）</summary>
-<div class="entry" data-word="therefore">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="therefore-meaning therefore-translation">therefore</button></h3><p class="zh" id="therefore-meaning">因此，所以（引出結果）</p>
-  <p class="sentence" lang="en">The last bus had left. We therefore decided to walk home.</p><p class="zh" id="therefore-translation">末班車已經開走，因此我們決定走路回家。</p>
-  <div class="marks" role="group" aria-label="therefore 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<div class="entry" data-word="reason-for">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="reason-for-meaning reason-for-translation">reason for</button></h3><p class="zh" id="reason-for-meaning">……的理由或原因</p>
-  <p class="sentence" lang="en">What was the reason for the delay?</p><p class="zh" id="reason-for-translation">延誤的原因是什麼？</p>
-  <div class="marks" role="group" aria-label="reason for 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<article class="card">
-<div class="entry" data-word="associated-with">
-  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="associated-with-meaning associated-with-translation">associated with</button></h2><p class="zh" id="associated-with-meaning">與……有關（常接在 be 後面）</p>
-  <p class="sentence" lang="en">Poor sleep is often associated with difficulty concentrating.</p><p class="zh" id="associated-with-translation">睡眠品質不佳往往與注意力難以集中有關。</p>
-  <div class="marks" role="group" aria-label="associated with 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<details><summary>展開相關字詞（2）</summary>
-<div class="entry" data-word="association">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="association-meaning association-translation">association</button></h3><p class="zh" id="association-meaning">關聯（名詞）</p>
-  <p class="sentence" lang="en">The study found an association between exercise and better sleep.</p><p class="zh" id="association-translation">研究發現運動與較好的睡眠之間有關聯。</p>
-  <div class="marks" role="group" aria-label="association 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-<div class="entry" data-word="be-linked-to">
-  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="be-linked-to-meaning be-linked-to-translation">be linked to</button></h3><p class="zh" id="be-linked-to-meaning">與……有關聯</p>
-  <p class="sentence" lang="en">Stress may be linked to changes in appetite.</p><p class="zh" id="be-linked-to-translation">壓力可能與食慾改變有關。</p>
-  <div class="marks" role="group" aria-label="be linked to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
-</div>
-</details>
-</article>
-<footer><a href="../index.html#review">← 回錯題補強專區</a></footer>
+<div class="actions"><button id="left">← 不熟</button><button id="right">已背 →</button></div>
+<div class="navigation"><button id="prev">‹ 上一張</button><button id="clear" hidden>清除這張標記</button><button id="next">下一張 ›</button></div>
+<details id="related"><summary>展開相關字詞</summary><div class="links" id="links"></div></details>
+</section>
+<div class="empty" id="end" hidden><p id="endText"></p><button id="restart">再看一次</button></div>
+<div class="links feedback-row"><span role="status" id="feedback"></span><button class="plain" id="undo" hidden>復原上一步</button></div>
+<p id="warning" role="status" hidden>目前的瀏覽器無法保存標記。</p>
 </main>
+<script id="word-data" type="application/json">
+[
+ {
+  "id": "thanks-to",
+  "group": "thanks-to",
+  "term": "thanks to",
+  "meaning": "由於，多虧",
+  "example": "Thanks to the volunteers, the library can stay open on Sundays.",
+  "translation": "多虧志工幫忙，圖書館星期日也能開放。"
+ },
+ {
+  "id": "due-to",
+  "group": "thanks-to",
+  "term": "due to",
+  "meaning": "由於，因為",
+  "example": "The match was canceled due to heavy rain.",
+  "translation": "比賽因大雨而取消。"
+ },
+ {
+  "id": "contribute-to",
+  "group": "thanks-to",
+  "term": "contribute to",
+  "meaning": "促成，有助於",
+  "example": "Regular feedback can contribute to better writing.",
+  "translation": "定期回饋有助於改善寫作。"
+ },
+ {
+  "id": "regardless-of",
+  "group": "regardless-of",
+  "term": "regardless of",
+  "meaning": "不論，不管",
+  "example": "Everyone can join the club regardless of experience.",
+  "translation": "無論有沒有經驗，每個人都能加入社團。"
+ },
+ {
+  "id": "despite",
+  "group": "regardless-of",
+  "term": "despite",
+  "meaning": "儘管，雖然有",
+  "example": "Despite the rain, we finished the race.",
+  "translation": "儘管下雨，我們還是跑完了比賽。"
+ },
+ {
+  "id": "whether-or",
+  "group": "regardless-of",
+  "term": "whether … or …",
+  "meaning": "無論是……還是……",
+  "example": "Whether you walk or take the bus, leave before eight.",
+  "translation": "無論你走路還是搭公車，都要在八點前出發。"
+ },
+ {
+  "id": "though",
+  "group": "though",
+  "term": "though",
+  "meaning": "不過，然而（句尾用法）",
+  "example": "The room was tiny. It had a great view, though.",
+  "translation": "房間很小，不過景色很棒。"
+ },
+ {
+  "id": "although",
+  "group": "though",
+  "term": "although",
+  "meaning": "雖然（後接完整子句）",
+  "example": "Although the room was tiny, it had a great view.",
+  "translation": "雖然房間很小，景色卻很棒。"
+ },
+ {
+  "id": "however",
+  "group": "though",
+  "term": "however",
+  "meaning": "然而，不過",
+  "example": "The plan sounded simple. However, it took weeks to carry out.",
+  "translation": "計畫聽起來簡單，實行起來卻花了好幾週。"
+ },
+ {
+  "id": "in-short",
+  "group": "in-short",
+  "term": "in short",
+  "meaning": "簡言之",
+  "example": "The bus is cheaper and faster. In short, it is our best option.",
+  "translation": "公車更便宜也更快。簡言之，這是我們最佳的選擇。"
+ },
+ {
+  "id": "to-sum-up",
+  "group": "in-short",
+  "term": "to sum up",
+  "meaning": "總結來說",
+  "example": "To sum up, the garden gives students a place to learn and relax.",
+  "translation": "總結來說，這座花園讓學生有個學習和放鬆的地方。"
+ },
+ {
+  "id": "summary",
+  "group": "in-short",
+  "term": "summary",
+  "meaning": "摘要，概要（名詞）",
+  "example": "Write a brief summary of the article in your own words.",
+  "translation": "用自己的話寫一段文章摘要。"
+ },
+ {
+  "id": "among-others",
+  "group": "among-others",
+  "term": "among others",
+  "meaning": "其中包括……等（列舉一部分）",
+  "example": "Our volunteers include teachers and nurses, among others.",
+  "translation": "我們的志工包括老師、護理師等人。"
+ },
+ {
+  "id": "including",
+  "group": "among-others",
+  "term": "including",
+  "meaning": "包括（放在例子前面）",
+  "example": "Several clubs, including the art club, helped paint the wall.",
+  "translation": "好幾個社團幫忙彩繪牆面，其中包括美術社。"
+ },
+ {
+  "id": "at-best",
+  "group": "at-best",
+  "term": "at best",
+  "meaning": "往好處估計也只有，充其量",
+  "example": "Without more volunteers, we can help ten families at best.",
+  "translation": "如果沒有更多志工，我們充其量只能幫十戶家庭。"
+ },
+ {
+  "id": "at-most",
+  "group": "at-best",
+  "term": "at most",
+  "meaning": "最多，至多（數量上限）",
+  "example": "Each team may have at most ten members.",
+  "translation": "每隊最多可以有十名成員。"
+ },
+ {
+  "id": "interestingly",
+  "group": "interestingly",
+  "term": "interestingly",
+  "meaning": "有趣的是（副詞，評論整件事）",
+  "example": "Interestingly, the quietest student asked the most questions.",
+  "translation": "有趣的是，最安靜的那位學生反而問了最多問題。"
+ },
+ {
+  "id": "interesting",
+  "group": "interestingly",
+  "term": "interesting",
+  "meaning": "有趣的，引人注意的（描述事物）",
+  "example": "The survey revealed an interesting pattern.",
+  "translation": "這份調查顯示了一個有趣的規律。"
+ },
+ {
+  "id": "be-interested-in",
+  "group": "interestingly",
+  "term": "be interested in",
+  "meaning": "對……感興趣（描述人的感受）",
+  "example": "I am interested in finding out why birds migrate.",
+  "translation": "我對探究鳥類遷徙的原因很感興趣。"
+ },
+ {
+  "id": "on-this-ground",
+  "group": "on-this-ground",
+  "term": "on this ground",
+  "meaning": "基於這個理由，根據這一點",
+  "example": "The report contained several errors. On this ground, the editor requested a revision.",
+  "translation": "這篇報告有幾個錯誤。基於這個理由，編輯要求修改。"
+ },
+ {
+  "id": "therefore",
+  "group": "on-this-ground",
+  "term": "therefore",
+  "meaning": "因此，所以（引出結果）",
+  "example": "The last bus had left. We therefore decided to walk home.",
+  "translation": "末班車已經開走，因此我們決定走路回家。"
+ },
+ {
+  "id": "reason-for",
+  "group": "on-this-ground",
+  "term": "reason for",
+  "meaning": "……的理由或原因",
+  "example": "What was the reason for the delay?",
+  "translation": "延誤的原因是什麼？"
+ },
+ {
+  "id": "associated-with",
+  "group": "associated-with",
+  "term": "associated with",
+  "meaning": "與……有關（常接在 be 後面）",
+  "example": "Poor sleep is often associated with difficulty concentrating.",
+  "translation": "睡眠品質不佳往往與注意力難以集中有關。"
+ },
+ {
+  "id": "association",
+  "group": "associated-with",
+  "term": "association",
+  "meaning": "關聯（名詞）",
+  "example": "The study found an association between exercise and better sleep.",
+  "translation": "研究發現運動與較好的睡眠之間有關聯。"
+ },
+ {
+  "id": "be-linked-to",
+  "group": "associated-with",
+  "term": "be linked to",
+  "meaning": "與……有關聯",
+  "example": "Stress may be linked to changes in appetite.",
+  "translation": "壓力可能與食慾改變有關。"
+ }
+]
+</script>
 <script>
 'use strict';
-const prefix = 'gsat-vocab:set01:';
-const entries = [...document.querySelectorAll('.entry')];
-const cards = [...document.querySelectorAll('.card')];
+const words = JSON.parse(document.querySelector('#word-data').textContent);
+const byId = new Map(words.map(word => [word.id, word]));
+const $ = id => document.getElementById(id);
+const card = $('card');
 const filters = [...document.querySelectorAll('[data-filter]')];
+const labels = {known:'已背', review:'不熟'};
+const prefix = 'gsat-vocab:set01:';
 const statuses = new Map();
-const openGroups = new Set();
-let filter = 'all';
-
-function readStatus(word) {
-  try { return localStorage.getItem(prefix + word); }
-  catch { document.querySelector('#warning').hidden = false; return null; }
+let filter = 'all', active = words[0], lastChange = null, gesture = null, animation = null;
+let ignorePointerClick = false, busy = false;
+function read(id) {
+  try { return localStorage.getItem(prefix + id); }
+  catch { $('warning').hidden = false; return null; }
 }
-function refresh() {
-  let known = 0, review = 0;
-  for (const entry of entries) {
-    const status = statuses.get(entry.dataset.word);
-    if (status === 'known') known++;
-    if (status === 'review') review++;
-    entry.hidden = filter !== 'all' && status !== filter;
-    for (const input of entry.querySelectorAll('input')) input.checked = status === input.value;
+function write(id, value) {
+  statuses.set(id, value);
+  try {
+    if (value) localStorage.setItem(prefix + id, value);
+    else localStorage.removeItem(prefix + id);
+  } catch { $('warning').hidden = false; }
+}
+function list() { return words.filter(word => filter === 'all' || statuses.get(word.id) === filter); }
+function stopMotion() {
+  if (animation) animation.cancel();
+  animation = null;
+  busy = false;
+  gesture = null;
+  card.style.transform = '';
+  card.classList.remove('dragging');
+  $('cue').hidden = true;
+}
+function render() {
+  stopMotion();
+  const items = list();
+  if (active && !items.includes(active)) active = items[0];
+  for (const button of filters) {
+    const f = button.dataset.filter;
+    button.setAttribute('aria-pressed', String(f === filter));
+    button.querySelector('span').textContent = f === 'all' ? words.length : words.filter(w => statuses.get(w.id) === f).length;
   }
-  for (const card of cards) {
-    const details = card.querySelector('details');
-    const head = card.querySelector('h2').textContent;
-    const visibleChildren = [...details.querySelectorAll('.entry')].filter(entry => !entry.hidden);
-    details.hidden = !visibleChildren.length;
-    card.hidden = card.firstElementChild.hidden && details.hidden;
-    card.classList.toggle('filtered', filter !== 'all');
-    if (filter !== 'all') details.open = visibleChildren.length > 0;
-    details.querySelector('summary').textContent = (filter === 'all' ? (details.open ? '收起相關字詞' : '展開相關字詞') : head + ' 的相關字詞') + '（' + visibleChildren.length + '）';
+  $('deck').hidden = !active;
+  $('end').hidden = !!active;
+  $('undo').hidden = !lastChange;
+  if (!active) {
+    $('endText').textContent = items.length ? '這一輪已看完。' : '目前沒有標為「' + labels[filter] + '」的字詞。';
+    $('restart').textContent = items.length ? '從第一張再看一次' : '回到全部單字';
+    return;
   }
-  document.querySelector('#counts').textContent = '共 ' + entries.length + ' 個字詞　已背 ' + known + ' · 不熟 ' + review + ' · 未標記 ' + (entries.length-known-review);
-  const empty = document.querySelector('#empty');
-  empty.hidden = cards.some(card => !card.hidden);
-  empty.textContent = empty.hidden ? '' : '目前沒有標為「' + (filter === 'review' ? '不熟' : '已背') + '」的字詞。';
+  const index = items.indexOf(active);
+  $('position').textContent = '第 ' + (index + 1) + '／' + items.length + ' 張';
+  $('status').textContent = labels[statuses.get(active.id)] || '未標記';
+  $('clear').hidden = !statuses.get(active.id);
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === items.length - 1;
+  $('term').textContent = active.term;
+  $('meaning').textContent = active.meaning;
+  $('example').textContent = active.example;
+  $('translation').textContent = active.translation;
+  $('family').textContent = active.id === active.group ? '主詞條' : byId.get(active.group).term + ' 的延伸詞';
+  card.setAttribute('aria-expanded', 'false');
+  $('related').open = false;
+  const related = items.filter(w => w.group === active.group && w !== active);
+  $('related').hidden = !related.length;
+  $('links').replaceChildren(...related.map(w => {
+    const button = document.createElement('button');
+    button.lang = 'en';
+    button.textContent = w.term;
+    button.onclick = () => { active = w; render(); card.focus({preventScroll:true}); };
+    return button;
+  }));
 }
-for (const entry of entries) {
-  const word = entry.dataset.word;
-  const toggle = entry.querySelector('.word-toggle');
-  toggle.addEventListener('click', () => {
-    const visible = entry.classList.toggle('show-zh');
-    toggle.setAttribute('aria-expanded', String(visible));
-  });
-  statuses.set(word, readStatus(word));
-  entry.addEventListener('change', event => {
-    const input = event.target;
-    const value = input.checked ? input.value : null;
-    statuses.set(word, value);
-    try {
-      if (value) localStorage.setItem(prefix + word, value);
-      else localStorage.removeItem(prefix + word);
-    } catch { document.querySelector('#warning').hidden = false; }
-    refresh();
-    if (entry.hidden) filters.find(button => button.dataset.filter === filter).focus();
-  });
+function record(value) {
+  if (!active) return;
+  const word = active, items = list(), index = items.indexOf(word);
+  const previous = statuses.get(word.id);
+  if (previous !== value) lastChange = {word, previous, filter};
+  write(word.id, value);
+  $('feedback').textContent = word.term + (value ? ' · 已標為「' + labels[value] + '」' : ' · 已清除標記');
+  const remaining = list();
+  if (value || !remaining.includes(word)) {
+    active = items[index + 1] || (remaining.includes(word) ? null : remaining[0]);
+  }
+  render();
+  if (!active) $('restart').focus({preventScroll:true});
 }
-for (const card of cards) {
-  const details = card.querySelector('details');
-  details.addEventListener('toggle', () => {
-    if (filter === 'all') details.querySelector('summary').textContent = (details.open ? '收起相關字詞' : '展開相關字詞') + '（' + details.querySelectorAll('.entry').length + '）';
-  });
+function undo() {
+  if (!lastChange) return;
+  const change = lastChange;
+  write(change.word.id, change.previous);
+  filter = change.filter;
+  active = change.word;
+  lastChange = null;
+  $('feedback').textContent = active.term + ' · 已復原為「' + (labels[change.previous] || '未標記') + '」';
+  render();
+  card.focus({preventScroll:true});
 }
-for (const button of filters) {
-  button.addEventListener('click', () => {
-    if (filter === 'all') {
-      openGroups.clear();
-      for (const details of document.querySelectorAll('details[open]')) openGroups.add(details);
-    }
-    filter = button.dataset.filter;
-    if (filter === 'all') for (const card of cards) {
-      const details = card.querySelector('details');
-      details.open = openGroups.has(details);
-    }
-    for (const other of filters) other.setAttribute('aria-pressed', String(other === button));
-    refresh();
-  });
+for (const w of words) statuses.set(w.id, read(w.id));
+for (const button of filters) button.onclick = () => {
+  filter = button.dataset.filter;
+  active = list()[0];
+  $('feedback').textContent = '';
+  render();
+};
+$('prev').onclick = () => { const items=list(); active=items[items.indexOf(active)-1]; render(); };
+$('next').onclick = () => { const items=list(); active=items[items.indexOf(active)+1]; render(); };
+$('restart').onclick = () => { if (!list().length) filter='all'; active=list()[0]; render(); card.focus(); };
+$('undo').onclick = undo;
+$('clear').onclick = () => record(null);
+$('left').onclick = () => { if (!busy) record('review'); };
+$('right').onclick = () => { if (!busy) record('known'); };
+card.onclick = event => {
+  if (busy || (ignorePointerClick && event.detail !== 0)) return;
+  card.setAttribute('aria-expanded', String(card.getAttribute('aria-expanded') !== 'true'));
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+function transform(x) { return 'translateX(' + x + 'px) rotate(' + Math.max(-8,Math.min(8,x/24)) + 'deg)'; }
+function settle(dx, value) {
+  const start = transform(dx);
+  stopMotion();
+  if (reduced.matches || !card.animate) { if (value) record(value); return; }
+  busy = !!value;
+  const end = value ? transform(Math.sign(dx) * card.offsetWidth) : transform(0);
+  animation = card.animate([{transform:start},{transform:end}], {duration:value ? 145 : 170,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});
+  animation.onfinish = () => { stopMotion(); if (value) record(value); };
 }
-window.addEventListener('storage', event => {
-  if (event.key === null || event.key.startsWith(prefix)) {
-    for (const entry of entries) statuses.set(entry.dataset.word, readStatus(entry.dataset.word));
-    refresh();
+card.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0 || busy) return;
+  const startOffset = new DOMMatrix(getComputedStyle(card).transform === 'none' ? undefined : getComputedStyle(card).transform).m41;
+  stopMotion();
+  ignorePointerClick = false;
+  gesture = {id:e.pointerId, x:e.clientX, y:e.clientY, startOffset, axis:'', time:e.timeStamp, lastX:e.clientX, velocity:0};
+  card.setPointerCapture(e.pointerId);
+};
+function moved(e) {
+  if (!gesture || e.pointerId !== gesture.id) return;
+  const dx=e.clientX-gesture.x, dy=e.clientY-gesture.y;
+  if (!gesture.axis && Math.max(Math.abs(dx),Math.abs(dy))>=9) {
+    gesture.axis = Math.abs(dx)>1.2*Math.abs(dy) ? 'x' : 'y';
+    ignorePointerClick = true;
+  }
+  if (gesture.axis !== 'x') return;
+  const dt=e.timeStamp-gesture.time;
+  if (dt>0 && e.clientX!==gesture.lastX) {
+    gesture.velocity=(e.clientX-gesture.lastX)/dt;
+    gesture.time=e.timeStamp;
+    gesture.lastX=e.clientX;
+  }
+  card.classList.add('dragging');
+  card.style.transform=transform(gesture.startOffset+dx);
+  const cue=$('cue'), ready=Math.abs(dx)>=threshold();
+  cue.hidden=false;
+  cue.classList.toggle('left',dx<0);
+  cue.textContent=(dx<0?'← 不熟':'已背 →')+' · '+(ready?'放手標記':'再滑一點');
+}
+function threshold() { return Math.min(96,card.offsetWidth*.24); }
+card.onpointermove=moved;
+card.onpointerup=e=>{
+  if (!gesture || e.pointerId!==gesture.id) return;
+  moved(e);
+  const dx=e.clientX-gesture.x, offset=dx+gesture.startOffset;
+  const fling=Math.abs(dx)>35 && Math.sign(dx)===Math.sign(gesture.velocity) && Math.abs(gesture.velocity)>.65 && e.timeStamp-gesture.time<90;
+  const commit=gesture.axis==='x' && (Math.abs(dx)>=threshold() || fling);
+  if (gesture.axis==='x') settle(offset,commit ? (dx>0?'known':'review') : null);
+  else stopMotion();
+};
+function cancelGesture(e) {
+  if (gesture && gesture.id===e.pointerId) {
+    ignorePointerClick=true;
+    if (gesture.axis==='x') settle(gesture.lastX-gesture.x+gesture.startOffset,null);
+    else stopMotion();
+  }
+}
+card.onpointercancel=cancelGesture;
+card.onlostpointercapture=cancelGesture;
+window.addEventListener('storage',e=>{
+  if (e.key===null || e.key.startsWith(prefix)) {
+    for (const w of words) statuses.set(w.id,read(w.id));
+    lastChange=null;
+    render();
   }
 });
-refresh();
+render();
 </script>
 </body></html>
