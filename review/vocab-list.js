@@ -44,6 +44,7 @@ function refresh() {
       const entry = entries.get(word.id);
       const mark = statuses.get(word.id);
       entry.hidden = !matches(word);
+      entry.dataset.mark = mark || '';
       entry.querySelector('.status').textContent = labels[mark] || '未標記';
       for (const button of entry.querySelectorAll('[data-mark]')) {
         button.setAttribute('aria-pressed', String(mark === button.dataset.mark));
@@ -94,9 +95,32 @@ function attachSwipe(face, word) {
   const cue = face.previousElementSibling;
   const status = face.querySelector('.status');
   const limit = () => Math.min(54, face.offsetWidth * 0.13);
+  const stamp = face.nextElementSibling;
   let armed = 0;
+  let pending = false;
+  stamp.onanimationend = event => { if (event.target === stamp) stamp.classList.remove('show'); };
+  function buzz(ms) { try { navigator.vibrate?.(ms); } catch {} }
+  function arm(value) {
+    if (value === armed) return;
+    armed = value;
+    cue.classList.toggle('armed', value !== 0);
+    if (value) buzz(10);
+  }
+  // Releasing covers the card with a full-colour stamp, so the mark is felt at the moment of letting go.
+  function commit(value) {
+    stamp.className = 'stamp ' + value;
+    stamp.firstChild.textContent = value === 'known' ? '✓ 已背' : '不熟 · 再複習';
+    void stamp.offsetWidth;
+    stamp.classList.add('show');
+    buzz(18);
+    const expands = word.id === word.group && value === 'known';
+    if (filter === 'all' || filter === value || expands) return markWord(word, value);
+    // The card is about to leave this filtered list: let the stamp be seen first.
+    pending = true;
+    setTimeout(() => { pending = false; markWord(word, value); }, 420);
+  }
   function settle() {
-    armed = 0;
+    arm(0);
     status.textContent = labels[statuses.get(word.id)] || '未標記';
     face.classList.remove('dragging');
     face.style.transform = '';
@@ -105,6 +129,7 @@ function attachSwipe(face, word) {
   // Vertical drags stay with the browser. DragGesture locks its axis once per contact.
   new VocabGesture.DragGesture(face, state => {
     const {event, active, last, movement:[dx], swipe:[flick], canceled, tap} = state;
+    if (pending) return;
     if (tap) { if (last) settle(); return; }
     if (canceled || event.type.includes('cancel') || event.touches?.length > 1) {
       settle();
@@ -113,19 +138,19 @@ function attachSwipe(face, word) {
     }
     if (active) {
       if (event.type === 'touchmove' && event.cancelable) event.preventDefault();
-      if (Math.abs(dx) >= limit()) armed = Math.sign(dx);
-      else if (dx * armed < limit() * 0.5) armed = 0;
+      if (Math.abs(dx) >= limit()) arm(Math.sign(dx));
+      else if (dx * armed < limit() * 0.5) arm(0);
       face.classList.add('dragging');
       const distance = Math.sign(dx) * Math.min(Math.abs(dx), face.offsetWidth * 0.55);
       face.style.transform = 'translateX(' + distance + 'px)';
       cue.classList.toggle('left', dx < 0);
-      cue.textContent = dx < 0 ? '← 不熟' : '已背 →';
+      cue.textContent = armed ? (dx < 0 ? '放手 ✓ 不熟' : '已背 ✓ 放手') : (dx < 0 ? '← 不熟' : '已背 →');
       status.textContent = armed ? '放手標為' + (armed < 0 ? '不熟' : '已背') : '繼續左右滑';
     }
     if (last) {
       const direction = armed || (Math.sign(dx) === flick ? flick : 0);
       settle();
-      if (direction) markWord(word, direction < 0 ? 'review' : 'known');
+      if (direction) commit(direction < 0 ? 'review' : 'known');
     }
   }, {
     axis:'x', axisThreshold:{touch:3, mouse:3, pen:3}, threshold:4,
