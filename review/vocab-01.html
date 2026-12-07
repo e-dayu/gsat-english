@@ -6,52 +6,48 @@
 <meta name="theme-color" content="#fbfaf7">
 <title>單字複習 01｜把想法連成句</title>
 <style>
-:root { color-scheme:light; --paper:#fbfaf7; --ink:#1d302f; --muted:#626e70; --teal:#125d5c; --line:#d4dcd7; --rust:#92442e; }
+:root { color-scheme:light; --paper:#fbfaf7; --ink:#20312e; --muted:#636e6a; --teal:#145e52; --line:#d4dcd6; --rust:#93432b; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Times New Roman",Times,"Microsoft JhengHei","PingFang TC",serif; }
-main { max-width:620px; margin:auto; padding:14px 16px max(30px,env(safe-area-inset-bottom)); }
-h1 { margin:0 0 12px; font-size:clamp(25px,5vw,32px); line-height:1.25; }
-a,summary { color:var(--teal); }
-a { display:inline-flex; min-height:44px; align-items:center; text-underline-offset:3px; }
-.kicker { font-size:14px; font-weight:bold; margin:5px 0; color:var(--teal); }
-button { font:inherit; color:inherit; cursor:pointer; min-height:44px; background:white; border:1px solid var(--line); border-radius:10px; padding:6px 14px; }
-button:disabled { opacity:.42; cursor:default; }
-:focus-visible { outline:3px solid #9b591c; outline-offset:3px; }
-.filters,.row,.links,.actions,.navigation { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.filters button { flex:1; padding:6px; }
+main { max-width:680px; margin:auto; padding:12px 16px calc(108px + env(safe-area-inset-bottom)); }
+a { color:var(--teal); display:inline-flex; align-items:center; min-height:44px; }
+h1 { margin:1px 0 12px; font-size:clamp(26px,5vw,32px); line-height:1.3; }
+.kicker { font-size:14px; font-weight:bold; margin:5px 0 0; color:var(--teal); }
+button { font:inherit; color:inherit; cursor:pointer; min-height:46px; background:white; border:1px solid var(--line); border-radius:9px; padding:7px 12px; }
+:focus-visible { outline:3px solid #9e5d16; outline-offset:2px; }
+.filters,.marks { display:flex; gap:8px; }
+.filters button,.marks button { flex:1; }
 .filters button[aria-pressed="true"] { color:white; background:var(--teal); border-color:var(--teal); }
-.help { font-size:15px; margin:12px 0 6px; }
-.row,.navigation { justify-content:space-between; }
-.row { padding:3px 2px 6px; color:var(--muted); font-size:14px; }
-.stage { overflow:hidden; padding:7px 7px 10px; margin:0 -7px; }
-#card { display:flex; flex-direction:column; text-align:start; width:100%; min-height:250px; position:relative;
-  padding:clamp(18px,4vw,28px); border:1px solid #b8c9c0; border-top:4px solid var(--teal); border-radius:16px;
-  box-shadow:0 3px 9px #253e3212; background:white; touch-action:pan-y pinch-zoom; cursor:grab;
-  user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
-#card.dragging { cursor:grabbing; }
-.meta { display:flex; width:100%; justify-content:space-between; gap:8px; align-items:center; font-size:14px; color:var(--muted); }
-.tag { font-weight:bold; color:var(--teal); }
-.term { display:block; font-size:clamp(36px,8vw,48px); line-height:1.1; font-weight:bold; margin:17px 0 3px; }
+.help { font-size:15px; margin:10px 0 18px; }
+.group { margin:16px 0 24px; }
+.entry { border:1px solid #bfcec5; border-radius:15px; background:white; overflow:hidden; margin:8px 0; }
+.stage { position:relative; overflow:hidden; isolation:isolate; }
+.face { position:relative; display:block; width:100%; text-align:start; padding:16px 18px 14px; border:0; border-top:3px solid var(--teal); border-radius:0; background:white;
+  touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; cursor:grab; transition:transform 150ms cubic-bezier(.2,.7,.2,1); }
+.face.dragging { transition:none; cursor:grabbing; }
+.face:focus-visible { outline-offset:-3px; }
+.meta { display:flex; justify-content:space-between; color:var(--muted); font-size:14px; gap:8px; }
+.term { display:block; font-size:clamp(34px,7vw,44px); font-weight:bold; line-height:1.15; margin:8px 0 3px; }
 [lang="en"] { font-family:"Times New Roman",Times,serif; }
-.zh { display:block; color:var(--muted); font-size:14px; }
-.sentence { display:block; border-top:1px solid var(--line); width:100%; padding-top:14px; margin:15px 0 4px; font-size:clamp(21px,4vw,25px); line-height:1.24; }
-#card[aria-expanded="false"] .zh { visibility:hidden; }
-.cue { position:absolute; top:10px; right:12px; background:#f1f7f4; color:var(--teal); border:2px solid currentColor; border-radius:7px; padding:4px 12px; font-weight:bold; pointer-events:none; }
-.cue.left { right:auto; left:12px; color:var(--rust); background:#fff7f1; }
-.actions { flex-wrap:nowrap; margin:2px 0 6px; }
-.actions button { flex:1; min-height:48px; font-weight:bold; }
-#left { color:var(--rust); background:#fff4ec; border-color:#dec2af; }
-#right { color:var(--teal); background:#eaf4ef; border-color:#b5d2c2; }
-.navigation button,.plain { border:0; background:none; text-decoration:underline; text-underline-offset:3px; color:var(--teal); }
-.navigation button { padding:6px; }
-details { border-top:1px solid var(--line); margin:3px 0; }
-summary { padding:10px 2px; cursor:pointer; min-height:44px; }
-.links { padding:1px 0 10px; }
-.links button[aria-current="true"] { border-color:var(--teal); color:var(--teal); }
-#feedback { font-size:15px; }
-.feedback-row { min-height:44px; }
-.empty { background:white; padding:24px; border:1px solid var(--line); border-radius:15px; }
+.zh { display:block; color:var(--muted); font-size:14px; line-height:1.5; }
+.sentence { display:block; border-top:1px solid var(--line); padding-top:9px; margin:10px 0 3px; font-size:clamp(21px,4vw,24px); line-height:1.3; }
+.face[aria-expanded="false"] .zh { visibility:hidden; }
+.direction { position:absolute; inset:0; display:flex; align-items:center; padding:5px 10px; font-weight:bold; background:#e2f0e9; color:var(--teal); }
+.direction.left { justify-content:flex-end; background:#fae9df; color:var(--rust); }
+.marks { padding:0 12px 10px; }
+.marks button { border:1px solid var(--line); font-size:16px; }
+.marks .review { color:var(--rust); }
+.marks .known { color:var(--teal); }
+.review[aria-pressed="true"] { background:#fff1e8; border-color:var(--rust); }
+.known[aria-pressed="true"] { background:#eaf4ef; border-color:var(--teal); }
+.fold { width:100%; min-height:52px; display:flex; justify-content:space-between; align-items:center; background:#eaf1ed; color:var(--teal); font-size:17px; font-weight:bold; padding:10px 16px; }
+.children { padding-left:12px; border-left:3px solid #c9dad1; }
+.children .face { border-color:#b5c9bf; }
+.children .term { font-size:clamp(30px,6vw,36px); }
+.feedback { position:fixed; z-index:3; bottom:max(9px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(620px,calc(100% - 24px)); display:flex; align-items:center; justify-content:space-between; gap:10px; border-radius:12px; background:#223a34; color:white; padding:6px 9px 6px 14px; box-shadow:0 2px 9px #20312e28; font-size:15px; }
+.feedback button { background:transparent; border:1px solid #83958c; color:white; white-space:nowrap; }
 [hidden] { display:none !important; }
+@media(prefers-reduced-motion:reduce) { .face { transition:none; } }
 </style>
 </head>
 <body>
@@ -64,27 +60,25 @@ summary { padding:10px 2px; cursor:pointer; min-height:44px; }
 <button data-filter="review" aria-pressed="false">不熟 <span>0</span></button>
 <button data-filter="known" aria-pressed="false">已背 <span>0</span></button>
 </div>
-<p class="help" id="guide"><b>點卡看中文，再點收起。</b>左滑標「不熟」，右滑標「已背」，放手換下一張。也可以點卡片下方的按鈕。</p>
-<section id="deck" aria-label="單字卡">
-<div class="row"><span id="position"></span><span id="status"></span></div>
-<div class="stage">
-<button type="button" id="card" aria-expanded="false" aria-describedby="guide" aria-controls="meaning translation">
-<span id="family" class="meta"></span>
-<span id="term" lang="en" class="term"></span>
-<span id="meaning" class="zh"></span>
-<span id="example" lang="en" class="sentence"></span>
-<span id="translation" class="zh"></span>
-<span id="cue" aria-hidden="true" class="cue" hidden></span>
-</button>
-</div>
-<div class="actions"><button id="left">← 不熟</button><button id="right">已背 →</button></div>
-<div class="navigation"><button id="prev">‹ 上一張</button><button id="clear" hidden>清除這張標記</button><button id="next">下一張 ›</button></div>
-<details id="related"><summary>展開相關字詞</summary><div class="links" id="links"></div></details>
-</section>
-<div class="empty" id="end" hidden><p id="endText"></p><button id="restart">再看一次</button></div>
-<div class="links feedback-row"><span role="status" id="feedback"></span><button class="plain" id="undo" hidden>復原上一步</button></div>
+<p class="help"><b>上下滑瀏覽，點卡看中文。</b>左滑標「不熟」，右滑標「已背」，也可點按鈕。主詞條背完，延伸詞會在下方展開。</p>
 <p id="warning" role="status" hidden>目前的瀏覽器無法保存標記。</p>
+<div id="groups"></div>
+<p id="empty" hidden></p>
+<div id="notice" class="feedback" hidden><span id="message" role="status"></span><button id="undo">復原</button></div>
 </main>
+<template id="entry-template">
+<article class="entry">
+  <div class="stage"><span class="direction" aria-hidden="true"></span>
+    <button class="face" type="button" aria-expanded="false">
+      <span class="meta"><span class="kind"></span><span class="status"></span></span>
+      <span class="term" lang="en"></span><span class="zh meaning"></span>
+      <span class="sentence" lang="en"></span><span class="zh translation"></span>
+    </button>
+  </div>
+  <div class="marks"><button class="review" data-mark="review">← 不熟</button><button class="known" data-mark="known">已背 →</button></div>
+</article>
+</template>
+
 <script id="word-data" type="application/json">
 [
  {
@@ -289,189 +283,6 @@ summary { padding:10px 2px; cursor:pointer; min-height:44px; }
  }
 ]
 </script>
-<script>
-'use strict';
-const words = JSON.parse(document.querySelector('#word-data').textContent);
-const byId = new Map(words.map(word => [word.id, word]));
-const $ = id => document.getElementById(id);
-const card = $('card');
-const filters = [...document.querySelectorAll('[data-filter]')];
-const labels = {known:'已背', review:'不熟'};
-const prefix = 'gsat-vocab:set01:';
-const statuses = new Map();
-let filter = 'all', active = words[0], lastChange = null, gesture = null, animation = null;
-let ignorePointerClick = false, busy = false;
-function read(id) {
-  try { return localStorage.getItem(prefix + id); }
-  catch { $('warning').hidden = false; return null; }
-}
-function write(id, value) {
-  statuses.set(id, value);
-  try {
-    if (value) localStorage.setItem(prefix + id, value);
-    else localStorage.removeItem(prefix + id);
-  } catch { $('warning').hidden = false; }
-}
-function list() { return words.filter(word => filter === 'all' || statuses.get(word.id) === filter); }
-function stopMotion() {
-  if (animation) animation.cancel();
-  animation = null;
-  busy = false;
-  gesture = null;
-  card.style.transform = '';
-  card.classList.remove('dragging');
-  $('cue').hidden = true;
-}
-function render() {
-  stopMotion();
-  const items = list();
-  if (active && !items.includes(active)) active = items[0];
-  for (const button of filters) {
-    const f = button.dataset.filter;
-    button.setAttribute('aria-pressed', String(f === filter));
-    button.querySelector('span').textContent = f === 'all' ? words.length : words.filter(w => statuses.get(w.id) === f).length;
-  }
-  $('deck').hidden = !active;
-  $('end').hidden = !!active;
-  $('undo').hidden = !lastChange;
-  if (!active) {
-    $('endText').textContent = items.length ? '這一輪已看完。' : '目前沒有標為「' + labels[filter] + '」的字詞。';
-    $('restart').textContent = items.length ? '從第一張再看一次' : '回到全部單字';
-    return;
-  }
-  const index = items.indexOf(active);
-  $('position').textContent = '第 ' + (index + 1) + '／' + items.length + ' 張';
-  $('status').textContent = labels[statuses.get(active.id)] || '未標記';
-  $('clear').hidden = !statuses.get(active.id);
-  $('prev').disabled = index === 0;
-  $('next').disabled = index === items.length - 1;
-  $('term').textContent = active.term;
-  $('meaning').textContent = active.meaning;
-  $('example').textContent = active.example;
-  $('translation').textContent = active.translation;
-  $('family').textContent = active.id === active.group ? '主詞條' : byId.get(active.group).term + ' 的延伸詞';
-  card.setAttribute('aria-expanded', 'false');
-  $('related').open = false;
-  const related = items.filter(w => w.group === active.group && w !== active);
-  $('related').hidden = !related.length;
-  $('links').replaceChildren(...related.map(w => {
-    const button = document.createElement('button');
-    button.lang = 'en';
-    button.textContent = w.term;
-    button.onclick = () => { active = w; render(); card.focus({preventScroll:true}); };
-    return button;
-  }));
-}
-function record(value) {
-  if (!active) return;
-  const word = active, items = list(), index = items.indexOf(word);
-  const previous = statuses.get(word.id);
-  if (previous !== value) lastChange = {word, previous, filter};
-  write(word.id, value);
-  $('feedback').textContent = word.term + (value ? ' · 已標為「' + labels[value] + '」' : ' · 已清除標記');
-  const remaining = list();
-  if (value || !remaining.includes(word)) {
-    active = items[index + 1] || (remaining.includes(word) ? null : remaining[0]);
-  }
-  render();
-  if (!active) $('restart').focus({preventScroll:true});
-}
-function undo() {
-  if (!lastChange) return;
-  const change = lastChange;
-  write(change.word.id, change.previous);
-  filter = change.filter;
-  active = change.word;
-  lastChange = null;
-  $('feedback').textContent = active.term + ' · 已復原為「' + (labels[change.previous] || '未標記') + '」';
-  render();
-  card.focus({preventScroll:true});
-}
-for (const w of words) statuses.set(w.id, read(w.id));
-for (const button of filters) button.onclick = () => {
-  filter = button.dataset.filter;
-  active = list()[0];
-  $('feedback').textContent = '';
-  render();
-};
-$('prev').onclick = () => { const items=list(); active=items[items.indexOf(active)-1]; render(); };
-$('next').onclick = () => { const items=list(); active=items[items.indexOf(active)+1]; render(); };
-$('restart').onclick = () => { if (!list().length) filter='all'; active=list()[0]; render(); card.focus(); };
-$('undo').onclick = undo;
-$('clear').onclick = () => record(null);
-$('left').onclick = () => { if (!busy) record('review'); };
-$('right').onclick = () => { if (!busy) record('known'); };
-card.onclick = event => {
-  if (busy || (ignorePointerClick && event.detail !== 0)) return;
-  card.setAttribute('aria-expanded', String(card.getAttribute('aria-expanded') !== 'true'));
-};
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-function transform(x) { return 'translateX(' + x + 'px) rotate(' + Math.max(-8,Math.min(8,x/24)) + 'deg)'; }
-function settle(dx, value) {
-  const start = transform(dx);
-  stopMotion();
-  if (reduced.matches || !card.animate) { if (value) record(value); return; }
-  busy = !!value;
-  const end = value ? transform(Math.sign(dx) * card.offsetWidth) : transform(0);
-  animation = card.animate([{transform:start},{transform:end}], {duration:value ? 145 : 170,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});
-  animation.onfinish = () => { stopMotion(); if (value) record(value); };
-}
-card.onpointerdown = e => {
-  if (!e.isPrimary || e.button !== 0 || busy) return;
-  const startOffset = new DOMMatrix(getComputedStyle(card).transform === 'none' ? undefined : getComputedStyle(card).transform).m41;
-  stopMotion();
-  ignorePointerClick = false;
-  gesture = {id:e.pointerId, x:e.clientX, y:e.clientY, startOffset, axis:'', time:e.timeStamp, lastX:e.clientX, velocity:0};
-  card.setPointerCapture(e.pointerId);
-};
-function moved(e) {
-  if (!gesture || e.pointerId !== gesture.id) return;
-  const dx=e.clientX-gesture.x, dy=e.clientY-gesture.y;
-  if (!gesture.axis && Math.max(Math.abs(dx),Math.abs(dy))>=9) {
-    gesture.axis = Math.abs(dx)>1.2*Math.abs(dy) ? 'x' : 'y';
-    ignorePointerClick = true;
-  }
-  if (gesture.axis !== 'x') return;
-  const dt=e.timeStamp-gesture.time;
-  if (dt>0 && e.clientX!==gesture.lastX) {
-    gesture.velocity=(e.clientX-gesture.lastX)/dt;
-    gesture.time=e.timeStamp;
-    gesture.lastX=e.clientX;
-  }
-  card.classList.add('dragging');
-  card.style.transform=transform(gesture.startOffset+dx);
-  const cue=$('cue'), ready=Math.abs(dx)>=threshold();
-  cue.hidden=false;
-  cue.classList.toggle('left',dx<0);
-  cue.textContent=(dx<0?'← 不熟':'已背 →')+' · '+(ready?'放手標記':'再滑一點');
-}
-function threshold() { return Math.min(96,card.offsetWidth*.24); }
-card.onpointermove=moved;
-card.onpointerup=e=>{
-  if (!gesture || e.pointerId!==gesture.id) return;
-  moved(e);
-  const dx=e.clientX-gesture.x, offset=dx+gesture.startOffset;
-  const fling=Math.abs(dx)>35 && Math.sign(dx)===Math.sign(gesture.velocity) && Math.abs(gesture.velocity)>.65 && e.timeStamp-gesture.time<90;
-  const commit=gesture.axis==='x' && (Math.abs(dx)>=threshold() || fling);
-  if (gesture.axis==='x') settle(offset,commit ? (dx>0?'known':'review') : null);
-  else stopMotion();
-};
-function cancelGesture(e) {
-  if (gesture && gesture.id===e.pointerId) {
-    ignorePointerClick=true;
-    if (gesture.axis==='x') settle(gesture.lastX-gesture.x+gesture.startOffset,null);
-    else stopMotion();
-  }
-}
-card.onpointercancel=cancelGesture;
-card.onlostpointercapture=cancelGesture;
-window.addEventListener('storage',e=>{
-  if (e.key===null || e.key.startsWith(prefix)) {
-    for (const w of words) statuses.set(w.id,read(w.id));
-    lastChange=null;
-    render();
-  }
-});
-render();
-</script>
+<script src="vendor/use-gesture-10.3.1.min.js"></script>
+<script src="vocab-list.js"></script>
 </body></html>
