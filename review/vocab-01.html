@@ -5,64 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbfaf7">
 <title>單字複習 01｜把想法連成句</title>
-<style>
-:root { color-scheme:light; --paper:#fbfaf7; --ink:#20312e; --muted:#636e6a; --teal:#145e52; --line:#d4dcd6; --rust:#93432b; }
-* { box-sizing:border-box; }
-html,body { overflow-x:hidden; overflow-x:clip; }
-body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Times New Roman",Times,"Microsoft JhengHei","PingFang TC",serif; }
-main { max-width:680px; margin:auto; padding:12px 16px calc(108px + env(safe-area-inset-bottom)); }
-a { color:var(--teal); display:inline-flex; align-items:center; min-height:44px; }
-h1 { margin:1px 0 12px; font-size:clamp(26px,5vw,32px); line-height:1.3; }
-.title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:1px 0 12px; }
-.title h1 { margin:0; }
-#reset { flex:none; min-height:40px; padding:4px 12px; font-size:14px; color:var(--muted); }
-.kicker { font-size:14px; font-weight:bold; margin:5px 0 0; color:var(--teal); }
-button { font:inherit; color:inherit; cursor:pointer; min-height:46px; background:white; border:1px solid var(--line); border-radius:9px; padding:7px 12px; }
-:focus-visible { outline:3px solid #9e5d16; outline-offset:2px; }
-.filters { display:flex; gap:8px; }
-.filters button { flex:1; }
-.filters button[aria-pressed="true"] { color:white; background:var(--teal); border-color:var(--teal); }
-.help { font-size:15px; margin:10px 0 18px; }
-.group { margin:16px 0 24px; }
-.entry { border:1px solid #bfcec5; border-radius:15px; background:white; overflow:hidden; margin:8px 0; transform-origin:50% 130%; }
-.entry.dragging,.entry.lifted { position:relative; z-index:2; box-shadow:0 10px 26px #20312e33; will-change:transform; }
-.stage { position:relative; overflow:hidden; isolation:isolate; }
-.face { position:relative; display:block; width:100%; text-align:start; padding:16px 18px 14px; border:0; border-top:5px solid var(--teal); border-radius:0; background:white;
-  touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; cursor:grab; }
-.dragging .face { cursor:grabbing; }
-.face:focus-visible { outline-offset:-3px; }
-.meta { display:flex; justify-content:space-between; color:var(--muted); font-size:14px; gap:8px; }
-.term { display:block; font-size:clamp(34px,7vw,44px); font-weight:bold; line-height:1.15; margin:8px 0 3px; }
-[lang="en"] { font-family:"Times New Roman",Times,serif; }
-.zh { display:block; color:var(--muted); font-size:14px; line-height:1.5; }
-.sentence { display:block; border-top:1px solid var(--line); padding-top:9px; margin:10px 0 3px; font-size:clamp(21px,4vw,24px); line-height:1.3; }
-.face[aria-expanded="false"] .zh { visibility:hidden; }
-.verdict { position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; background:rgb(20 94 82 / .1); color:var(--teal); opacity:var(--pull,0); pointer-events:none; }
-.verdict.review { background:rgb(147 67 43 / .1); color:var(--rust); }
-.verdict span { padding:1px 12px; border:1px solid; border-radius:99px; background:rgb(255 255 255 / .94); font-size:15px; font-weight:bold; letter-spacing:.08em; transition:background-color 120ms,color 120ms; }
-.verdict.armed span { background:var(--teal); border-color:var(--teal); color:white; }
-.verdict.review.armed span { background:var(--rust); border-color:var(--rust); }
-.entry.compact .face { padding:11px 18px; }
-.entry.compact :is(.meta,.zh,.sentence) { display:none; }
-.entry.compact .term { margin:0; font-size:24px; color:#3c5a52; }
-.status { border-radius:99px; padding:0 9px; white-space:nowrap; }
-.entry[data-mark="known"] .face { background:#f2f9f5; border-top-color:var(--teal); }
-.entry[data-mark="review"] .face { background:#fff6f0; border-top-color:var(--rust); }
-.entry[data-mark="known"] .status { background:var(--teal); color:white; font-weight:bold; }
-.entry[data-mark="review"] .status { background:var(--rust); color:white; font-weight:bold; }
-.children .entry { border-color:#c3cbdf; background:#f5f7fc; }
-.children .face { border-top:0; background:#f5f7fc; }
-.children .kind { color:#4d5f8c; font-weight:bold; }
-.children .term { font-size:clamp(30px,6vw,36px); }
-.children .entry[data-mark="known"] .face { border-top-color:var(--teal); background:#f2f9f5; }
-.children .entry[data-mark="review"] .face { border-top-color:var(--rust); background:#fff6f0; }
-.feedback { position:fixed; z-index:3; bottom:max(9px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(620px,calc(100% - 24px)); display:flex; align-items:center; justify-content:space-between; gap:10px; border-radius:12px; background:#223a34; color:white; padding:6px 9px 6px 14px; box-shadow:0 2px 9px #20312e28; font-size:15px; }
-.feedback button { background:transparent; border:1px solid #83958c; color:white; white-space:nowrap; }
-[hidden] { display:none !important; }
-@media(prefers-reduced-motion:reduce) { .verdict span { transition:none; } }
-</style>
+<link rel="stylesheet" href="vocab-cards.css?v=11">
 </head>
-<body>
+<body data-set="01">
 <main>
 <a href="../index.html#review">← 回錯題補強專區</a>
 <p class="kicker">單字複習 · 第 1 份</p>
@@ -296,5 +241,5 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 ]
 </script>
 <script src="vendor/use-gesture-10.3.1.min.js"></script>
-<script src="vocab-list.js?v=10"></script>
+<script src="vocab-list.js?v=11"></script>
 </body></html>

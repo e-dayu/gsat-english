@@ -1,6 +1,7 @@
 'use strict';
 const words = JSON.parse(document.querySelector('#word-data').textContent);
-const prefix = 'gsat-vocab:set01:';
+// Each page names its set in <body data-set="NN">, which keeps every set's records apart.
+const prefix = 'gsat-vocab:set' + document.body.dataset.set + ':';
 const labels = { known: '已背', review: '不熟' };
 const statuses = new Map();
 const groups = new Map();
