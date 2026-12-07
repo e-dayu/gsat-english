@@ -12,10 +12,10 @@ main { max-width:720px; margin:auto; padding:20px 16px 56px; }
 a, summary { color:var(--blue); }
 a { font-size:16px; }
 h1 { font-size:clamp(24px,5vw,32px); line-height:1.35; margin:4px 0 10px; }
-h2,h3,.sentence { font-family:Arial,sans-serif; }
-h2,h3 { line-height:1.25; margin:0; }
-h2 { font-size:24px; color:#8e252a; }
-h3 { font-size:20px; }
+h2,h3 { font-family:"Times New Roman",Times,serif; line-height:1.15; margin:0; }
+h2 { font-size:clamp(34px,6vw,40px); color:#8e252a; }
+h3 { font-size:clamp(29px,5vw,34px); }
+.sentence { font-family:Arial,sans-serif; }
 .kicker { color:var(--blue); font-size:15px; margin:20px 0 4px; font-weight:700; }
 .intro { margin:0 0 15px; }
 .tools { background:#ecf3f5; padding:12px 15px; border-radius:12px; }
@@ -23,10 +23,12 @@ h3 { font-size:20px; }
 .filters, .marks { display:flex; flex-wrap:wrap; gap:8px; }
 button, label { min-height:44px; display:inline-flex; align-items:center; cursor:pointer; font:inherit; }
 button { background:white; color:var(--blue); padding:5px 16px; border:1px solid #9baeb6; border-radius:9px; }
+.word-toggle { display:block; max-width:100%; text-align:left; font:inherit; color:inherit; background:transparent; border:0; border-radius:3px; padding:0; }
 button[aria-pressed="true"] { background:var(--blue); color:white; border-color:var(--blue); }
 .card { background:white; border:1px solid var(--line); margin:14px 0; border-radius:14px; padding:16px 19px 5px; }
 .sentence { font-size:19px; line-height:1.45; margin:9px 0 0; }
 .zh { color:var(--muted); font-size:14px; margin:3px 0; }
+.entry:not(.show-zh) > .zh { visibility:hidden; }
 .marks label { gap:6px; padding-right:12px; font-size:15px; }
 input { width:18px; height:18px; margin:0; accent-color:var(--blue); }
 details { border-top:1px solid var(--line); margin-top:4px; }
@@ -43,7 +45,7 @@ footer { margin:26px 0 0; }
 <a href="../index.html#review">← 回錯題補強專區</a>
 <p class="kicker">單字複習 · 第 1 份／共 10 份</p>
 <h1>把想法連成句</h1>
-<p class="intro">9 組主詞條搭配 16 個延伸字詞，練習表達原因、轉折與結論。每個詞都能單獨勾選，再點一次可取消。勾選記在這個瀏覽器。</p>
+<p class="intro">點英文單字可看中文釋義和例句翻譯，再點一次就收起。每個詞都能單獨勾選，記在這個瀏覽器。</p>
 <div class="tools">
 <p id="counts" role="status"></p>
 <div class="filters" role="group" aria-label="篩選字詞">
@@ -54,161 +56,161 @@ footer { margin:26px 0 0; }
 <p id="empty" role="status" hidden></p>
 <article class="card">
 <div class="entry" data-word="thanks-to">
-  <h2 lang="en">thanks to</h2><p class="zh">由於，多虧</p>
-  <p class="sentence" lang="en">Thanks to the volunteers, the library can stay open on Sundays.</p><p class="zh">多虧志工幫忙，圖書館星期日也能開放。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="thanks-to-meaning thanks-to-translation">thanks to</button></h2><p class="zh" id="thanks-to-meaning">由於，多虧</p>
+  <p class="sentence" lang="en">Thanks to the volunteers, the library can stay open on Sundays.</p><p class="zh" id="thanks-to-translation">多虧志工幫忙，圖書館星期日也能開放。</p>
   <div class="marks" role="group" aria-label="thanks to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（2）</summary>
 <div class="entry" data-word="due-to">
-  <h3 lang="en">due to</h3><p class="zh">由於，因為</p>
-  <p class="sentence" lang="en">The match was canceled due to heavy rain.</p><p class="zh">比賽因大雨而取消。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="due-to-meaning due-to-translation">due to</button></h3><p class="zh" id="due-to-meaning">由於，因為</p>
+  <p class="sentence" lang="en">The match was canceled due to heavy rain.</p><p class="zh" id="due-to-translation">比賽因大雨而取消。</p>
   <div class="marks" role="group" aria-label="due to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <div class="entry" data-word="contribute-to">
-  <h3 lang="en">contribute to</h3><p class="zh">促成，有助於</p>
-  <p class="sentence" lang="en">Regular feedback can contribute to better writing.</p><p class="zh">定期回饋有助於改善寫作。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="contribute-to-meaning contribute-to-translation">contribute to</button></h3><p class="zh" id="contribute-to-meaning">促成，有助於</p>
+  <p class="sentence" lang="en">Regular feedback can contribute to better writing.</p><p class="zh" id="contribute-to-translation">定期回饋有助於改善寫作。</p>
   <div class="marks" role="group" aria-label="contribute to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
 </article>
 <article class="card">
 <div class="entry" data-word="regardless-of">
-  <h2 lang="en">regardless of</h2><p class="zh">不論，不管</p>
-  <p class="sentence" lang="en">Everyone can join the club regardless of experience.</p><p class="zh">無論有沒有經驗，每個人都能加入社團。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="regardless-of-meaning regardless-of-translation">regardless of</button></h2><p class="zh" id="regardless-of-meaning">不論，不管</p>
+  <p class="sentence" lang="en">Everyone can join the club regardless of experience.</p><p class="zh" id="regardless-of-translation">無論有沒有經驗，每個人都能加入社團。</p>
   <div class="marks" role="group" aria-label="regardless of 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（2）</summary>
 <div class="entry" data-word="despite">
-  <h3 lang="en">despite</h3><p class="zh">儘管，雖然有</p>
-  <p class="sentence" lang="en">Despite the rain, we finished the race.</p><p class="zh">儘管下雨，我們還是跑完了比賽。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="despite-meaning despite-translation">despite</button></h3><p class="zh" id="despite-meaning">儘管，雖然有</p>
+  <p class="sentence" lang="en">Despite the rain, we finished the race.</p><p class="zh" id="despite-translation">儘管下雨，我們還是跑完了比賽。</p>
   <div class="marks" role="group" aria-label="despite 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <div class="entry" data-word="whether-or">
-  <h3 lang="en">whether … or …</h3><p class="zh">無論是……還是……</p>
-  <p class="sentence" lang="en">Whether you walk or take the bus, leave before eight.</p><p class="zh">無論你走路還是搭公車，都要在八點前出發。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="whether-or-meaning whether-or-translation">whether … or …</button></h3><p class="zh" id="whether-or-meaning">無論是……還是……</p>
+  <p class="sentence" lang="en">Whether you walk or take the bus, leave before eight.</p><p class="zh" id="whether-or-translation">無論你走路還是搭公車，都要在八點前出發。</p>
   <div class="marks" role="group" aria-label="whether … or … 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
 </article>
 <article class="card">
 <div class="entry" data-word="though">
-  <h2 lang="en">though</h2><p class="zh">不過，然而（句尾用法）</p>
-  <p class="sentence" lang="en">The room was tiny. It had a great view, though.</p><p class="zh">房間很小，不過景色很棒。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="though-meaning though-translation">though</button></h2><p class="zh" id="though-meaning">不過，然而（句尾用法）</p>
+  <p class="sentence" lang="en">The room was tiny. It had a great view, though.</p><p class="zh" id="though-translation">房間很小，不過景色很棒。</p>
   <div class="marks" role="group" aria-label="though 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（2）</summary>
 <div class="entry" data-word="although">
-  <h3 lang="en">although</h3><p class="zh">雖然（後接完整子句）</p>
-  <p class="sentence" lang="en">Although the room was tiny, it had a great view.</p><p class="zh">雖然房間很小，景色卻很棒。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="although-meaning although-translation">although</button></h3><p class="zh" id="although-meaning">雖然（後接完整子句）</p>
+  <p class="sentence" lang="en">Although the room was tiny, it had a great view.</p><p class="zh" id="although-translation">雖然房間很小，景色卻很棒。</p>
   <div class="marks" role="group" aria-label="although 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <div class="entry" data-word="however">
-  <h3 lang="en">however</h3><p class="zh">然而，不過</p>
-  <p class="sentence" lang="en">The plan sounded simple. However, it took weeks to carry out.</p><p class="zh">計畫聽起來簡單，實行起來卻花了好幾週。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="however-meaning however-translation">however</button></h3><p class="zh" id="however-meaning">然而，不過</p>
+  <p class="sentence" lang="en">The plan sounded simple. However, it took weeks to carry out.</p><p class="zh" id="however-translation">計畫聽起來簡單，實行起來卻花了好幾週。</p>
   <div class="marks" role="group" aria-label="however 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
 </article>
 <article class="card">
 <div class="entry" data-word="in-short">
-  <h2 lang="en">in short</h2><p class="zh">簡言之</p>
-  <p class="sentence" lang="en">The bus is cheaper and faster. In short, it is our best option.</p><p class="zh">公車更便宜也更快。簡言之，這是我們最佳的選擇。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="in-short-meaning in-short-translation">in short</button></h2><p class="zh" id="in-short-meaning">簡言之</p>
+  <p class="sentence" lang="en">The bus is cheaper and faster. In short, it is our best option.</p><p class="zh" id="in-short-translation">公車更便宜也更快。簡言之，這是我們最佳的選擇。</p>
   <div class="marks" role="group" aria-label="in short 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（2）</summary>
 <div class="entry" data-word="to-sum-up">
-  <h3 lang="en">to sum up</h3><p class="zh">總結來說</p>
-  <p class="sentence" lang="en">To sum up, the garden gives students a place to learn and relax.</p><p class="zh">總結來說，這座花園讓學生有個學習和放鬆的地方。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="to-sum-up-meaning to-sum-up-translation">to sum up</button></h3><p class="zh" id="to-sum-up-meaning">總結來說</p>
+  <p class="sentence" lang="en">To sum up, the garden gives students a place to learn and relax.</p><p class="zh" id="to-sum-up-translation">總結來說，這座花園讓學生有個學習和放鬆的地方。</p>
   <div class="marks" role="group" aria-label="to sum up 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <div class="entry" data-word="summary">
-  <h3 lang="en">summary</h3><p class="zh">摘要，概要（名詞）</p>
-  <p class="sentence" lang="en">Write a brief summary of the article in your own words.</p><p class="zh">用自己的話寫一段文章摘要。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="summary-meaning summary-translation">summary</button></h3><p class="zh" id="summary-meaning">摘要，概要（名詞）</p>
+  <p class="sentence" lang="en">Write a brief summary of the article in your own words.</p><p class="zh" id="summary-translation">用自己的話寫一段文章摘要。</p>
   <div class="marks" role="group" aria-label="summary 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
 </article>
 <article class="card">
 <div class="entry" data-word="among-others">
-  <h2 lang="en">among others</h2><p class="zh">其中包括……等（列舉一部分）</p>
-  <p class="sentence" lang="en">Our volunteers include teachers and nurses, among others.</p><p class="zh">我們的志工包括老師、護理師等人。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="among-others-meaning among-others-translation">among others</button></h2><p class="zh" id="among-others-meaning">其中包括……等（列舉一部分）</p>
+  <p class="sentence" lang="en">Our volunteers include teachers and nurses, among others.</p><p class="zh" id="among-others-translation">我們的志工包括老師、護理師等人。</p>
   <div class="marks" role="group" aria-label="among others 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（1）</summary>
 <div class="entry" data-word="including">
-  <h3 lang="en">including</h3><p class="zh">包括（放在例子前面）</p>
-  <p class="sentence" lang="en">Several clubs, including the art club, helped paint the wall.</p><p class="zh">好幾個社團幫忙彩繪牆面，其中包括美術社。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="including-meaning including-translation">including</button></h3><p class="zh" id="including-meaning">包括（放在例子前面）</p>
+  <p class="sentence" lang="en">Several clubs, including the art club, helped paint the wall.</p><p class="zh" id="including-translation">好幾個社團幫忙彩繪牆面，其中包括美術社。</p>
   <div class="marks" role="group" aria-label="including 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
 </article>
 <article class="card">
 <div class="entry" data-word="at-best">
-  <h2 lang="en">at best</h2><p class="zh">往好處估計也只有，充其量</p>
-  <p class="sentence" lang="en">Without more volunteers, we can help ten families at best.</p><p class="zh">如果沒有更多志工，我們充其量只能幫十戶家庭。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="at-best-meaning at-best-translation">at best</button></h2><p class="zh" id="at-best-meaning">往好處估計也只有，充其量</p>
+  <p class="sentence" lang="en">Without more volunteers, we can help ten families at best.</p><p class="zh" id="at-best-translation">如果沒有更多志工，我們充其量只能幫十戶家庭。</p>
   <div class="marks" role="group" aria-label="at best 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（1）</summary>
 <div class="entry" data-word="at-most">
-  <h3 lang="en">at most</h3><p class="zh">最多，至多（數量上限）</p>
-  <p class="sentence" lang="en">Each team may have at most ten members.</p><p class="zh">每隊最多可以有十名成員。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="at-most-meaning at-most-translation">at most</button></h3><p class="zh" id="at-most-meaning">最多，至多（數量上限）</p>
+  <p class="sentence" lang="en">Each team may have at most ten members.</p><p class="zh" id="at-most-translation">每隊最多可以有十名成員。</p>
   <div class="marks" role="group" aria-label="at most 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
 </article>
 <article class="card">
 <div class="entry" data-word="interestingly">
-  <h2 lang="en">interestingly</h2><p class="zh">有趣的是（副詞，評論整件事）</p>
-  <p class="sentence" lang="en">Interestingly, the quietest student asked the most questions.</p><p class="zh">有趣的是，最安靜的那位學生反而問了最多問題。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="interestingly-meaning interestingly-translation">interestingly</button></h2><p class="zh" id="interestingly-meaning">有趣的是（副詞，評論整件事）</p>
+  <p class="sentence" lang="en">Interestingly, the quietest student asked the most questions.</p><p class="zh" id="interestingly-translation">有趣的是，最安靜的那位學生反而問了最多問題。</p>
   <div class="marks" role="group" aria-label="interestingly 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（2）</summary>
 <div class="entry" data-word="interesting">
-  <h3 lang="en">interesting</h3><p class="zh">有趣的，引人注意的（描述事物）</p>
-  <p class="sentence" lang="en">The survey revealed an interesting pattern.</p><p class="zh">這份調查顯示了一個有趣的規律。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="interesting-meaning interesting-translation">interesting</button></h3><p class="zh" id="interesting-meaning">有趣的，引人注意的（描述事物）</p>
+  <p class="sentence" lang="en">The survey revealed an interesting pattern.</p><p class="zh" id="interesting-translation">這份調查顯示了一個有趣的規律。</p>
   <div class="marks" role="group" aria-label="interesting 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <div class="entry" data-word="be-interested-in">
-  <h3 lang="en">be interested in</h3><p class="zh">對……感興趣（描述人的感受）</p>
-  <p class="sentence" lang="en">I am interested in finding out why birds migrate.</p><p class="zh">我對探究鳥類遷徙的原因很感興趣。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="be-interested-in-meaning be-interested-in-translation">be interested in</button></h3><p class="zh" id="be-interested-in-meaning">對……感興趣（描述人的感受）</p>
+  <p class="sentence" lang="en">I am interested in finding out why birds migrate.</p><p class="zh" id="be-interested-in-translation">我對探究鳥類遷徙的原因很感興趣。</p>
   <div class="marks" role="group" aria-label="be interested in 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
 </article>
 <article class="card">
 <div class="entry" data-word="on-this-ground">
-  <h2 lang="en">on this ground</h2><p class="zh">基於這個理由，根據這一點</p>
-  <p class="sentence" lang="en">The report contained several errors. On this ground, the editor requested a revision.</p><p class="zh">這篇報告有幾個錯誤。基於這個理由，編輯要求修改。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="on-this-ground-meaning on-this-ground-translation">on this ground</button></h2><p class="zh" id="on-this-ground-meaning">基於這個理由，根據這一點</p>
+  <p class="sentence" lang="en">The report contained several errors. On this ground, the editor requested a revision.</p><p class="zh" id="on-this-ground-translation">這篇報告有幾個錯誤。基於這個理由，編輯要求修改。</p>
   <div class="marks" role="group" aria-label="on this ground 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（2）</summary>
 <div class="entry" data-word="therefore">
-  <h3 lang="en">therefore</h3><p class="zh">因此，所以（引出結果）</p>
-  <p class="sentence" lang="en">The last bus had left. We therefore decided to walk home.</p><p class="zh">末班車已經開走，因此我們決定走路回家。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="therefore-meaning therefore-translation">therefore</button></h3><p class="zh" id="therefore-meaning">因此，所以（引出結果）</p>
+  <p class="sentence" lang="en">The last bus had left. We therefore decided to walk home.</p><p class="zh" id="therefore-translation">末班車已經開走，因此我們決定走路回家。</p>
   <div class="marks" role="group" aria-label="therefore 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <div class="entry" data-word="reason-for">
-  <h3 lang="en">reason for</h3><p class="zh">……的理由或原因</p>
-  <p class="sentence" lang="en">What was the reason for the delay?</p><p class="zh">延誤的原因是什麼？</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="reason-for-meaning reason-for-translation">reason for</button></h3><p class="zh" id="reason-for-meaning">……的理由或原因</p>
+  <p class="sentence" lang="en">What was the reason for the delay?</p><p class="zh" id="reason-for-translation">延誤的原因是什麼？</p>
   <div class="marks" role="group" aria-label="reason for 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
 </article>
 <article class="card">
 <div class="entry" data-word="associated-with">
-  <h2 lang="en">associated with</h2><p class="zh">與……有關（常接在 be 後面）</p>
-  <p class="sentence" lang="en">Poor sleep is often associated with difficulty concentrating.</p><p class="zh">睡眠品質不佳往往與注意力難以集中有關。</p>
+  <h2 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="associated-with-meaning associated-with-translation">associated with</button></h2><p class="zh" id="associated-with-meaning">與……有關（常接在 be 後面）</p>
+  <p class="sentence" lang="en">Poor sleep is often associated with difficulty concentrating.</p><p class="zh" id="associated-with-translation">睡眠品質不佳往往與注意力難以集中有關。</p>
   <div class="marks" role="group" aria-label="associated with 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <details><summary>展開相關字詞（2）</summary>
 <div class="entry" data-word="association">
-  <h3 lang="en">association</h3><p class="zh">關聯（名詞）</p>
-  <p class="sentence" lang="en">The study found an association between exercise and better sleep.</p><p class="zh">研究發現運動與較好的睡眠之間有關聯。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="association-meaning association-translation">association</button></h3><p class="zh" id="association-meaning">關聯（名詞）</p>
+  <p class="sentence" lang="en">The study found an association between exercise and better sleep.</p><p class="zh" id="association-translation">研究發現運動與較好的睡眠之間有關聯。</p>
   <div class="marks" role="group" aria-label="association 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 <div class="entry" data-word="be-linked-to">
-  <h3 lang="en">be linked to</h3><p class="zh">與……有關聯</p>
-  <p class="sentence" lang="en">Stress may be linked to changes in appetite.</p><p class="zh">壓力可能與食慾改變有關。</p>
+  <h3 lang="en"><button type="button" class="word-toggle" aria-expanded="false" aria-controls="be-linked-to-meaning be-linked-to-translation">be linked to</button></h3><p class="zh" id="be-linked-to-meaning">與……有關聯</p>
+  <p class="sentence" lang="en">Stress may be linked to changes in appetite.</p><p class="zh" id="be-linked-to-translation">壓力可能與食慾改變有關。</p>
   <div class="marks" role="group" aria-label="be linked to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
 </div>
 </details>
@@ -255,6 +257,11 @@ function refresh() {
 }
 for (const entry of entries) {
   const word = entry.dataset.word;
+  const toggle = entry.querySelector('.word-toggle');
+  toggle.addEventListener('click', () => {
+    const visible = entry.classList.toggle('show-zh');
+    toggle.setAttribute('aria-expanded', String(visible));
+  });
   statuses.set(word, readStatus(word));
   entry.addEventListener('change', event => {
     const input = event.target;
