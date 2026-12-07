@@ -16,8 +16,8 @@ h1 { margin:1px 0 12px; font-size:clamp(26px,5vw,32px); line-height:1.3; }
 .kicker { font-size:14px; font-weight:bold; margin:5px 0 0; color:var(--teal); }
 button { font:inherit; color:inherit; cursor:pointer; min-height:46px; background:white; border:1px solid var(--line); border-radius:9px; padding:7px 12px; }
 :focus-visible { outline:3px solid #9e5d16; outline-offset:2px; }
-.filters,.marks { display:flex; gap:8px; }
-.filters button,.marks button { flex:1; }
+.filters { display:flex; gap:8px; }
+.filters button { flex:1; }
 .filters button[aria-pressed="true"] { color:white; background:var(--teal); border-color:var(--teal); }
 .help { font-size:15px; margin:10px 0 18px; }
 .group { margin:16px 0 24px; }
@@ -40,19 +40,13 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 .verdict.armed span { background:var(--teal); border-color:var(--teal); color:white; }
 .verdict.review.armed span { background:var(--rust); border-color:var(--rust); }
 .entry.compact .face { padding:11px 18px; }
-.entry.compact :is(.meta,.zh,.sentence,.marks) { display:none; }
+.entry.compact :is(.meta,.zh,.sentence) { display:none; }
 .entry.compact .term { margin:0; font-size:24px; color:#3c5a52; }
 .status { border-radius:99px; padding:0 9px; white-space:nowrap; }
 .entry[data-mark="known"] .face { background:#f2f9f5; border-top-color:var(--teal); }
 .entry[data-mark="review"] .face { background:#fff6f0; border-top-color:var(--rust); }
 .entry[data-mark="known"] .status { background:var(--teal); color:white; font-weight:bold; }
 .entry[data-mark="review"] .status { background:var(--rust); color:white; font-weight:bold; }
-.marks { padding:0 12px 10px; }
-.marks button { border:1px solid var(--line); font-size:16px; }
-.marks .review { color:var(--rust); }
-.marks .known { color:var(--teal); }
-.review[aria-pressed="true"] { background:#fff1e8; border-color:var(--rust); }
-.known[aria-pressed="true"] { background:#eaf4ef; border-color:var(--teal); }
 .children .entry { border-color:#c3cbdf; background:#f5f7fc; }
 .children .face { border-top:0; background:#f5f7fc; }
 .children .kind { color:#4d5f8c; font-weight:bold; }
@@ -75,7 +69,7 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 <button data-filter="review" aria-pressed="false">不熟 <span>0</span></button>
 <button data-filter="known" aria-pressed="false">已背 <span>0</span></button>
 </div>
-<p class="help"><b>上下滑瀏覽，點卡看中文。</b>左滑標「不熟」，右滑標「已背」，也可點按鈕。已背的卡會收成一行，點一下可再展開。主詞條背完，延伸詞會在下方展開。</p>
+<p class="help"><b>上下滑瀏覽，點卡看中文。</b>左滑標「不熟」，右滑標「已背」。已背的卡會收成一行，點一下可再展開。主詞條背完，延伸詞會在下方展開。</p>
 <p id="warning" role="status" hidden>目前的瀏覽器無法保存標記。</p>
 <div id="groups"></div>
 <p id="empty" hidden></p>
@@ -91,7 +85,6 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
     </button>
     <span class="verdict" aria-hidden="true"><span></span></span>
   </div>
-  <div class="marks"><button class="review" data-mark="review">← 不熟</button><button class="known" data-mark="known">已背 →</button></div>
 </article>
 </template>
 
@@ -300,5 +293,5 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 ]
 </script>
 <script src="vendor/use-gesture-10.3.1.min.js"></script>
-<script src="vocab-list.js?v=7"></script>
+<script src="vocab-list.js?v=8"></script>
 </body></html>

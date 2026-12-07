@@ -57,9 +57,6 @@ function refresh() {
       entry.dataset.mark = mark || '';
       entry.classList.toggle('compact', mark === 'known' && entry.querySelector('.face').getAttribute('aria-expanded') !== 'true');
       entry.querySelector('.status').textContent = labels[mark] || '未標記';
-      for (const button of entry.querySelectorAll('[data-mark]')) {
-        button.setAttribute('aria-pressed', String(mark === button.dataset.mark));
-      }
     }
   }
   const empty = document.querySelector('#empty');
@@ -103,7 +100,7 @@ document.querySelector('#undo').onclick = () => {
 };
 
 function attachSwipe(face, word) {
-  if (!window.VocabGesture) return; // The two marking buttons also work independently.
+  if (!window.VocabGesture) return; // The arrow keys still mark the card.
   const entry = face.closest('.entry');
   const verdict = face.nextElementSibling;
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -233,10 +230,13 @@ function makeEntry(word, group) {
     face.setAttribute('aria-expanded', String(open));
     entry.classList.toggle('compact', !open && statuses.get(word.id) === 'known');
   };
-  for (const button of entry.querySelectorAll('[data-mark]')) {
-    button.setAttribute('aria-label', word.term + '，' + labels[button.dataset.mark]);
-    button.onclick = () => markWord(word, statuses.get(word.id) === button.dataset.mark ? null : button.dataset.mark);
-  }
+  // Keyboard equivalent of the swipe.
+  face.onkeydown = event => {
+    const value = {ArrowLeft:'review', ArrowRight:'known'}[event.key];
+    if (!value || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    markWord(word, value);
+  };
   if (primary) group.root.prepend(entry);
   else group.children.append(entry);
   attachSwipe(face, word);
