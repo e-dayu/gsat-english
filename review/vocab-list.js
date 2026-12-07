@@ -20,6 +20,20 @@ function write(id, value) {
     else localStorage.removeItem(prefix + id);
   } catch { document.querySelector('#warning').hidden = false; }
 }
+// Extension words stay on the page for good once their headword has been learned.
+const revealed = new Set();
+function reveal(id, shown) {
+  if (shown) revealed.add(id); else revealed.delete(id);
+  try {
+    if (shown) localStorage.setItem(prefix + '~shown:' + id, '1');
+    else localStorage.removeItem(prefix + '~shown:' + id);
+  } catch {}
+}
+function syncRevealed(word) {
+  if (word.id !== word.group) return;
+  if (statuses.get(word.id) === 'known' && !revealed.has(word.id)) reveal(word.id, true);
+  else if (read('~shown:' + word.id)) revealed.add(word.id);
+}
 function matches(word) { return filter === 'all' || statuses.get(word.id) === filter; }
 
 function refresh() {
@@ -31,8 +45,7 @@ function refresh() {
   let anyVisible = false;
   for (const group of groups.values()) {
     const {root, children, members} = group;
-    // Extension words appear once their headword is learned; filtered lists show every match.
-    const expanded = statuses.get(members[0].id) === 'known' || filter !== 'all';
+    const expanded = revealed.has(members[0].id) || filter !== 'all';
     const childCount = members.slice(1).filter(matches).length;
     root.hidden = !members.some(matches);
     children.hidden = !expanded || !childCount;
@@ -63,11 +76,12 @@ function keepPosition(entry, update) {
 function markWord(word, value) {
   const old = statuses.get(word.id);
   if (old === value) return;
-  lastChange = {word, old, filter};
+  const expand = word.id === word.group && value === 'known';
+  lastChange = {word, old, filter, reveals:expand && !revealed.has(word.id)};
   write(word.id, value);
+  if (expand) reveal(word.id, true);
   // A card that has just been learned folds down to its headword; tapping it opens it again.
   if (value === 'known') entries.get(word.id).querySelector('.face').setAttribute('aria-expanded', 'false');
-  const expand = word.id === word.group && value === 'known';
   if (expand && filter !== 'all') {
     filter = 'all';
     keepPosition(entries.get(word.id), refresh);
@@ -77,8 +91,9 @@ function markWord(word, value) {
 }
 document.querySelector('#undo').onclick = () => {
   if (!lastChange) return;
-  const {word, old, filter:previousFilter} = lastChange;
+  const {word, old, filter:previousFilter, reveals} = lastChange;
   write(word.id, old);
+  if (reveals) reveal(word.id, false);
   filter = previousFilter;
   lastChange = null;
   refresh();
@@ -230,6 +245,7 @@ function makeEntry(word, group) {
 }
 for (const word of words) {
   statuses.set(word.id, read(word.id));
+  syncRevealed(word);
   const group = groups.get(word.group) || makeGroup(word);
   makeEntry(word, group);
 }
@@ -239,6 +255,7 @@ window.addEventListener('storage', event => {
   for (const word of words) {
     const value = read(word.id);
     statuses.set(word.id,value);
+    syncRevealed(word);
   }
   lastChange = null;
   document.querySelector('#notice').hidden = true;
