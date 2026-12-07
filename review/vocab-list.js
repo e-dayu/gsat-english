@@ -77,13 +77,16 @@ function fold(entry) {
 }
 function markWord(word, value) {
   const old = statuses.get(word.id);
-  if (old === value) return;
+  // A right swipe also closes a learned card that was reopened for review.
+  if (value === 'known') fold(entries.get(word.id));
+  if (old === value) {
+    refresh();
+    return;
+  }
   const expand = word.id === word.group && value === 'known';
   lastChange = {word, old, filter, reveals:expand && !revealed.has(word.id)};
   write(word.id, value);
   if (expand) reveal(word.id, true);
-  // A card that has just been learned folds down to its headword; tapping it opens it again.
-  if (value === 'known') fold(entries.get(word.id));
   if (expand && filter !== 'all') {
     filter = 'all';
     keepPosition(entries.get(word.id), refresh);
