@@ -249,6 +249,22 @@ for (const word of words) {
   const group = groups.get(word.group) || makeGroup(word);
   makeEntry(word, group);
 }
+// Forget everything stored for this set only; other sets use a different key prefix.
+document.querySelector('#reset').onclick = () => {
+  if (!confirm('要清除這一篇的「不熟／已背」記錄嗎？\n只清除這台裝置上的這一篇，其他篇不受影響。')) return;
+  try {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+    for (const key of keys) if (key.startsWith(prefix)) localStorage.removeItem(key);
+  } catch { document.querySelector('#warning').hidden = false; }
+  statuses.clear();
+  revealed.clear();
+  filter = 'all';
+  lastChange = null;
+  document.querySelector('#notice').hidden = true;
+  for (const entry of entries.values()) entry.querySelector('.face').setAttribute('aria-expanded', 'false');
+  refresh();
+};
 for (const button of filters) button.onclick = () => { filter = button.dataset.filter; refresh(); };
 window.addEventListener('storage', event => {
   if (event.key !== null && !event.key.startsWith(prefix)) return;
