@@ -45,6 +45,7 @@ function refresh() {
       const mark = statuses.get(word.id);
       entry.hidden = !matches(word);
       entry.dataset.mark = mark || '';
+      entry.classList.toggle('compact', mark === 'known' && entry.querySelector('.face').getAttribute('aria-expanded') !== 'true');
       entry.querySelector('.status').textContent = labels[mark] || '未標記';
       for (const button of entry.querySelectorAll('[data-mark]')) {
         button.setAttribute('aria-pressed', String(mark === button.dataset.mark));
@@ -68,6 +69,8 @@ function markWord(word, value) {
   if (old === value) return;
   lastChange = {word, old, open:group.open, filter};
   write(word.id, value);
+  // A card that has just been learned folds down to its headword; tapping it opens it again.
+  if (value === 'known') entries.get(word.id).querySelector('.face').setAttribute('aria-expanded', 'false');
   const expand = word.id === word.group && value === 'known';
   if (expand) group.open = true;
   if (expand && filter !== 'all') {
@@ -105,8 +108,10 @@ function attachSwipe(face, word) {
     if (value) buzz(10);
   }
   // The whole card follows the finger and leans around a pivot below it, like a held playing card.
+  const lean = () => entry.offsetHeight < 120 ? 4 : 13; // A folded card is a wide strip: tilt it far less.
   function pose(dx) {
-    const tilt = calm.matches ? 0 : Math.max(-13, Math.min(13, dx / face.offsetWidth * 20));
+    const most = lean();
+    const tilt = calm.matches ? 0 : Math.max(-most, Math.min(most, dx / face.offsetWidth * most * 1.5));
     return 'translateX(' + dx + 'px) rotate(' + tilt + 'deg)';
   }
   function show(dx) {
@@ -144,7 +149,7 @@ function attachSwipe(face, word) {
     entry.style.transform = from;
     entry.classList.remove('dragging');
     entry.classList.add('lifted');
-    const out = 'translate(' + direction * (innerWidth + face.offsetWidth * 0.4) + 'px,36px) rotate(' + direction * 26 + 'deg)';
+    const out = 'translate(' + direction * (innerWidth + face.offsetWidth * 0.4) + 'px,36px) rotate(' + direction * lean() * 2 + 'deg)';
     const fly = entry.animate([{transform:from}, {transform:out}], {duration:260, easing:'cubic-bezier(.4,0,.9,.6)', fill:'forwards'});
     fly.onfinish = () => {
       clear();
@@ -220,7 +225,11 @@ function makeEntry(word, group) {
   entry.querySelector('.meaning').id = word.id + '-meaning';
   entry.querySelector('.translation').id = word.id + '-translation';
   face.setAttribute('aria-controls', word.id + '-meaning ' + word.id + '-translation');
-  face.onclick = () => face.setAttribute('aria-expanded', String(face.getAttribute('aria-expanded') !== 'true'));
+  face.onclick = () => {
+    const open = face.getAttribute('aria-expanded') !== 'true';
+    face.setAttribute('aria-expanded', String(open));
+    entry.classList.toggle('compact', !open && statuses.get(word.id) === 'known');
+  };
   for (const button of entry.querySelectorAll('[data-mark]')) {
     button.setAttribute('aria-label', word.term + '，' + labels[button.dataset.mark]);
     button.onclick = () => markWord(word, statuses.get(word.id) === button.dataset.mark ? null : button.dataset.mark);
