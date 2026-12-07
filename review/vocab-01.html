@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbfaf7">
+<title>單字複習 01｜把想法連成句</title>
+<style>
+:root { color-scheme:light; --paper:#fbfaf7; --ink:#1b2733; --muted:#637079; --blue:#115e83; --line:#dfe3e3; }
+* { box-sizing:border-box; }
+body { background:var(--paper); margin:0; font:17px/1.6 system-ui,"Microsoft JhengHei",sans-serif; color:var(--ink); }
+main { max-width:720px; margin:auto; padding:20px 16px 56px; }
+a, summary { color:var(--blue); }
+a { font-size:16px; }
+h1 { font-size:clamp(24px,5vw,32px); line-height:1.35; margin:4px 0 10px; }
+h2,h3,.sentence { font-family:Arial,sans-serif; }
+h2,h3 { line-height:1.25; margin:0; }
+h2 { font-size:24px; color:#8e252a; }
+h3 { font-size:20px; }
+.kicker { color:var(--blue); font-size:15px; margin:20px 0 4px; font-weight:700; }
+.intro { margin:0 0 15px; }
+.tools { background:#ecf3f5; padding:12px 15px; border-radius:12px; }
+.tools p { margin:0 0 7px; font-size:15px; }
+.filters, .marks { display:flex; flex-wrap:wrap; gap:8px; }
+button, label { min-height:44px; display:inline-flex; align-items:center; cursor:pointer; font:inherit; }
+button { background:white; color:var(--blue); padding:5px 16px; border:1px solid #9baeb6; border-radius:9px; }
+button[aria-pressed="true"] { background:var(--blue); color:white; border-color:var(--blue); }
+.card { background:white; border:1px solid var(--line); margin:14px 0; border-radius:14px; padding:16px 19px 5px; }
+.sentence { font-size:19px; line-height:1.45; margin:9px 0 0; }
+.zh { color:var(--muted); font-size:14px; margin:3px 0; }
+.marks label { gap:6px; padding-right:12px; font-size:15px; }
+input { width:18px; height:18px; margin:0; accent-color:var(--blue); }
+details { border-top:1px solid var(--line); margin-top:4px; }
+summary { padding:10px 0; font-size:16px; font-weight:650; cursor:pointer; min-height:44px; }
+details .entry { background:#f5f7f7; border-radius:8px; margin:3px 0 12px; padding:12px; }
+[hidden] { display:none !important; }
+.card.filtered { padding-bottom:10px; }
+:focus-visible { outline:3px solid #a34e11; outline-offset:2px; }
+footer { margin:26px 0 0; }
+</style>
+</head>
+<body>
+<main>
+<a href="../index.html#review">← 回錯題補強專區</a>
+<p class="kicker">單字複習 · 第 1 份／共 10 份</p>
+<h1>把想法連成句</h1>
+<p class="intro">9 組主詞條搭配 16 個延伸字詞，練習表達原因、轉折與結論。每個詞都能單獨勾選，再點一次可取消。勾選記在這個瀏覽器。</p>
+<div class="tools">
+<p id="counts" role="status"></p>
+<div class="filters" role="group" aria-label="篩選字詞">
+<button data-filter="all" aria-pressed="true">全部</button><button data-filter="review" aria-pressed="false">只看不熟</button><button data-filter="known" aria-pressed="false">只看已背</button>
+</div>
+</div>
+<p id="warning" role="status" hidden>瀏覽器無法保存目前的標記。</p>
+<p id="empty" role="status" hidden></p>
+<article class="card">
+<div class="entry" data-word="thanks-to">
+  <h2 lang="en">thanks to</h2><p class="zh">由於，多虧</p>
+  <p class="sentence" lang="en">Thanks to the volunteers, the library can stay open on Sundays.</p><p class="zh">多虧志工幫忙，圖書館星期日也能開放。</p>
+  <div class="marks" role="group" aria-label="thanks to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（2）</summary>
+<div class="entry" data-word="due-to">
+  <h3 lang="en">due to</h3><p class="zh">由於，因為</p>
+  <p class="sentence" lang="en">The match was canceled due to heavy rain.</p><p class="zh">比賽因大雨而取消。</p>
+  <div class="marks" role="group" aria-label="due to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<div class="entry" data-word="contribute-to">
+  <h3 lang="en">contribute to</h3><p class="zh">促成，有助於</p>
+  <p class="sentence" lang="en">Regular feedback can contribute to better writing.</p><p class="zh">定期回饋有助於改善寫作。</p>
+  <div class="marks" role="group" aria-label="contribute to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<article class="card">
+<div class="entry" data-word="regardless-of">
+  <h2 lang="en">regardless of</h2><p class="zh">不論，不管</p>
+  <p class="sentence" lang="en">Everyone can join the club regardless of experience.</p><p class="zh">無論有沒有經驗，每個人都能加入社團。</p>
+  <div class="marks" role="group" aria-label="regardless of 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（2）</summary>
+<div class="entry" data-word="despite">
+  <h3 lang="en">despite</h3><p class="zh">儘管，雖然有</p>
+  <p class="sentence" lang="en">Despite the rain, we finished the race.</p><p class="zh">儘管下雨，我們還是跑完了比賽。</p>
+  <div class="marks" role="group" aria-label="despite 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<div class="entry" data-word="whether-or">
+  <h3 lang="en">whether … or …</h3><p class="zh">無論是……還是……</p>
+  <p class="sentence" lang="en">Whether you walk or take the bus, leave before eight.</p><p class="zh">無論你走路還是搭公車，都要在八點前出發。</p>
+  <div class="marks" role="group" aria-label="whether … or … 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<article class="card">
+<div class="entry" data-word="though">
+  <h2 lang="en">though</h2><p class="zh">不過，然而（句尾用法）</p>
+  <p class="sentence" lang="en">The room was tiny. It had a great view, though.</p><p class="zh">房間很小，不過景色很棒。</p>
+  <div class="marks" role="group" aria-label="though 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（2）</summary>
+<div class="entry" data-word="although">
+  <h3 lang="en">although</h3><p class="zh">雖然（後接完整子句）</p>
+  <p class="sentence" lang="en">Although the room was tiny, it had a great view.</p><p class="zh">雖然房間很小，景色卻很棒。</p>
+  <div class="marks" role="group" aria-label="although 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<div class="entry" data-word="however">
+  <h3 lang="en">however</h3><p class="zh">然而，不過</p>
+  <p class="sentence" lang="en">The plan sounded simple. However, it took weeks to carry out.</p><p class="zh">計畫聽起來簡單，實行起來卻花了好幾週。</p>
+  <div class="marks" role="group" aria-label="however 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<article class="card">
+<div class="entry" data-word="in-short">
+  <h2 lang="en">in short</h2><p class="zh">簡言之</p>
+  <p class="sentence" lang="en">The bus is cheaper and faster. In short, it is our best option.</p><p class="zh">公車更便宜也更快。簡言之，這是我們最佳的選擇。</p>
+  <div class="marks" role="group" aria-label="in short 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（2）</summary>
+<div class="entry" data-word="to-sum-up">
+  <h3 lang="en">to sum up</h3><p class="zh">總結來說</p>
+  <p class="sentence" lang="en">To sum up, the garden gives students a place to learn and relax.</p><p class="zh">總結來說，這座花園讓學生有個學習和放鬆的地方。</p>
+  <div class="marks" role="group" aria-label="to sum up 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<div class="entry" data-word="summary">
+  <h3 lang="en">summary</h3><p class="zh">摘要，概要（名詞）</p>
+  <p class="sentence" lang="en">Write a brief summary of the article in your own words.</p><p class="zh">用自己的話寫一段文章摘要。</p>
+  <div class="marks" role="group" aria-label="summary 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<article class="card">
+<div class="entry" data-word="among-others">
+  <h2 lang="en">among others</h2><p class="zh">其中包括……等（列舉一部分）</p>
+  <p class="sentence" lang="en">Our volunteers include teachers and nurses, among others.</p><p class="zh">我們的志工包括老師、護理師等人。</p>
+  <div class="marks" role="group" aria-label="among others 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（1）</summary>
+<div class="entry" data-word="including">
+  <h3 lang="en">including</h3><p class="zh">包括（放在例子前面）</p>
+  <p class="sentence" lang="en">Several clubs, including the art club, helped paint the wall.</p><p class="zh">好幾個社團幫忙彩繪牆面，其中包括美術社。</p>
+  <div class="marks" role="group" aria-label="including 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<article class="card">
+<div class="entry" data-word="at-best">
+  <h2 lang="en">at best</h2><p class="zh">往好處估計也只有，充其量</p>
+  <p class="sentence" lang="en">Without more volunteers, we can help ten families at best.</p><p class="zh">如果沒有更多志工，我們充其量只能幫十戶家庭。</p>
+  <div class="marks" role="group" aria-label="at best 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（1）</summary>
+<div class="entry" data-word="at-most">
+  <h3 lang="en">at most</h3><p class="zh">最多，至多（數量上限）</p>
+  <p class="sentence" lang="en">Each team may have at most ten members.</p><p class="zh">每隊最多可以有十名成員。</p>
+  <div class="marks" role="group" aria-label="at most 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<article class="card">
+<div class="entry" data-word="interestingly">
+  <h2 lang="en">interestingly</h2><p class="zh">有趣的是（副詞，評論整件事）</p>
+  <p class="sentence" lang="en">Interestingly, the quietest student asked the most questions.</p><p class="zh">有趣的是，最安靜的那位學生反而問了最多問題。</p>
+  <div class="marks" role="group" aria-label="interestingly 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（2）</summary>
+<div class="entry" data-word="interesting">
+  <h3 lang="en">interesting</h3><p class="zh">有趣的，引人注意的（描述事物）</p>
+  <p class="sentence" lang="en">The survey revealed an interesting pattern.</p><p class="zh">這份調查顯示了一個有趣的規律。</p>
+  <div class="marks" role="group" aria-label="interesting 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<div class="entry" data-word="be-interested-in">
+  <h3 lang="en">be interested in</h3><p class="zh">對……感興趣（描述人的感受）</p>
+  <p class="sentence" lang="en">I am interested in finding out why birds migrate.</p><p class="zh">我對探究鳥類遷徙的原因很感興趣。</p>
+  <div class="marks" role="group" aria-label="be interested in 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<article class="card">
+<div class="entry" data-word="on-this-ground">
+  <h2 lang="en">on this ground</h2><p class="zh">基於這個理由，根據這一點</p>
+  <p class="sentence" lang="en">The report contained several errors. On this ground, the editor requested a revision.</p><p class="zh">這篇報告有幾個錯誤。基於這個理由，編輯要求修改。</p>
+  <div class="marks" role="group" aria-label="on this ground 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（2）</summary>
+<div class="entry" data-word="therefore">
+  <h3 lang="en">therefore</h3><p class="zh">因此，所以（引出結果）</p>
+  <p class="sentence" lang="en">The last bus had left. We therefore decided to walk home.</p><p class="zh">末班車已經開走，因此我們決定走路回家。</p>
+  <div class="marks" role="group" aria-label="therefore 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<div class="entry" data-word="reason-for">
+  <h3 lang="en">reason for</h3><p class="zh">……的理由或原因</p>
+  <p class="sentence" lang="en">What was the reason for the delay?</p><p class="zh">延誤的原因是什麼？</p>
+  <div class="marks" role="group" aria-label="reason for 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<article class="card">
+<div class="entry" data-word="associated-with">
+  <h2 lang="en">associated with</h2><p class="zh">與……有關（常接在 be 後面）</p>
+  <p class="sentence" lang="en">Poor sleep is often associated with difficulty concentrating.</p><p class="zh">睡眠品質不佳往往與注意力難以集中有關。</p>
+  <div class="marks" role="group" aria-label="associated with 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<details><summary>展開相關字詞（2）</summary>
+<div class="entry" data-word="association">
+  <h3 lang="en">association</h3><p class="zh">關聯（名詞）</p>
+  <p class="sentence" lang="en">The study found an association between exercise and better sleep.</p><p class="zh">研究發現運動與較好的睡眠之間有關聯。</p>
+  <div class="marks" role="group" aria-label="association 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+<div class="entry" data-word="be-linked-to">
+  <h3 lang="en">be linked to</h3><p class="zh">與……有關聯</p>
+  <p class="sentence" lang="en">Stress may be linked to changes in appetite.</p><p class="zh">壓力可能與食慾改變有關。</p>
+  <div class="marks" role="group" aria-label="be linked to 熟悉度"><label><input type="checkbox" value="known"> 已背</label><label><input type="checkbox" value="review"> 不熟</label></div>
+</div>
+</details>
+</article>
+<footer><a href="../index.html#review">← 回錯題補強專區</a></footer>
+</main>
+<script>
+'use strict';
+const prefix = 'gsat-vocab:set01:';
+const entries = [...document.querySelectorAll('.entry')];
+const cards = [...document.querySelectorAll('.card')];
+const filters = [...document.querySelectorAll('[data-filter]')];
+const statuses = new Map();
+const openGroups = new Set();
+let filter = 'all';
+
+function readStatus(word) {
+  try { return localStorage.getItem(prefix + word); }
+  catch { document.querySelector('#warning').hidden = false; return null; }
+}
+function refresh() {
+  let known = 0, review = 0;
+  for (const entry of entries) {
+    const status = statuses.get(entry.dataset.word);
+    if (status === 'known') known++;
+    if (status === 'review') review++;
+    entry.hidden = filter !== 'all' && status !== filter;
+    for (const input of entry.querySelectorAll('input')) input.checked = status === input.value;
+  }
+  for (const card of cards) {
+    const details = card.querySelector('details');
+    const head = card.querySelector('h2').textContent;
+    const visibleChildren = [...details.querySelectorAll('.entry')].filter(entry => !entry.hidden);
+    details.hidden = !visibleChildren.length;
+    card.hidden = card.firstElementChild.hidden && details.hidden;
+    card.classList.toggle('filtered', filter !== 'all');
+    if (filter !== 'all') details.open = visibleChildren.length > 0;
+    details.querySelector('summary').textContent = (filter === 'all' ? (details.open ? '收起相關字詞' : '展開相關字詞') : head + ' 的相關字詞') + '（' + visibleChildren.length + '）';
+  }
+  document.querySelector('#counts').textContent = '共 ' + entries.length + ' 個字詞　已背 ' + known + ' · 不熟 ' + review + ' · 未標記 ' + (entries.length-known-review);
+  const empty = document.querySelector('#empty');
+  empty.hidden = cards.some(card => !card.hidden);
+  empty.textContent = empty.hidden ? '' : '目前沒有標為「' + (filter === 'review' ? '不熟' : '已背') + '」的字詞。';
+}
+for (const entry of entries) {
+  const word = entry.dataset.word;
+  statuses.set(word, readStatus(word));
+  entry.addEventListener('change', event => {
+    const input = event.target;
+    const value = input.checked ? input.value : null;
+    statuses.set(word, value);
+    try {
+      if (value) localStorage.setItem(prefix + word, value);
+      else localStorage.removeItem(prefix + word);
+    } catch { document.querySelector('#warning').hidden = false; }
+    refresh();
+    if (entry.hidden) filters.find(button => button.dataset.filter === filter).focus();
+  });
+}
+for (const card of cards) {
+  const details = card.querySelector('details');
+  details.addEventListener('toggle', () => {
+    if (filter === 'all') details.querySelector('summary').textContent = (details.open ? '收起相關字詞' : '展開相關字詞') + '（' + details.querySelectorAll('.entry').length + '）';
+  });
+}
+for (const button of filters) {
+  button.addEventListener('click', () => {
+    if (filter === 'all') {
+      openGroups.clear();
+      for (const details of document.querySelectorAll('details[open]')) openGroups.add(details);
+    }
+    filter = button.dataset.filter;
+    if (filter === 'all') for (const card of cards) {
+      const details = card.querySelector('details');
+      details.open = openGroups.has(details);
+    }
+    for (const other of filters) other.setAttribute('aria-pressed', String(other === button));
+    refresh();
+  });
+}
+window.addEventListener('storage', event => {
+  if (event.key === null || event.key.startsWith(prefix)) {
+    for (const entry of entries) statuses.set(entry.dataset.word, readStatus(entry.dataset.word));
+    refresh();
+  }
+});
+refresh();
+</script>
+</body></html>
