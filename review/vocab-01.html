@@ -53,11 +53,12 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 .marks .known { color:var(--teal); }
 .review[aria-pressed="true"] { background:#fff1e8; border-color:var(--rust); }
 .known[aria-pressed="true"] { background:#eaf4ef; border-color:var(--teal); }
-.fold { width:100%; min-height:52px; display:flex; justify-content:space-between; align-items:center; background:#eaf1ed; color:var(--teal); font-size:17px; font-weight:bold; padding:10px 16px; }
-.children { padding-left:22px; }
-.children .face { border-color:#b5c9bf; }
+.children .entry { border-color:#c3cbdf; background:#f5f7fc; }
+.children .face { border-top-color:#7283ad; background:#f5f7fc; }
+.children .kind { color:#4d5f8c; font-weight:bold; }
 .children .term { font-size:clamp(30px,6vw,36px); }
-.children .kind::before { content:"└ "; }
+.children .entry[data-mark="known"] .face { border-top-color:var(--teal); background:#f2f9f5; }
+.children .entry[data-mark="review"] .face { border-top-color:var(--rust); background:#fff6f0; }
 .feedback { position:fixed; z-index:3; bottom:max(9px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(620px,calc(100% - 24px)); display:flex; align-items:center; justify-content:space-between; gap:10px; border-radius:12px; background:#223a34; color:white; padding:6px 9px 6px 14px; box-shadow:0 2px 9px #20312e28; font-size:15px; }
 .feedback button { background:transparent; border:1px solid #83958c; color:white; white-space:nowrap; }
 [hidden] { display:none !important; }
@@ -299,5 +300,5 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 ]
 </script>
 <script src="vendor/use-gesture-10.3.1.min.js"></script>
-<script src="vocab-list.js?v=5"></script>
+<script src="vocab-list.js?v=6"></script>
 </body></html>

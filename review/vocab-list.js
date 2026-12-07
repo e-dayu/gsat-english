@@ -30,15 +30,12 @@ function refresh() {
   }
   let anyVisible = false;
   for (const group of groups.values()) {
-    const {root, children, members, fold} = group;
-    const expanded = group.open || filter !== 'all';
+    const {root, children, members} = group;
+    // Extension words appear once their headword is learned; filtered lists show every match.
+    const expanded = statuses.get(members[0].id) === 'known' || filter !== 'all';
     const childCount = members.slice(1).filter(matches).length;
     root.hidden = !members.some(matches);
     children.hidden = !expanded || !childCount;
-    fold.hidden = filter !== 'all';
-    fold.setAttribute('aria-expanded', String(expanded));
-    fold.firstChild.textContent = (expanded ? '收起' : '展開') + ' ' + (members.length - 1) + ' 個延伸字詞';
-    fold.lastChild.textContent = expanded ? '▴' : '▾';
     if (!root.hidden) anyVisible = true;
     for (const word of members) {
       const entry = entries.get(word.id);
@@ -64,15 +61,13 @@ function keepPosition(entry, update) {
   if (entry.getClientRects().length) window.scrollBy(0, entry.getBoundingClientRect().top - before);
 }
 function markWord(word, value) {
-  const group = groups.get(word.group);
   const old = statuses.get(word.id);
   if (old === value) return;
-  lastChange = {word, old, open:group.open, filter};
+  lastChange = {word, old, filter};
   write(word.id, value);
   // A card that has just been learned folds down to its headword; tapping it opens it again.
   if (value === 'known') entries.get(word.id).querySelector('.face').setAttribute('aria-expanded', 'false');
   const expand = word.id === word.group && value === 'known';
-  if (expand) group.open = true;
   if (expand && filter !== 'all') {
     filter = 'all';
     keepPosition(entries.get(word.id), refresh);
@@ -82,9 +77,8 @@ function markWord(word, value) {
 }
 document.querySelector('#undo').onclick = () => {
   if (!lastChange) return;
-  const {word, old, open, filter:previousFilter} = lastChange;
+  const {word, old, filter:previousFilter} = lastChange;
   write(word.id, old);
-  groups.get(word.group).open = open;
   filter = previousFilter;
   lastChange = null;
   refresh();
@@ -198,17 +192,11 @@ function makeGroup(word) {
   const root = document.createElement('section');
   root.className = 'group';
   root.setAttribute('aria-label', word.term);
-  const fold = document.createElement('button');
-  fold.className = 'fold';
-  fold.append(document.createElement('span'), document.createElement('span'));
-  fold.lastChild.setAttribute('aria-hidden','true');
   const children = document.createElement('div');
   children.className = 'children';
   children.id = word.id + '-children';
-  fold.setAttribute('aria-controls',children.id);
-  const group = {root, fold, children, members:[], open:statuses.get(word.id)==='known'};
-  fold.onclick = () => { group.open = !group.open; refresh(); };
-  root.append(fold, children);
+  const group = {root, children, members:[]};
+  root.append(children);
   document.querySelector('#groups').append(root);
   groups.set(word.id, group);
   return group;
@@ -250,7 +238,6 @@ window.addEventListener('storage', event => {
   if (event.key !== null && !event.key.startsWith(prefix)) return;
   for (const word of words) {
     const value = read(word.id);
-    if (word.id === word.group && value === 'known' && statuses.get(word.id) !== value) groups.get(word.group).open = true;
     statuses.set(word.id,value);
   }
   lastChange = null;
