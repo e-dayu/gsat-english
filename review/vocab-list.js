@@ -55,7 +55,7 @@ function refresh() {
       const mark = statuses.get(word.id);
       entry.hidden = !matches(word);
       entry.dataset.mark = mark || '';
-      entry.classList.toggle('compact', mark === 'known' && entry.querySelector('.face').getAttribute('aria-expanded') !== 'true');
+      entry.classList.toggle('compact', mark === 'known' && !entry.classList.contains('unfolded'));
       entry.querySelector('.status').textContent = labels[mark] || '未標記';
     }
   }
@@ -70,6 +70,10 @@ function keepPosition(entry, update) {
   update();
   if (entry.getClientRects().length) window.scrollBy(0, entry.getBoundingClientRect().top - before);
 }
+function fold(entry) {
+  entry.classList.remove('unfolded');
+  entry.querySelector('.face').setAttribute('aria-expanded', 'false');
+}
 function markWord(word, value) {
   const old = statuses.get(word.id);
   if (old === value) return;
@@ -78,7 +82,7 @@ function markWord(word, value) {
   write(word.id, value);
   if (expand) reveal(word.id, true);
   // A card that has just been learned folds down to its headword; tapping it opens it again.
-  if (value === 'known') entries.get(word.id).querySelector('.face').setAttribute('aria-expanded', 'false');
+  if (value === 'known') fold(entries.get(word.id));
   if (expand && filter !== 'all') {
     filter = 'all';
     keepPosition(entries.get(word.id), refresh);
@@ -226,9 +230,12 @@ function makeEntry(word, group) {
   entry.querySelector('.translation').id = word.id + '-translation';
   face.setAttribute('aria-controls', word.id + '-meaning ' + word.id + '-translation');
   face.onclick = () => {
-    const open = face.getAttribute('aria-expanded') !== 'true';
-    face.setAttribute('aria-expanded', String(open));
-    entry.classList.toggle('compact', !open && statuses.get(word.id) === 'known');
+    // A learned card steps through: headword only, whole card, Chinese shown, headword only.
+    const known = statuses.get(word.id) === 'known';
+    if (known && !entry.classList.contains('unfolded')) entry.classList.add('unfolded');
+    else if (face.getAttribute('aria-expanded') !== 'true') face.setAttribute('aria-expanded', 'true');
+    else fold(entry);
+    entry.classList.toggle('compact', known && !entry.classList.contains('unfolded'));
   };
   // Keyboard equivalent of the swipe.
   face.onkeydown = event => {
@@ -262,7 +269,7 @@ document.querySelector('#reset').onclick = () => {
   filter = 'all';
   lastChange = null;
   document.querySelector('#notice').hidden = true;
-  for (const entry of entries.values()) entry.querySelector('.face').setAttribute('aria-expanded', 'false');
+  for (const entry of entries.values()) fold(entry);
   refresh();
 };
 for (const button of filters) button.onclick = () => { filter = button.dataset.filter; refresh(); };
