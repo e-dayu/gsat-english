@@ -8,6 +8,7 @@
 <style>
 :root { color-scheme:light; --paper:#fbfaf7; --ink:#20312e; --muted:#636e6a; --teal:#145e52; --line:#d4dcd6; --rust:#93432b; }
 * { box-sizing:border-box; }
+html,body { overflow-x:hidden; overflow-x:clip; }
 body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Times New Roman",Times,"Microsoft JhengHei","PingFang TC",serif; }
 main { max-width:680px; margin:auto; padding:12px 16px calc(108px + env(safe-area-inset-bottom)); }
 a { color:var(--teal); display:inline-flex; align-items:center; min-height:44px; }
@@ -20,11 +21,12 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 .filters button[aria-pressed="true"] { color:white; background:var(--teal); border-color:var(--teal); }
 .help { font-size:15px; margin:10px 0 18px; }
 .group { margin:16px 0 24px; }
-.entry { border:1px solid #bfcec5; border-radius:15px; background:white; overflow:hidden; margin:8px 0; }
+.entry { border:1px solid #bfcec5; border-radius:15px; background:white; overflow:hidden; margin:8px 0; transform-origin:50% 130%; }
+.entry.dragging,.entry.lifted { position:relative; z-index:2; box-shadow:0 10px 26px #20312e33; will-change:transform; }
 .stage { position:relative; overflow:hidden; isolation:isolate; }
 .face { position:relative; display:block; width:100%; text-align:start; padding:16px 18px 14px; border:0; border-top:3px solid var(--teal); border-radius:0; background:white;
-  touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; cursor:grab; transition:transform 150ms cubic-bezier(.2,.7,.2,1); }
-.face.dragging { transition:none; cursor:grabbing; }
+  touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; cursor:grab; }
+.dragging .face { cursor:grabbing; }
 .face:focus-visible { outline-offset:-3px; }
 .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:14px; gap:8px; }
 .term { display:block; font-size:clamp(34px,7vw,44px); font-weight:bold; line-height:1.15; margin:8px 0 3px; }
@@ -32,16 +34,14 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 .zh { display:block; color:var(--muted); font-size:14px; line-height:1.5; }
 .sentence { display:block; border-top:1px solid var(--line); padding-top:9px; margin:10px 0 3px; font-size:clamp(21px,4vw,24px); line-height:1.3; }
 .face[aria-expanded="false"] .zh { visibility:hidden; }
-.direction { position:absolute; inset:0; display:flex; align-items:center; padding:5px 10px; font-weight:bold; background:#e2f0e9; color:var(--teal); }
-.direction.left { justify-content:flex-end; background:#fae9df; color:var(--rust); }
-.direction.armed { background:var(--teal); color:white; }
-.direction.left.armed { background:var(--rust); }
-.stamp { position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; background:var(--teal); color:white; font-size:30px; font-weight:bold; opacity:0; pointer-events:none; }
-.stamp.review { background:var(--rust); }
-.stamp.show { animation:stamp 700ms ease-out both; }
-.stamp.show span { animation:stamp-pop 260ms cubic-bezier(.2,1.5,.4,1) both; }
-@keyframes stamp { 0% { opacity:0; } 10%,55% { opacity:.96; } 100% { opacity:0; } }
-@keyframes stamp-pop { from { transform:scale(.7); } to { transform:scale(1); } }
+.verdict { position:absolute; inset:0; z-index:2; display:flex; align-items:flex-start; padding:14px 16px; background:rgb(20 94 82 / .14); opacity:var(--pull,0); pointer-events:none; }
+.verdict.review { justify-content:flex-end; background:rgb(147 67 43 / .14); }
+.verdict span { padding:2px 16px; border-radius:9px; background:var(--teal); color:white; font-size:26px; font-weight:bold; transform:rotate(-7deg); transition:transform 140ms cubic-bezier(.2,1.6,.4,1); }
+.verdict.review span { background:var(--rust); transform:rotate(7deg); }
+.verdict.armed { background:rgb(20 94 82 / .3); }
+.verdict.review.armed { background:rgb(147 67 43 / .3); }
+.verdict.armed span { transform:rotate(-7deg) scale(1.22); }
+.verdict.review.armed span { transform:rotate(7deg) scale(1.22); }
 .status { border-radius:99px; padding:0 9px; white-space:nowrap; }
 .entry[data-mark="known"] .face { background:#f2f9f5; border-top-color:var(--teal); }
 .entry[data-mark="review"] .face { background:#fff6f0; border-top-color:var(--rust); }
@@ -60,7 +60,7 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 .feedback { position:fixed; z-index:3; bottom:max(9px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(620px,calc(100% - 24px)); display:flex; align-items:center; justify-content:space-between; gap:10px; border-radius:12px; background:#223a34; color:white; padding:6px 9px 6px 14px; box-shadow:0 2px 9px #20312e28; font-size:15px; }
 .feedback button { background:transparent; border:1px solid #83958c; color:white; white-space:nowrap; }
 [hidden] { display:none !important; }
-@media(prefers-reduced-motion:reduce) { .face { transition:none; } .stamp.show span { animation:none; } }
+@media(prefers-reduced-motion:reduce) { .verdict span { transition:none; } }
 </style>
 </head>
 <body>
@@ -81,13 +81,13 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 </main>
 <template id="entry-template">
 <article class="entry">
-  <div class="stage"><span class="direction" aria-hidden="true"></span>
+  <div class="stage">
     <button class="face" type="button" aria-expanded="false">
       <span class="meta"><span class="kind"></span><span class="status"></span></span>
       <span class="term" lang="en"></span><span class="zh meaning"></span>
       <span class="sentence" lang="en"></span><span class="zh translation"></span>
     </button>
-    <span class="stamp" aria-hidden="true"><span></span></span>
+    <span class="verdict" aria-hidden="true"><span></span></span>
   </div>
   <div class="marks"><button class="review" data-mark="review">← 不熟</button><button class="known" data-mark="known">已背 →</button></div>
 </article>
@@ -298,5 +298,5 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 ]
 </script>
 <script src="vendor/use-gesture-10.3.1.min.js"></script>
-<script src="vocab-list.js?v=2"></script>
+<script src="vocab-list.js?v=3"></script>
 </body></html>

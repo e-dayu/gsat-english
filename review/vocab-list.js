@@ -92,38 +92,69 @@ document.querySelector('#undo').onclick = () => {
 
 function attachSwipe(face, word) {
   if (!window.VocabGesture) return; // The two marking buttons also work independently.
-  const cue = face.previousElementSibling;
-  const status = face.querySelector('.status');
+  const entry = face.closest('.entry');
+  const verdict = face.nextElementSibling;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
   const limit = () => Math.min(54, face.offsetWidth * 0.13);
-  const stamp = face.nextElementSibling;
   let armed = 0;
   let pending = false;
-  stamp.onanimationend = event => { if (event.target === stamp) stamp.classList.remove('show'); };
   function buzz(ms) { try { navigator.vibrate?.(ms); } catch {} }
   function arm(value) {
     if (value === armed) return;
     armed = value;
-    cue.classList.toggle('armed', value !== 0);
     if (value) buzz(10);
   }
-  // Releasing covers the card with a full-colour stamp, so the mark is felt at the moment of letting go.
-  function commit(value) {
-    stamp.className = 'stamp ' + value;
-    stamp.firstChild.textContent = value === 'known' ? '✓ 已背' : '不熟 · 再複習';
-    void stamp.offsetWidth;
-    stamp.classList.add('show');
-    buzz(18);
-    const expands = word.id === word.group && value === 'known';
-    if (filter === 'all' || filter === value || expands) return markWord(word, value);
-    // The card is about to leave this filtered list: let the stamp be seen first.
-    pending = true;
-    setTimeout(() => { pending = false; markWord(word, value); }, 420);
+  // The whole card follows the finger and leans around a pivot below it, like a held playing card.
+  function pose(dx) {
+    const tilt = calm.matches ? 0 : Math.max(-13, Math.min(13, dx / face.offsetWidth * 20));
+    return 'translateX(' + dx + 'px) rotate(' + tilt + 'deg)';
   }
+  function show(dx) {
+    entry.style.transform = pose(dx);
+    entry.style.setProperty('--pull', Math.min(1, Math.abs(dx) / limit()));
+    verdict.className = 'verdict ' + (dx < 0 ? 'review' : 'known') + (armed ? ' armed' : '');
+    verdict.firstChild.textContent = dx < 0 ? '不熟' : '已背';
+  }
+  function clear() {
+    armed = 0;
+    entry.classList.remove('dragging');
+    entry.style.transform = '';
+    entry.style.removeProperty('--pull');
+  }
+  // Not far enough: the card swings back upright with a little overshoot.
   function settle() {
-    arm(0);
-    status.textContent = labels[statuses.get(word.id)] || '未標記';
-    face.classList.remove('dragging');
-    face.style.transform = '';
+    const from = entry.style.transform;
+    const pull = entry.style.getPropertyValue('--pull') || 0;
+    clear();
+    if (!from || calm.matches) return;
+    entry.classList.add('lifted');
+    verdict.animate([{opacity:pull}, {opacity:0}], {duration:180});
+    const back = entry.animate([{transform:from}, {transform:pose(0)}], {duration:420, easing:'cubic-bezier(.2,1.5,.35,1)'});
+    back.onfinish = back.oncancel = () => entry.classList.remove('lifted');
+  }
+  // Far enough or flicked: the card is thrown off-screen, marked, then dealt back into its place.
+  function commit(direction) {
+    const value = direction < 0 ? 'review' : 'known';
+    buzz(18);
+    if (calm.matches) { clear(); markWord(word, value); return; }
+    pending = true;
+    armed = direction;
+    const from = entry.style.transform || pose(0);
+    show(direction * limit());
+    entry.style.transform = from;
+    entry.classList.remove('dragging');
+    entry.classList.add('lifted');
+    const out = 'translate(' + direction * (innerWidth + face.offsetWidth * 0.4) + 'px,36px) rotate(' + direction * 26 + 'deg)';
+    const fly = entry.animate([{transform:from}, {transform:out}], {duration:260, easing:'cubic-bezier(.4,0,.9,.6)', fill:'forwards'});
+    fly.onfinish = () => {
+      clear();
+      markWord(word, value);
+      fly.cancel();
+      pending = false;
+      if (!entry.getClientRects().length) { entry.classList.remove('lifted'); return; }
+      const deal = entry.animate([{opacity:0, transform:'scale(.93)'}, {opacity:1, transform:'scale(1)'}], {duration:280, easing:'cubic-bezier(.2,.9,.3,1.25)'});
+      deal.onfinish = deal.oncancel = () => entry.classList.remove('lifted');
+    };
   }
   // Touch events allow horizontal intent to keep ownership when a thumb arcs vertically.
   // Vertical drags stay with the browser. DragGesture locks its axis once per contact.
@@ -138,19 +169,18 @@ function attachSwipe(face, word) {
     }
     if (active) {
       if (event.type === 'touchmove' && event.cancelable) event.preventDefault();
+      if (!entry.classList.contains('dragging')) {
+        for (const running of [...entry.getAnimations(), ...verdict.getAnimations()]) running.cancel();
+        entry.classList.add('dragging');
+      }
       if (Math.abs(dx) >= limit()) arm(Math.sign(dx));
       else if (dx * armed < limit() * 0.5) arm(0);
-      face.classList.add('dragging');
-      const distance = Math.sign(dx) * Math.min(Math.abs(dx), face.offsetWidth * 0.55);
-      face.style.transform = 'translateX(' + distance + 'px)';
-      cue.classList.toggle('left', dx < 0);
-      cue.textContent = armed ? (dx < 0 ? '放手 ✓ 不熟' : '已背 ✓ 放手') : (dx < 0 ? '← 不熟' : '已背 →');
-      status.textContent = armed ? '放手標為' + (armed < 0 ? '不熟' : '已背') : '繼續左右滑';
+      show(dx);
     }
     if (last) {
       const direction = armed || (Math.sign(dx) === flick ? flick : 0);
-      settle();
-      if (direction) commit(direction < 0 ? 'review' : 'known');
+      if (direction) commit(direction);
+      else settle();
     }
   }, {
     axis:'x', axisThreshold:{touch:3, mouse:3, pen:3}, threshold:4,
