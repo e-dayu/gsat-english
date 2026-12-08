@@ -16,6 +16,11 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 .filters button { flex:1; }
 .filters button[aria-pressed="true"] { color:white; background:var(--teal); border-color:var(--teal); }
 .help { font-size:15px; margin:10px 0 18px; }
+.progress-tools { margin:0 0 18px; }
+.progress-tools button { min-height:44px; color:var(--teal); }
+.progress-tools [role="status"] { display:block; font-size:14px; color:var(--muted); }
+.progress-tools [role="status"]:not(:empty) { margin-top:5px; }
+.progress-tools textarea { box-sizing:border-box; width:100%; margin-top:8px; padding:8px; font:inherit; }
 .group { margin:16px 0 24px; }
 .entry { border:1px solid #bfcec5; border-radius:15px; background:white; overflow:hidden; margin:8px 0; transform-origin:50% 130%; }
 .entry.dragging,.entry.lifted { position:relative; z-index:2; box-shadow:0 10px 26px #20312e33; will-change:transform; }

@@ -106,7 +106,11 @@
 
 ## 資料儲存
 
-全部存在瀏覽器 `localStorage`，只在該裝置、該瀏覽器有效，不會同步。
+一般 GitHub Pages 網址將標記存在該瀏覽器的 `localStorage`。「複製學習現況」依整份字卡列出已背、不熟、未處理三組數量和英文字詞，含尚未展開的延伸詞。瀏覽器禁止自動複製時可手動選取文字。
+
+第 1 份也支援家長同步。家長登入原課程家長頁，取得僅供這份單字使用的學生連結。學生從原瀏覽器首次開啟時，GitHub 頁面把現有標記帶到課程站的同版字卡，後續標記、復原及清除會更新家長頁。離線變更會在恢復連線後重試。學生連結僅私下傳送。
+
+同步版位於既有 Sites 專案 `english-commute`。更新第 1 份時，兩站的 `vocab-01.html`、`vocab-list.js`、`vocab-progress.js`、CSS、手勢套件和詞條 ID 需一致。同步版的 body 另有 `data-family-sync`，首頁連結指回 GitHub。家長報表的詞條順序來自該站的 `lib/vocab-01-terms.json`。
 
 - 標記：`gsat-vocab:set<NN>:<id>` → `known` 或 `review`；未標記則沒有這個鍵。
 - 延伸詞已出現：`gsat-vocab:set<NN>:~shown:<主詞條 id>` → `1`。

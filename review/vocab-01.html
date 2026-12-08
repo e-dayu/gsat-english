@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbfaf7">
 <title>單字複習 01｜把想法連成句</title>
-<link rel="stylesheet" href="vocab-cards.css?v=12">
+<link rel="stylesheet" href="vocab-cards.css?v=13">
 </head>
 <body data-set="01">
 <main>
@@ -18,6 +18,13 @@
 <button data-filter="known" aria-pressed="false">已背 <span>0</span></button>
 </div>
 <p class="help"><b>上下滑瀏覽，點卡看中文。</b>左滑標「不熟」，右滑標「已背」。已背的卡會收成一行，點一下展開、再點看中文、第三下收回。主詞條背完，延伸詞會在下方展開。</p>
+<div class="progress-tools">
+  <button id="copy-progress" type="button">複製學習現況</button>
+  <span id="copy-status" role="status"></span>
+  <textarea id="report-text" aria-label="可手動複製的學習現況" rows="7" readonly hidden></textarea>
+  <span id="sync-status" role="status">使用家長提供的單字專用連結，可自動同步進度。</span>
+  <button id="retry-sync" type="button" hidden>重試同步</button>
+</div>
 <p id="warning" role="status" hidden>目前的瀏覽器無法保存標記。</p>
 <div id="groups"></div>
 <p id="empty" hidden></p>
@@ -281,5 +288,6 @@
 ]
 </script>
 <script src="vendor/use-gesture-10.3.1.min.js"></script>
-<script src="vocab-list.js?v=12"></script>
+<script src="vocab-progress.js?v=1"></script>
+<script src="vocab-list.js?v=13"></script>
 </body></html>

@@ -1,7 +1,7 @@
 'use strict';
 const words = JSON.parse(document.querySelector('#word-data').textContent);
 // Each page names its set in <body data-set="NN">, which keeps every set's records apart.
-const prefix = 'gsat-vocab:set' + document.body.dataset.set + ':';
+const prefix = 'gsat-vocab:set' + document.body.dataset.set + ':' + vocabProgress.scope;
 const labels = { known: '已背', review: '不熟' };
 const statuses = new Map();
 const groups = new Map();
@@ -14,12 +14,13 @@ function read(id) {
   try { return localStorage.getItem(prefix + id); }
   catch { document.querySelector('#warning').hidden = false; return null; }
 }
-function write(id, value) {
+function write(id, value, share = true) {
   statuses.set(id, value);
   try {
     if (value) localStorage.setItem(prefix + id, value);
     else localStorage.removeItem(prefix + id);
   } catch { document.querySelector('#warning').hidden = false; }
+  if (share) vocabProgress.changed(id, value);
 }
 // Extension words stay on the page for good once their headword has been learned.
 const revealed = new Set();
@@ -262,13 +263,14 @@ for (const word of words) {
 }
 // Forget everything stored for this set only; other sets use a different key prefix.
 document.querySelector('#reset').onclick = () => {
-  if (!confirm('要清除這一篇的「不熟／已背」記錄嗎？\n只清除這台裝置上的這一篇，其他篇不受影響。')) return;
+  if (!confirm('要清除這一篇的「不熟／已背」記錄嗎？\n' + (vocabProgress.paired ? '家長頁也會同步清除這一份的標記。' : '只清除這台裝置上的這一篇，其他篇不受影響。'))) return;
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
     for (const key of keys) if (key.startsWith(prefix)) localStorage.removeItem(key);
   } catch { document.querySelector('#warning').hidden = false; }
   statuses.clear();
+  if (vocabProgress.paired) for (const word of words) vocabProgress.changed(word.id, null);
   revealed.clear();
   filter = 'all';
   lastChange = null;
@@ -289,3 +291,13 @@ window.addEventListener('storage', event => {
   refresh();
 });
 refresh();
+vocabProgress.start(words, statuses, marks => {
+  for (const word of words) {
+    const next = marks[word.id] || null;
+    if ((statuses.get(word.id) || null) === next) continue;
+    write(word.id, next, false);
+    fold(entries.get(word.id));
+    syncRevealed(word);
+  }
+  refresh();
+});
