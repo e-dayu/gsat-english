@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>單字複習 04｜經濟、公共生活與藝術</title>
+<link rel="stylesheet" href="vocab-cards.css?v=14">
+</head>
+<body data-set="04">
+<main>
+<a href="../index.html#review">← 回錯題補強專區</a>
+<p class="kicker">單字複習 · 第 4 份</p>
+<div class="title"><h1>經濟、公共生活與藝術</h1><button id="reset" type="button">清除記錄</button></div>
+<div class="filters" role="group" aria-label="篩選單字">
+<button data-filter="all" aria-pressed="true">全部 <span>67</span></button>
+<button data-filter="review" aria-pressed="false">不熟 <span>0</span></button>
+<button data-filter="known" aria-pressed="false">已背 <span>0</span></button>
+</div>
+<p class="help"><b>上下滑瀏覽，點卡看中文。</b>左滑標「不熟」，右滑標「已背」。已背的卡會收成一行，點一下展開、再點看中文、第三下收回。主詞條背完，延伸詞會在下方展開。</p>
+<div class="progress-tools">
+  <button id="copy-progress" type="button">複製學習現況</button>
+  <span id="copy-status" role="status"></span>
+  <textarea id="report-text" aria-label="可手動複製的學習現況" rows="7" readonly hidden></textarea>
+  <span id="sync-status" role="status">使用家長提供的單字專用連結，可自動同步進度。</span>
+  <button id="claim-device" type="button" hidden>我是學生，開始同步</button>
+  <a id="parent-preview" href="https://e-dayu.github.io/gsat-english/review/vocab-04.html?preview=1&amp;openExternalBrowser=1&amp;v=device2" hidden>家長預覽字卡</a>
+  <button id="retry-sync" type="button" hidden>重試同步</button>
+</div>
+<p id="warning" role="status" hidden>目前的瀏覽器無法保存標記。</p>
+<div id="groups"></div>
+<p id="empty" hidden></p>
+<div id="notice" class="feedback" hidden><span id="message" role="status"></span><button id="undo">復原</button></div>
+</main>
+<template id="entry-template">
+<article class="entry">
+  <div class="stage">
+    <button class="face" type="button" aria-expanded="false">
+      <span class="meta"><span class="kind"></span><span class="status"></span></span>
+      <span class="term" lang="en"></span><span class="zh meaning"></span>
+      <span class="sentence" lang="en"></span><span class="zh translation"></span>
+    </button>
+    <span class="verdict" aria-hidden="true"><span></span></span>
+  </div>
+</article>
+</template>
+
+<script id="word-data" type="application/json">
+[
+ {
+  "id": "catch-on",
+  "group": "catch-on",
+  "term": "catch on",
+  "meaning": "流行起來",
+  "example": "The idea of borrowing toys instead of buying them is starting to catch on.",
+  "translation": "借玩具來玩這個想法開始流行，越來越多人不必自己買玩具。"
+ },
+ {
+  "id": "erect",
+  "group": "erect",
+  "term": "erect",
+  "meaning": "豎立",
+  "example": "Workers erected a sign to mark the entrance to the trail.",
+  "translation": "工人豎起告示牌，標示步道入口。"
+ },
+ {
+  "id": "construct",
+  "group": "erect",
+  "term": "construct",
+  "meaning": "建造",
+  "example": "The students constructed a bridge using only paper and tape.",
+  "translation": "學生只用紙和膠帶搭了一座橋。"
+ },
+ {
+  "id": "replica",
+  "group": "replica",
+  "term": "replica",
+  "meaning": "複製品",
+  "example": "Visitors can touch a replica of the vase while the original stays behind glass.",
+  "translation": "真品保存在玻璃櫃裡，遊客可以觸摸花瓶的複製品。"
+ },
+ {
+  "id": "recession",
+  "group": "recession",
+  "term": "recession",
+  "meaning": "經濟衰退",
+  "example": "During the recession, several factories cut their working hours.",
+  "translation": "經濟衰退期間，幾家工廠縮短了工時。"
+ },
+ {
+  "id": "decline",
+  "group": "recession",
+  "term": "decline",
+  "meaning": "下降，衰退",
+  "example": "Ticket sales began to decline when the last evening bus was canceled.",
+  "translation": "晚間末班公車取消後，票房開始下滑。"
+ },
+ {
+  "id": "inflation",
+  "group": "inflation",
+  "term": "inflation",
+  "meaning": "通貨膨脹",
+  "example": "Because of inflation, the same grocery budget now buys less food.",
+  "translation": "由於通貨膨脹，同樣的買菜預算現在能買到的食物變少了。"
+ },
+ {
+  "id": "depression",
+  "group": "depression",
+  "term": "depression",
+  "meaning": "經濟蕭條",
+  "example": "During the economic depression, many families could find neither jobs nor affordable housing.",
+  "translation": "經濟蕭條期間，許多家庭既找不到工作，也找不到負擔得起的住所。"
+ },
+ {
+  "id": "gold-reserves",
+  "group": "gold-reserves",
+  "term": "gold reserves",
+  "meaning": "黃金儲備",
+  "example": "The chart shows how the central bank's gold reserves changed over ten years.",
+  "translation": "圖表顯示近十年來中央銀行黃金儲備的變化。"
+ },
+ {
+  "id": "preserve",
+  "group": "gold-reserves",
+  "term": "preserve",
+  "meaning": "保存，維護",
+  "example": "The museum keeps old photographs in the dark to preserve their colors.",
+  "translation": "博物館避光保存老照片，以維持其色彩。"
+ },
+ {
+  "id": "circulation",
+  "group": "circulation",
+  "term": "circulation",
+  "meaning": "流通",
+  "example": "The old coins are no longer in circulation, but my grandfather still collects them.",
+  "translation": "那些舊硬幣已不再流通，但我爺爺仍然收藏它們。"
+ },
+ {
+  "id": "be-no-longer-limited-to",
+  "group": "be-no-longer-limited-to",
+  "term": "be no longer limited to …",
+  "meaning": "不再侷限於……",
+  "example": "Learning is no longer limited to the classroom.",
+  "translation": "學習不再侷限於教室。"
+ },
+ {
+  "id": "interact-with",
+  "group": "interact-with",
+  "term": "interact with",
+  "meaning": "與……互動",
+  "example": "The new seating plan gives me a chance to interact with classmates I rarely talk to.",
+  "translation": "新的座位安排讓我有機會和平常很少交談的同學互動。"
+ },
+ {
+  "id": "whip",
+  "group": "whip",
+  "term": "whip",
+  "meaning": "鞭子；鞭打",
+  "example": "In the photograph, the coach driver is holding a long leather whip.",
+  "translation": "照片中的馬車伕手裡拿著一條長皮鞭。"
+ },
+ {
+  "id": "split",
+  "group": "split",
+  "term": "split",
+  "meaning": "劈開",
+  "example": "The carpenter split the piece of wood in two along the grain.",
+  "translation": "木匠順著木紋把那塊木頭劈成兩半。"
+ },
+ {
+  "id": "glittering",
+  "group": "glittering",
+  "term": "glittering",
+  "meaning": "閃爍的",
+  "example": "At night, we could see the glittering lights of fishing boats on the water.",
+  "translation": "夜裡，我們看得見水面上漁船閃爍的燈光。"
+ },
+ {
+  "id": "purifying",
+  "group": "purifying",
+  "term": "purifying",
+  "meaning": "淨化",
+  "example": "The club compared two methods of purifying water during its science project.",
+  "translation": "社團在科學專題中比較了兩種淨水方法。"
+ },
+ {
+  "id": "mimicking",
+  "group": "mimicking",
+  "term": "mimicking",
+  "meaning": "模仿",
+  "example": "The bird surprised us by mimicking the ring of a phone.",
+  "translation": "那隻鳥模仿電話鈴聲，把我們嚇了一跳。"
+ },
+ {
+  "id": "consistently",
+  "group": "consistently",
+  "term": "consistently",
+  "meaning": "一直、始終",
+  "example": "Her team consistently finishes near the top, even when it plays away from home.",
+  "translation": "她的隊伍一直名列前茅，即使到客場比賽也一樣。"
+ },
+ {
+  "id": "enormously",
+  "group": "enormously",
+  "term": "enormously",
+  "meaning": "非常地",
+  "example": "A single ramp made the library enormously easier to enter with a stroller.",
+  "translation": "只加了一道坡道，就讓推嬰兒車進圖書館方便多了。"
+ },
+ {
+  "id": "enormous",
+  "group": "enormously",
+  "term": "enormous",
+  "meaning": "巨大的",
+  "example": "It took three people to lift the enormous pumpkin onto the scale.",
+  "translation": "這顆南瓜大得需要三個人才能抬上秤。"
+ },
+ {
+  "id": "resignation",
+  "group": "resignation",
+  "term": "resignation",
+  "meaning": "辭職",
+  "example": "The director announced her resignation after ten years at the theater.",
+  "translation": "在劇院工作十年後，這位導演宣布辭職。"
+ },
+ {
+  "id": "resign",
+  "group": "resignation",
+  "term": "resign",
+  "meaning": "辭職",
+  "example": "He chose to resign from the committee so he could spend more time with his family.",
+  "translation": "他決定辭去委員職務，好多留一些時間給家人。"
+ },
+ {
+  "id": "enforcement",
+  "group": "enforcement",
+  "term": "enforcement",
+  "meaning": "執行",
+  "example": "Without regular enforcement, the new parking rules had little effect.",
+  "translation": "由於缺乏持續執法，新的停車規定成效有限。"
+ },
+ {
+  "id": "outrageous",
+  "group": "outrageous",
+  "term": "outrageous",
+  "meaning": "令人憤慨的；離譜的",
+  "example": "Charging a full day's rent for a ten-minute delay seemed outrageous to us.",
+  "translation": "只晚了十分鐘就收一整天的租金，我們覺得很離譜。"
+ },
+ {
+  "id": "ballots",
+  "group": "ballots",
+  "term": "ballots",
+  "meaning": "選票",
+  "example": "The students folded their ballots and dropped them into a sealed box.",
+  "translation": "學生將選票對折，投入封好的票箱。"
+ },
+ {
+  "id": "candidate",
+  "group": "ballots",
+  "term": "candidate",
+  "meaning": "候選人",
+  "example": "Each candidate for class president had two minutes to speak.",
+  "translation": "每位班長候選人有兩分鐘發表意見。"
+ },
+ {
+  "id": "warranties",
+  "group": "warranties",
+  "term": "warranties",
+  "meaning": "保固，保證書（warranty 的複數）",
+  "example": "The two laptops cost the same, but their warranties cover different repairs.",
+  "translation": "這兩台筆電價格相同，但保固涵蓋的維修項目不同。"
+ },
+ {
+  "id": "guarantee",
+  "group": "warranties",
+  "term": "guarantee",
+  "meaning": "保證",
+  "example": "The ticket guarantees you a seat, even if you arrive just before the show.",
+  "translation": "有這張票就保證有座位，即使你在開演前才到。"
+ },
+ {
+  "id": "fragment",
+  "group": "fragment",
+  "term": "fragment",
+  "meaning": "碎片",
+  "example": "One fragment of the broken plate still showed part of a painted bird.",
+  "translation": "碎盤子的一塊碎片上還看得到半隻彩繪的鳥。"
+ },
+ {
+  "id": "chronic",
+  "group": "chronic",
+  "term": "chronic",
+  "meaning": "長期的；慢性的",
+  "example": "Chronic back pain made it hard for the driver to sit through long journeys.",
+  "translation": "長期背痛讓這名司機難以久坐開長途車。"
+ },
+ {
+  "id": "severe",
+  "group": "chronic",
+  "term": "severe",
+  "meaning": "嚴重的",
+  "example": "The storm caused severe damage to the village's only bridge.",
+  "translation": "暴風雨讓村裡唯一的橋梁嚴重受損。"
+ },
+ {
+  "id": "tedious",
+  "group": "tedious",
+  "term": "tedious",
+  "meaning": "乏味的",
+  "example": "Typing the same address fifty times was tedious, so I printed labels instead.",
+  "translation": "把同一個地址打五十次太乏味了，於是我改印標籤。"
+ },
+ {
+  "id": "would-be",
+  "group": "would-be",
+  "term": "would be",
+  "meaning": "將會",
+  "example": "Lena said she would be back before the library closed.",
+  "translation": "莉娜說她會在圖書館關門以前回來。"
+ },
+ {
+  "id": "must-have-been",
+  "group": "must-have-been",
+  "term": "must have been",
+  "meaning": "一定是",
+  "example": "The ground was still wet at noon. The rain last night must have been heavy.",
+  "translation": "中午時地面還是濕的，昨晚的雨一定很大。"
+ },
+ {
+  "id": "could-have-been",
+  "group": "could-have-been",
+  "term": "could have been",
+  "meaning": "本來可能是",
+  "example": "The box landed beside my foot. I could have been hurt.",
+  "translation": "箱子就掉在我腳邊，我本來有可能會受傷。"
+ },
+ {
+  "id": "prestigious",
+  "group": "prestigious",
+  "term": "prestigious",
+  "meaning": "有威望的",
+  "example": "Winning a place at the prestigious music school meant she could study with her favorite pianist.",
+  "translation": "考進那所享有盛名的音樂學校，代表她能跟最喜愛的鋼琴家學琴。"
+ },
+ {
+  "id": "prominent",
+  "group": "prestigious",
+  "term": "prominent",
+  "meaning": "傑出的，顯著的",
+  "example": "A prominent local architect designed the town's new public library.",
+  "translation": "一位傑出的當地建築師設計了鎮上的新圖書館。"
+ },
+ {
+  "id": "look-down-upon",
+  "group": "look-down-upon",
+  "term": "look down upon",
+  "meaning": "輕視",
+  "example": "The captain reminded us never to look down upon a less experienced team.",
+  "translation": "隊長提醒我們，千萬別小看經驗較少的隊伍。"
+ },
+ {
+  "id": "comprehension",
+  "group": "comprehension",
+  "term": "comprehension",
+  "meaning": "理解",
+  "example": "Drawing a simple map improved my comprehension of the story's setting.",
+  "translation": "畫一張簡單的地圖，幫助我理解故事發生的環境。"
+ },
+ {
+  "id": "converse",
+  "group": "converse",
+  "term": "converse",
+  "meaning": "交談",
+  "example": "At lunch, I practiced conversing in Spanish with an exchange student.",
+  "translation": "午餐時，我和一位交換學生練習用西班牙語交談。"
+ },
+ {
+  "id": "recognized-as",
+  "group": "recognized-as",
+  "term": "recognized as",
+  "meaning": "被認為是",
+  "example": "Her early book is now recognized as a classic of travel writing.",
+  "translation": "她早年的一本著作如今被公認為旅遊文學的經典。"
+ },
+ {
+  "id": "conservative",
+  "group": "conservative",
+  "term": "conservative",
+  "meaning": "保守的",
+  "example": "The trip leader made a conservative estimate of how far we could walk before dark.",
+  "translation": "領隊保守估計我們在天黑前能走多遠。"
+ },
+ {
+  "id": "sculpture",
+  "group": "sculpture",
+  "term": "sculpture",
+  "meaning": "雕塑",
+  "example": "The sculpture looks like a wave, but it is made entirely of old keys.",
+  "translation": "這座雕塑看起來像一道浪，卻完全由舊鑰匙組成。"
+ },
+ {
+  "id": "vivid",
+  "group": "vivid",
+  "term": "vivid",
+  "meaning": "鮮豔的；生動的",
+  "example": "Her vivid description of the market made me imagine the smell of ripe fruit.",
+  "translation": "她對市場的生動描寫，讓我彷彿聞到了成熟水果的香氣。"
+ },
+ {
+  "id": "merrily",
+  "group": "merrily",
+  "term": "merrily",
+  "meaning": "愉快地",
+  "example": "The children sang merrily as they carried their lanterns home.",
+  "translation": "孩子們提著燈籠回家，一路愉快地唱著歌。"
+ },
+ {
+  "id": "iconic",
+  "group": "iconic",
+  "term": "iconic",
+  "meaning": "具代表性的",
+  "example": "The photographer waited for sunrise to capture the city's iconic red bridge.",
+  "translation": "攝影師等到日出，要拍下這座城市極具代表性的紅橋。"
+ },
+ {
+  "id": "feminist",
+  "group": "feminist",
+  "term": "feminist",
+  "meaning": "女權主義的",
+  "example": "The feminist magazine published interviews with women whose work had gone unrecognized.",
+  "translation": "這本女性主義雜誌刊登了幾篇訪談，受訪的是工作成果一直未獲肯定的女性。"
+ },
+ {
+  "id": "discrimination",
+  "group": "feminist",
+  "term": "discrimination",
+  "meaning": "歧視",
+  "example": "The new rules aim to prevent discrimination against job applicants with disabilities.",
+  "translation": "新規定旨在避免身心障礙求職者受到歧視。"
+ },
+ {
+  "id": "straddle",
+  "group": "straddle",
+  "term": "straddle",
+  "meaning": "橫跨",
+  "example": "The old town straddles the river, with houses on both banks.",
+  "translation": "這座古鎮橫跨河流，兩岸都有民宅。"
+ },
+ {
+  "id": "irrigation",
+  "group": "irrigation",
+  "term": "irrigation",
+  "meaning": "灌溉",
+  "example": "An irrigation channel carries water from the stream to the rice fields.",
+  "translation": "一條灌溉水渠把溪水引進稻田。"
+ },
+ {
+  "id": "hydroelectric",
+  "group": "hydroelectric",
+  "term": "hydroelectric",
+  "meaning": "水力發電的",
+  "example": "The hydroelectric plant uses flowing water to produce electricity.",
+  "translation": "這座水力發電廠利用流動的水來發電。"
+ },
+ {
+  "id": "generate",
+  "group": "hydroelectric",
+  "term": "generate",
+  "meaning": "產生（電力等）",
+  "example": "Solar panels on the roof generate enough electricity to light the hall.",
+  "translation": "屋頂上的太陽能板發的電足以供應大廳照明。"
+ },
+ {
+  "id": "unremarkable",
+  "group": "unremarkable",
+  "term": "unremarkable",
+  "meaning": "平凡的",
+  "example": "From the street, the building looked unremarkable, but inside it held a beautiful courtyard.",
+  "translation": "從街上看，這棟建築平淡無奇，裡面卻藏著一座美麗的庭院。"
+ },
+ {
+  "id": "remarkable",
+  "group": "unremarkable",
+  "term": "remarkable",
+  "meaning": "非凡的，值得注意的",
+  "example": "The twins made remarkable progress after they began practicing together.",
+  "translation": "這對雙胞胎開始一起練習後，進步幅度驚人。"
+ },
+ {
+  "id": "exterior",
+  "group": "exterior",
+  "term": "exterior",
+  "meaning": "外觀",
+  "example": "The theater kept its original brick exterior when the seats inside were replaced.",
+  "translation": "劇院更換內部座椅時，保留了原有的磚造外觀。"
+ },
+ {
+  "id": "streamline",
+  "group": "streamline",
+  "term": "streamline",
+  "meaning": "簡化、使流線化",
+  "example": "The library streamlined the borrowing process by replacing three forms with one.",
+  "translation": "圖書館把三張表單合併成一張，簡化了借書流程。"
+ },
+ {
+  "id": "authorize",
+  "group": "authorize",
+  "term": "authorize",
+  "meaning": "授權",
+  "example": "Only the owner can authorize a change to the delivery address.",
+  "translation": "只有物主能授權更改送貨地址。"
+ },
+ {
+  "id": "ahead-of-schedule",
+  "group": "ahead-of-schedule",
+  "term": "ahead of schedule",
+  "meaning": "提前",
+  "example": "The team finished the repairs two days ahead of schedule.",
+  "translation": "團隊比預定時間早兩天完成修繕。"
+ },
+ {
+  "id": "broth",
+  "group": "broth",
+  "term": "broth",
+  "meaning": "清湯",
+  "example": "The cook simmered vegetables to make a light broth for the noodles.",
+  "translation": "廚師慢火熬煮蔬菜，做成清淡的麵湯。"
+ },
+ {
+  "id": "restorative",
+  "group": "restorative",
+  "term": "restorative",
+  "meaning": "有滋補作用的",
+  "example": "After the long walk, a bowl of hot soup felt wonderfully restorative.",
+  "translation": "走了那麼遠的路，喝一碗熱湯讓人恢復了不少元氣。"
+ },
+ {
+  "id": "restore",
+  "group": "restorative",
+  "term": "restore",
+  "meaning": "恢復，修復",
+  "example": "The neighbors worked together to restore the garden after the flood.",
+  "translation": "洪水過後，鄰居們合力讓花園恢復原貌。"
+ },
+ {
+  "id": "take-its-toll-on",
+  "group": "take-its-toll-on",
+  "term": "take its toll on",
+  "meaning": "對……造成損害",
+  "example": "Working every weekend began to take its toll on her health.",
+  "translation": "每個週末都工作，開始損害她的健康。"
+ },
+ {
+  "id": "shabby",
+  "group": "shabby",
+  "term": "shabby",
+  "meaning": "破舊的",
+  "example": "The jacket was shabby at the elbows, but its buttons still shone.",
+  "translation": "那件外套的手肘處已經磨舊，鈕扣卻依然亮著。"
+ },
+ {
+  "id": "run-down",
+  "group": "run-down",
+  "term": "run-down",
+  "meaning": "破敗的",
+  "example": "The students turned a run-down shed into a bright reading room.",
+  "translation": "學生們把一間破舊的小屋改成明亮的閱讀室。"
+ },
+ {
+  "id": "reputable",
+  "group": "reputable",
+  "term": "reputable",
+  "meaning": "有聲譽的",
+  "example": "The museum asked a reputable expert to examine the old violin.",
+  "translation": "博物館請了一位聲譽良好的專家鑑定那把古老的小提琴。"
+ },
+ {
+  "id": "reputation",
+  "group": "reputable",
+  "term": "reputation",
+  "meaning": "名聲",
+  "example": "The bakery earned its reputation by baking fresh bread before sunrise each day.",
+  "translation": "這家麵包店每天在日出前烤出新鮮麵包，因而贏得好名聲。"
+ }
+]
+</script>
+<script src="vendor/use-gesture-10.3.1.min.js"></script>
+<script src="vocab-progress.js?v=3"></script>
+<script src="vocab-list.js?v=14"></script>
+</body></html>

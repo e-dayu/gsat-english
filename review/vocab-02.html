@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>單字複習 02｜規範、環境與行動</title>
+<link rel="stylesheet" href="vocab-cards.css?v=14">
+</head>
+<body data-set="02">
+<main>
+<a href="../index.html#review">← 回錯題補強專區</a>
+<p class="kicker">單字複習 · 第 2 份</p>
+<div class="title"><h1>規範、環境與行動</h1><button id="reset" type="button">清除記錄</button></div>
+<div class="filters" role="group" aria-label="篩選單字">
+<button data-filter="all" aria-pressed="true">全部 <span>67</span></button>
+<button data-filter="review" aria-pressed="false">不熟 <span>0</span></button>
+<button data-filter="known" aria-pressed="false">已背 <span>0</span></button>
+</div>
+<p class="help"><b>上下滑瀏覽，點卡看中文。</b>左滑標「不熟」，右滑標「已背」。已背的卡會收成一行，點一下展開、再點看中文、第三下收回。主詞條背完，延伸詞會在下方展開。</p>
+<div class="progress-tools">
+  <button id="copy-progress" type="button">複製學習現況</button>
+  <span id="copy-status" role="status"></span>
+  <textarea id="report-text" aria-label="可手動複製的學習現況" rows="7" readonly hidden></textarea>
+  <span id="sync-status" role="status">使用家長提供的單字專用連結，可自動同步進度。</span>
+  <button id="claim-device" type="button" hidden>我是學生，開始同步</button>
+  <a id="parent-preview" href="https://e-dayu.github.io/gsat-english/review/vocab-02.html?preview=1&amp;openExternalBrowser=1&amp;v=device2" hidden>家長預覽字卡</a>
+  <button id="retry-sync" type="button" hidden>重試同步</button>
+</div>
+<p id="warning" role="status" hidden>目前的瀏覽器無法保存標記。</p>
+<div id="groups"></div>
+<p id="empty" hidden></p>
+<div id="notice" class="feedback" hidden><span id="message" role="status"></span><button id="undo">復原</button></div>
+</main>
+<template id="entry-template">
+<article class="entry">
+  <div class="stage">
+    <button class="face" type="button" aria-expanded="false">
+      <span class="meta"><span class="kind"></span><span class="status"></span></span>
+      <span class="term" lang="en"></span><span class="zh meaning"></span>
+      <span class="sentence" lang="en"></span><span class="zh translation"></span>
+    </button>
+    <span class="verdict" aria-hidden="true"><span></span></span>
+  </div>
+</article>
+</template>
+
+<script id="word-data" type="application/json">
+[
+ {
+  "id": "outnumber-be-outnumbered-by",
+  "group": "outnumber-be-outnumbered-by",
+  "term": "outnumber / be outnumbered by",
+  "meaning": "A outnumbers B 表示 A 的數量比 B 多。A is outnumbered by B 表示 A 的數量比 B 少。",
+  "example": "At the shelter, cats outnumber dogs three to one. The dogs are outnumbered by the cats.",
+  "translation": "收容所裡的貓和狗數量比是三比一。狗的數量比貓少。"
+ },
+ {
+  "id": "exceed",
+  "group": "outnumber-be-outnumbered-by",
+  "term": "exceed",
+  "meaning": "超過",
+  "example": "The repair costs exceeded the amount the school had set aside.",
+  "translation": "修繕費用超過了學校預留的金額。"
+ },
+ {
+  "id": "contradict",
+  "group": "contradict",
+  "term": "contradict",
+  "meaning": "反駁；與……矛盾",
+  "example": "The two witnesses contradicted each other about the color of the car.",
+  "translation": "兩名目擊者對於車子的顏色說法互相矛盾。"
+ },
+ {
+  "id": "oppose",
+  "group": "contradict",
+  "term": "oppose",
+  "meaning": "反對",
+  "example": "Some residents oppose the plan to turn the park into a parking lot.",
+  "translation": "有些居民反對把公園改成停車場的計畫。"
+ },
+ {
+  "id": "initiate",
+  "group": "initiate",
+  "term": "initiate",
+  "meaning": "開始；發起",
+  "example": "Two students initiated a book exchange after noticing how many textbooks went unused.",
+  "translation": "兩名學生發現許多課本閒置，於是發起了教科書交換活動。"
+ },
+ {
+  "id": "trigger",
+  "group": "trigger",
+  "term": "trigger",
+  "meaning": "引發",
+  "example": "Steam from the kitchen triggered the smoke alarm.",
+  "translation": "廚房裡的蒸氣觸發了煙霧警報器。"
+ },
+ {
+  "id": "prompt",
+  "group": "trigger",
+  "term": "prompt",
+  "meaning": "促使；迅速的",
+  "example": "A question from the audience prompted the speaker to explain the chart again.",
+  "translation": "一名聽眾的提問促使講者再解釋一次圖表。"
+ },
+ {
+  "id": "momentum",
+  "group": "momentum",
+  "term": "momentum",
+  "meaning": "動力；氣勢",
+  "example": "The recycling campaign gained momentum when local shops agreed to join.",
+  "translation": "當地商家同意加入後，這場回收運動越來越有聲勢。"
+ },
+ {
+  "id": "act",
+  "group": "act",
+  "term": "Act",
+  "meaning": "法案",
+  "example": "Under the new Clean Air Act, factories must report how much smoke they produce.",
+  "translation": "依據新的《清潔空氣法》，工廠必須申報排煙量。"
+ },
+ {
+  "id": "dispute",
+  "group": "dispute",
+  "term": "dispute",
+  "meaning": "爭議、糾紛",
+  "example": "The neighbors settled their dispute over who owned the tree.",
+  "translation": "鄰居們解決了有關那棵樹歸誰所有的爭議。"
+ },
+ {
+  "id": "shortage",
+  "group": "shortage",
+  "term": "shortage",
+  "meaning": "短缺",
+  "example": "A shortage of drivers forced the bus company to cut its weekend services.",
+  "translation": "由於司機不足，公車公司只好減少週末班次。"
+ },
+ {
+  "id": "raise-awareness",
+  "group": "raise-awareness",
+  "term": "raise awareness",
+  "meaning": "提高意識",
+  "example": "The class made a short film to raise awareness of food waste at school.",
+  "translation": "全班拍了一部短片，讓大家更留意校園裡浪費食物的問題。"
+ },
+ {
+  "id": "conform-to",
+  "group": "conform-to",
+  "term": "conform to",
+  "meaning": "符合、遵守",
+  "example": "All bicycle helmets sold here must conform to the same safety standards.",
+  "translation": "這裡販售的自行車安全帽都必須符合相同的安全標準。"
+ },
+ {
+  "id": "ensure-that",
+  "group": "ensure-that",
+  "term": "ensure that …",
+  "meaning": "確保……",
+  "example": "These measures also ensure that all labels and advertisements conform to regulations.",
+  "translation": "這些措施也確保所有標籤和廣告都符合法規。"
+ },
+ {
+  "id": "unattended",
+  "group": "unattended",
+  "term": "unattended",
+  "meaning": "無人照料的",
+  "example": "Please take your bag with you instead of leaving it unattended at the station.",
+  "translation": "在車站請隨身攜帶包包，以免無人看管。"
+ },
+ {
+  "id": "neglect",
+  "group": "unattended",
+  "term": "neglect",
+  "meaning": "忽視，疏於照料",
+  "example": "If you neglect to water the seedlings, their leaves will soon droop.",
+  "translation": "如果你疏於替幼苗澆水，葉子很快就會垂下來。"
+ },
+ {
+  "id": "exclude",
+  "group": "exclude",
+  "term": "exclude",
+  "meaning": "排除",
+  "example": "The ticket price excludes meals, so bring some money for lunch.",
+  "translation": "票價不含餐點，所以請帶點錢買午餐。"
+ },
+ {
+  "id": "eliminate",
+  "group": "exclude",
+  "term": "eliminate",
+  "meaning": "排除，消除",
+  "example": "Checking each name twice helped us eliminate errors from the guest list.",
+  "translation": "每個名字都核對兩次，幫我們把賓客名單上的錯誤都找出來改正。"
+ },
+ {
+  "id": "contaminated",
+  "group": "contaminated",
+  "term": "contaminated",
+  "meaning": "受污染的",
+  "example": "After the flood, the villagers could no longer drink the contaminated well water.",
+  "translation": "洪水過後，村民不能再喝受到污染的井水。"
+ },
+ {
+  "id": "fungus",
+  "group": "fungus",
+  "term": "fungus",
+  "meaning": "真菌",
+  "example": "The orange growth on the fallen log turned out to be a fungus.",
+  "translation": "倒木上長出的橘色物體，原來是一種真菌。"
+ },
+ {
+  "id": "carry-on",
+  "group": "carry-on",
+  "term": "carry on",
+  "meaning": "繼續做",
+  "example": "When the microphone stopped working, the singer carried on without it.",
+  "translation": "麥克風故障時，歌手繼續唱了下去。"
+ },
+ {
+  "id": "keen",
+  "group": "keen",
+  "term": "keen",
+  "meaning": "熱衷的；敏銳的",
+  "example": "Mina is keen to learn how her grandfather makes bamboo baskets.",
+  "translation": "米娜很想學爺爺編竹籃的方法。"
+ },
+ {
+  "id": "breed",
+  "group": "breed",
+  "term": "breed",
+  "meaning": "繁殖；品種",
+  "example": "These birds breed on the island and spend the winter farther south.",
+  "translation": "這些鳥在島上繁殖，再到更南方的地方過冬。"
+ },
+ {
+  "id": "ban",
+  "group": "ban",
+  "term": "ban",
+  "meaning": "禁止",
+  "example": "The school voted to ban cars from the playground during sports practice.",
+  "translation": "學校投票決定，運動練習期間禁止汽車進入操場。"
+ },
+ {
+  "id": "plead",
+  "group": "plead",
+  "term": "plead",
+  "meaning": "懇求；（法庭上）申辯",
+  "example": "The children pleaded with the driver to wait for their friend.",
+  "translation": "孩子們懇求司機等一下他們的朋友。"
+ },
+ {
+  "id": "urge",
+  "group": "plead",
+  "term": "urge",
+  "meaning": "力勸，敦促",
+  "example": "The coach urged me to rest until my ankle felt better.",
+  "translation": "教練力勸我好好休息，等腳踝好一點再說。"
+ },
+ {
+  "id": "privilege",
+  "group": "privilege",
+  "term": "privilege",
+  "meaning": "特權",
+  "example": "It was a privilege to hear the writer read from her own diary.",
+  "translation": "能聽作家親自朗讀日記，是很難得的榮幸。"
+ },
+ {
+  "id": "death-sentence",
+  "group": "death-sentence",
+  "term": "death sentence",
+  "meaning": "死刑",
+  "example": "The court overturned the death sentence after new evidence came to light.",
+  "translation": "新證據出現後，法院撤銷了死刑判決。"
+ },
+ {
+  "id": "imprisonment-release",
+  "group": "imprisonment-release",
+  "term": "imprisonment / release",
+  "meaning": "監禁／釋放（名詞）",
+  "example": "After ten years of imprisonment, he finally received news of his release.",
+  "translation": "坐牢十年後，他終於收到自己將獲釋的消息。"
+ },
+ {
+  "id": "outburst",
+  "group": "outburst",
+  "term": "outburst",
+  "meaning": "（情緒）爆發",
+  "example": "After his angry outburst, the captain apologized to the whole team.",
+  "translation": "隊長發了一頓脾氣後，向全隊道歉。"
+ },
+ {
+  "id": "separated-unit",
+  "group": "separated-unit",
+  "term": "separated unit",
+  "meaning": "隔開的單位或區域（原題指獨立監區）",
+  "example": "In the prison, new arrivals lived in a physically separated unit.",
+  "translation": "監獄裡，新入監的囚犯住在獨立隔開的監區。"
+ },
+ {
+  "id": "isolation",
+  "group": "isolation",
+  "term": "isolation",
+  "meaning": "隔離；孤立",
+  "example": "A weekly phone call helped ease her sense of isolation after the move.",
+  "translation": "搬家後，每週一次的電話讓她覺得不那麼孤單。"
+ },
+ {
+  "id": "recruit",
+  "group": "recruit",
+  "term": "recruit",
+  "meaning": "招募",
+  "example": "The reading club hopes to recruit volunteers to read aloud to children.",
+  "translation": "讀書會希望招募志工來為孩子朗讀。"
+ },
+ {
+  "id": "obscure",
+  "group": "obscure",
+  "term": "obscure",
+  "meaning": "不明的；鮮為人知的",
+  "example": "The origin of the town's unusual name remains obscure.",
+  "translation": "這座小鎮的特殊名稱由來仍然不明。"
+ },
+ {
+  "id": "ambiguous",
+  "group": "obscure",
+  "term": "ambiguous",
+  "meaning": "模稜兩可的，含糊的",
+  "example": "The instruction “bring a light jacket” was ambiguous to Leo. Did “light” mean pale or thin?",
+  "translation": "李歐覺得「帶一件 light jacket」這個指示含糊不清。light 是指顏色淺還是材質薄？"
+ },
+ {
+  "id": "there-is-evidence-that",
+  "group": "there-is-evidence-that",
+  "term": "There is evidence that …",
+  "meaning": "有證據顯示……",
+  "example": "There is evidence that women also fought in gladiator contests.",
+  "translation": "有證據顯示，女性也曾參與角鬥士比賽。"
+ },
+ {
+  "id": "sewage",
+  "group": "sewage",
+  "term": "sewage",
+  "meaning": "污水",
+  "example": "The town built a new plant to treat sewage before it reaches the sea.",
+  "translation": "小鎮建了一座新廠，在污水流入海洋之前先做處理。"
+ },
+ {
+  "id": "overloaded",
+  "group": "overloaded",
+  "term": "overloaded",
+  "meaning": "超載的",
+  "example": "The overloaded elevator would not move until two people stepped out.",
+  "translation": "電梯超載，直到有兩個人走出去才開始運轉。"
+ },
+ {
+  "id": "grease",
+  "group": "grease",
+  "term": "grease",
+  "meaning": "油脂",
+  "example": "Grease floats to the top of the tank, where workers collect it.",
+  "translation": "油脂浮到處理槽的水面，工作人員在那裡將它收走。"
+ },
+ {
+  "id": "organic-matter",
+  "group": "organic-matter",
+  "term": "organic matter",
+  "meaning": "有機物",
+  "example": "Fallen leaves add organic matter to the soil as they decay.",
+  "translation": "落葉腐爛時會為土壤增加有機物。"
+ },
+ {
+  "id": "break-down",
+  "group": "break-down",
+  "term": "break down",
+  "meaning": "分解",
+  "example": "In the tank, organic matter is broken down into smaller substances.",
+  "translation": "在處理槽裡，有機物被分解成較小的物質。"
+ },
+ {
+  "id": "collapse",
+  "group": "break-down",
+  "term": "collapse",
+  "meaning": "倒塌；崩潰",
+  "example": "The roof collapsed under the weight of the snow.",
+  "translation": "屋頂承受不住積雪的重量而塌了。"
+ },
+ {
+  "id": "remove-a-from-b",
+  "group": "remove-a-from-b",
+  "term": "remove A from B",
+  "meaning": "從 B 移除 A",
+  "example": "Workers remove grease from the surface of the water.",
+  "translation": "工作人員把浮在水面的油脂清除。"
+ },
+ {
+  "id": "decomposition",
+  "group": "decomposition",
+  "term": "decomposition",
+  "meaning": "分解",
+  "example": "During decomposition, fallen leaves slowly become part of the soil.",
+  "translation": "在分解過程中，落葉逐漸成為土壤的一部分。"
+ },
+ {
+  "id": "outlaw",
+  "group": "outlaw",
+  "term": "outlaw",
+  "meaning": "宣布……為非法",
+  "example": "The city voted to outlaw dumping rubbish in the river.",
+  "translation": "市政府投票決定將往河裡倒垃圾列為違法行為。"
+ },
+ {
+  "id": "pose-a-threat-to",
+  "group": "pose-a-threat-to",
+  "term": "pose a threat to",
+  "meaning": "對……構成威脅",
+  "example": "Loose fishing nets pose a threat to sea turtles near the coast.",
+  "translation": "漂流的漁網對近岸海龜構成威脅。"
+ },
+ {
+  "id": "endanger",
+  "group": "pose-a-threat-to",
+  "term": "endanger",
+  "meaning": "危及",
+  "example": "Even a small oil spill can endanger birds along the shore.",
+  "translation": "即使少量漏油也可能危及岸邊的鳥類。"
+ },
+ {
+  "id": "infer",
+  "group": "infer",
+  "term": "infer",
+  "meaning": "推論",
+  "example": "Which of the following can be inferred from the passage?",
+  "translation": "由這篇文章可以推論出下列哪一項？"
+ },
+ {
+  "id": "persistent",
+  "group": "persistent",
+  "term": "persistent",
+  "meaning": "持久的",
+  "example": "A persistent tapping sound kept me awake long after midnight.",
+  "translation": "持續不斷的敲擊聲讓我過了半夜還睡不著。"
+ },
+ {
+  "id": "assessment",
+  "group": "assessment",
+  "term": "assessment",
+  "meaning": "評量",
+  "example": "Our final assessment includes a group presentation and a short written test.",
+  "translation": "我們的期末評量包含小組報告與一份短筆試。"
+ },
+ {
+  "id": "estimate",
+  "group": "assessment",
+  "term": "estimate",
+  "meaning": "估計",
+  "example": "The guide estimates that the walk to the lake will take an hour.",
+  "translation": "嚮導估計走到湖邊要一個小時。"
+ },
+ {
+  "id": "adaptive",
+  "group": "adaptive",
+  "term": "adaptive",
+  "meaning": "適應性的",
+  "example": "The adaptive reading program offers easier passages when a learner struggles.",
+  "translation": "這套適性閱讀程式會在學習者遇到困難時提供較簡單的文章。"
+ },
+ {
+  "id": "flexible",
+  "group": "adaptive",
+  "term": "flexible",
+  "meaning": "有彈性的，靈活的",
+  "example": "My work hours are flexible, so I can pick up my sister after school.",
+  "translation": "我的工時有彈性，所以我能在妹妹放學後去接她。"
+ },
+ {
+  "id": "time-consuming",
+  "group": "time-consuming",
+  "term": "time-consuming",
+  "meaning": "耗時的",
+  "example": "Checking every figure by hand was the most time-consuming part of the project.",
+  "translation": "逐一以人工核對數字，是整個專案最耗時的部分。"
+ },
+ {
+  "id": "curriculum",
+  "group": "curriculum",
+  "term": "curriculum",
+  "meaning": "課程",
+  "example": "Local history is now part of the school's curriculum.",
+  "translation": "地方歷史現在是學校課程的一部分。"
+ },
+ {
+  "id": "incorporate",
+  "group": "incorporate",
+  "term": "incorporate",
+  "meaning": "納入",
+  "example": "The designer incorporated the children's drawings into the new playground signs.",
+  "translation": "設計師把孩子們的畫融入新的遊樂場標示。"
+ },
+ {
+  "id": "emerging",
+  "group": "emerging",
+  "term": "emerging",
+  "meaning": "新興的",
+  "example": "The course explores emerging technologies that may change how we travel.",
+  "translation": "這門課探討可能改變我們出行方式的新興科技。"
+ },
+ {
+  "id": "emerge",
+  "group": "emerging",
+  "term": "emerge",
+  "meaning": "出現，浮現",
+  "example": "A narrow path emerged from the mist as the sun rose.",
+  "translation": "太陽升起時，一條小徑從薄霧中浮現。"
+ },
+ {
+  "id": "oath",
+  "group": "oath",
+  "term": "oath",
+  "meaning": "誓言",
+  "example": "Before giving evidence, each witness took an oath to tell the truth.",
+  "translation": "每位證人作證前都宣誓會說實話。"
+ },
+ {
+  "id": "vigorous",
+  "group": "vigorous",
+  "term": "vigorous",
+  "meaning": "有活力的",
+  "example": "Even after a vigorous game of basketball, she had enough energy to cycle home.",
+  "translation": "即使打了一場激烈的籃球賽，她仍有體力騎車回家。"
+ },
+ {
+  "id": "intense",
+  "group": "vigorous",
+  "term": "intense",
+  "meaning": "強烈的，激烈的",
+  "example": "The intense heat forced the runners to slow down.",
+  "translation": "酷熱迫使跑者們放慢速度。"
+ },
+ {
+  "id": "rippled",
+  "group": "rippled",
+  "term": "rippled",
+  "meaning": "起漣漪",
+  "example": "The surface of the pond rippled when a leaf landed on it.",
+  "translation": "一片葉子落下時，池面泛起了漣漪。"
+ },
+ {
+  "id": "glistened",
+  "group": "glistened",
+  "term": "glistened",
+  "meaning": "閃爍",
+  "example": "Raindrops glistened on the spider's web in the morning sun.",
+  "translation": "晨光下，蜘蛛網上的雨珠閃閃發亮。"
+ },
+ {
+  "id": "mingled",
+  "group": "mingled",
+  "term": "mingled",
+  "meaning": "混合",
+  "example": "The smell of fresh bread mingled with the scent of coffee.",
+  "translation": "剛出爐的麵包香和咖啡香交織在一起。"
+ },
+ {
+  "id": "fortify",
+  "group": "fortify",
+  "term": "fortify",
+  "meaning": "鞏固",
+  "example": "Workers used sandbags to fortify the riverbank before the storm.",
+  "translation": "暴風雨來臨前，工人用沙包加固河岸。"
+ },
+ {
+  "id": "strengthen",
+  "group": "fortify",
+  "term": "strengthen",
+  "meaning": "加強",
+  "example": "Reading her draft aloud helped Lia strengthen the ending of her story.",
+  "translation": "莉雅把草稿唸出來，找到了讓故事結尾更有力的方法。"
+ },
+ {
+  "id": "rehearse",
+  "group": "rehearse",
+  "term": "rehearse",
+  "meaning": "預演",
+  "example": "We rehearsed the final scene until everyone knew when to enter.",
+  "translation": "我們反覆排練最後一幕，直到每個人都知道何時上場。"
+ }
+]
+</script>
+<script src="vendor/use-gesture-10.3.1.min.js"></script>
+<script src="vocab-progress.js?v=3"></script>
+<script src="vocab-list.js?v=14"></script>
+</body></html>

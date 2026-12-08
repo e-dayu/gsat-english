@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>單字複習 05｜科技、社會與思辨</title>
+<link rel="stylesheet" href="vocab-cards.css?v=14">
+</head>
+<body data-set="05">
+<main>
+<a href="../index.html#review">← 回錯題補強專區</a>
+<p class="kicker">單字複習 · 第 5 份</p>
+<div class="title"><h1>科技、社會與思辨</h1><button id="reset" type="button">清除記錄</button></div>
+<div class="filters" role="group" aria-label="篩選單字">
+<button data-filter="all" aria-pressed="true">全部 <span>67</span></button>
+<button data-filter="review" aria-pressed="false">不熟 <span>0</span></button>
+<button data-filter="known" aria-pressed="false">已背 <span>0</span></button>
+</div>
+<p class="help"><b>上下滑瀏覽，點卡看中文。</b>左滑標「不熟」，右滑標「已背」。已背的卡會收成一行，點一下展開、再點看中文、第三下收回。主詞條背完，延伸詞會在下方展開。</p>
+<div class="progress-tools">
+  <button id="copy-progress" type="button">複製學習現況</button>
+  <span id="copy-status" role="status"></span>
+  <textarea id="report-text" aria-label="可手動複製的學習現況" rows="7" readonly hidden></textarea>
+  <span id="sync-status" role="status">使用家長提供的單字專用連結，可自動同步進度。</span>
+  <button id="claim-device" type="button" hidden>我是學生，開始同步</button>
+  <a id="parent-preview" href="https://e-dayu.github.io/gsat-english/review/vocab-05.html?preview=1&amp;openExternalBrowser=1&amp;v=device2" hidden>家長預覽字卡</a>
+  <button id="retry-sync" type="button" hidden>重試同步</button>
+</div>
+<p id="warning" role="status" hidden>目前的瀏覽器無法保存標記。</p>
+<div id="groups"></div>
+<p id="empty" hidden></p>
+<div id="notice" class="feedback" hidden><span id="message" role="status"></span><button id="undo">復原</button></div>
+</main>
+<template id="entry-template">
+<article class="entry">
+  <div class="stage">
+    <button class="face" type="button" aria-expanded="false">
+      <span class="meta"><span class="kind"></span><span class="status"></span></span>
+      <span class="term" lang="en"></span><span class="zh meaning"></span>
+      <span class="sentence" lang="en"></span><span class="zh translation"></span>
+    </button>
+    <span class="verdict" aria-hidden="true"><span></span></span>
+  </div>
+</article>
+</template>
+
+<script id="word-data" type="application/json">
+[
+ {
+  "id": "craze",
+  "group": "craze",
+  "term": "craze",
+  "meaning": "熱潮",
+  "example": "A craze for growing herbs on balconies spread through the neighborhood.",
+  "translation": "社區裡掀起了一股在陽台種香草的熱潮。"
+ },
+ {
+  "id": "grant",
+  "group": "grant",
+  "term": "grant",
+  "meaning": "給予",
+  "example": "The library granted us permission to photograph the old maps.",
+  "translation": "圖書館准許我們拍攝那些舊地圖。"
+ },
+ {
+  "id": "conspire-against",
+  "group": "conspire-against",
+  "term": "conspire against",
+  "meaning": "密謀反對",
+  "example": "In the play, two advisers secretly conspire against the king.",
+  "translation": "劇中，兩名顧問暗中密謀反對國王。"
+ },
+ {
+  "id": "stability",
+  "group": "stability",
+  "term": "stability",
+  "meaning": "穩定",
+  "example": "A wider base gives the lamp greater stability on an uneven desk.",
+  "translation": "加寬的底座讓檯燈放在不平的桌面上時更穩。"
+ },
+ {
+  "id": "have-access-to",
+  "group": "have-access-to",
+  "term": "have access to …",
+  "meaning": "能取得、使用或享有……",
+  "example": "Students with a library card have access to online newspapers.",
+  "translation": "有借書證的學生可以閱讀線上報紙。"
+ },
+ {
+  "id": "issue",
+  "group": "issue",
+  "term": "issue",
+  "meaning": "核發",
+  "example": "The office issues a temporary pass to each visitor.",
+  "translation": "辦公室會核發一張臨時通行證給每位訪客。"
+ },
+ {
+  "id": "distribute",
+  "group": "issue",
+  "term": "distribute",
+  "meaning": "分發，分配",
+  "example": "Volunteers distributed maps to passengers as they got off the train.",
+  "translation": "志工在乘客下車時把地圖分發給他們。"
+ },
+ {
+  "id": "minimize",
+  "group": "minimize",
+  "term": "minimize",
+  "meaning": "減到最小",
+  "example": "The dimples on a golf ball help minimize drag, so the ball can travel farther.",
+  "translation": "高爾夫球表面的小凹坑有助於降低阻力，讓球飛得更遠。"
+ },
+ {
+  "id": "drag",
+  "group": "drag",
+  "term": "drag",
+  "meaning": "阻力",
+  "example": "The cyclist bent forward to reduce drag.",
+  "translation": "這名自行車騎士俯身以降低空氣阻力。"
+ },
+ {
+  "id": "enhance",
+  "group": "enhance",
+  "term": "enhance",
+  "meaning": "增強",
+  "example": "Adding recordings of birds can enhance visitors' experience of the exhibit.",
+  "translation": "加入鳥鳴錄音能提升遊客參觀展覽的體驗。"
+ },
+ {
+  "id": "intensify",
+  "group": "enhance",
+  "term": "intensify",
+  "meaning": "加強，加劇",
+  "example": "The wind intensified just as the ferry was about to leave.",
+  "translation": "渡輪正要出發時，風勢增強了。"
+ },
+ {
+  "id": "endure",
+  "group": "endure",
+  "term": "endure",
+  "meaning": "承受",
+  "example": "The tent was designed to endure strong winds on the open plain.",
+  "translation": "這頂帳篷的設計能承受開闊平原上的強風。"
+ },
+ {
+  "id": "tolerate",
+  "group": "endure",
+  "term": "tolerate",
+  "meaning": "忍受，容忍",
+  "example": "This plant tolerates dry soil better than the others in our garden.",
+  "translation": "這種植物比我們花園裡的其他植物更能耐受乾燥的土壤。"
+ },
+ {
+  "id": "record-breaking",
+  "group": "record-breaking",
+  "term": "record-breaking",
+  "meaning": "破紀錄的",
+  "example": "A record-breaking number of people signed up for the charity run.",
+  "translation": "這場公益路跑的報名人數創下紀錄。"
+ },
+ {
+  "id": "at-the-beginning-of-this-year",
+  "group": "at-the-beginning-of-this-year",
+  "term": "at the beginning of this year",
+  "meaning": "今年年初",
+  "example": "At the beginning of this year, I could barely swim across the pool.",
+  "translation": "今年年初，我連游到泳池另一端都很勉強。"
+ },
+ {
+  "id": "abnormal",
+  "group": "abnormal",
+  "term": "abnormal",
+  "meaning": "不正常的",
+  "example": "During the test, the engineer noticed an abnormal rise in temperature.",
+  "translation": "測試時，工程師注意到溫度異常上升。"
+ },
+ {
+  "id": "extraordinary",
+  "group": "abnormal",
+  "term": "extraordinary",
+  "meaning": "非凡的，特別的",
+  "example": "The pianist showed extraordinary patience as each beginner tried the same tune.",
+  "translation": "每位初學者輪流彈同一段曲子時，鋼琴家展現了非凡的耐心。"
+ },
+ {
+  "id": "a-new-normal",
+  "group": "a-new-normal",
+  "term": "a new normal",
+  "meaning": "新常態",
+  "example": "After the bridge closed, taking the ferry became a new normal for island residents.",
+  "translation": "橋梁封閉後，搭渡輪成了島上居民生活的新常態。"
+ },
+ {
+  "id": "ethical",
+  "group": "ethical",
+  "term": "ethical",
+  "meaning": "道德的",
+  "example": "The reporter faced an ethical question about whether to publish the child's name.",
+  "translation": "記者面臨一個道德問題，要不要刊出那個孩子的姓名？"
+ },
+ {
+  "id": "reissue",
+  "group": "reissue",
+  "term": "reissue",
+  "meaning": "再版、重新發行",
+  "example": "The publisher decided to reissue the novel with a new cover.",
+  "translation": "出版社決定換上新封面，重新發行這本小說。"
+ },
+ {
+  "id": "be-familiar-with",
+  "group": "be-familiar-with",
+  "term": "be familiar with",
+  "meaning": "對……熟悉",
+  "example": "Because she was familiar with the trail, Mia led the way back.",
+  "translation": "米雅對這條步道很熟悉，所以由她帶大家走回去。"
+ },
+ {
+  "id": "get-accustomed-to",
+  "group": "get-accustomed-to",
+  "term": "get accustomed to",
+  "meaning": "習慣於",
+  "example": "It took me a week to get accustomed to the sound of trains outside my window.",
+  "translation": "我花了一週才習慣窗外的火車聲。"
+ },
+ {
+  "id": "adapt",
+  "group": "get-accustomed-to",
+  "term": "adapt",
+  "meaning": "適應（adapt to）",
+  "example": "It took the new student a few weeks to adapt to classes taught in English.",
+  "translation": "那位新同學花了幾週才適應全英語授課。"
+ },
+ {
+  "id": "get-along-with",
+  "group": "get-along-with",
+  "term": "get along with",
+  "meaning": "和睦相處",
+  "example": "I get along with my roommate because we can talk openly about small problems.",
+  "translation": "我和室友處得來，因為我們能坦白談生活中的小問題。"
+ },
+ {
+  "id": "harmony",
+  "group": "get-along-with",
+  "term": "harmony",
+  "meaning": "和諧",
+  "example": "Sharing chores helped the three roommates live in harmony.",
+  "translation": "分擔家事讓三位室友能和睦相處。"
+ },
+ {
+  "id": "be-suspicious-of",
+  "group": "be-suspicious-of",
+  "term": "be suspicious of",
+  "meaning": "懷疑",
+  "example": "The librarian was suspicious of the message asking for her account details.",
+  "translation": "圖書館員對那則索取她帳戶資料的訊息起了疑心。"
+ },
+ {
+  "id": "compliment",
+  "group": "compliment",
+  "term": "compliment",
+  "meaning": "讚美",
+  "example": "My teacher paid me a compliment on the clear ending of my story.",
+  "translation": "老師稱讚我的故事結尾寫得很清楚。"
+ },
+ {
+  "id": "facilitate",
+  "group": "facilitate",
+  "term": "facilitate",
+  "meaning": "使更容易、促進",
+  "example": "A shared calendar facilitates planning when group members live far apart.",
+  "translation": "小組成員住得遠時，共用行事曆能讓安排活動更容易。"
+ },
+ {
+  "id": "be-turned-off-by",
+  "group": "be-turned-off-by",
+  "term": "be turned off by",
+  "meaning": "對……反感",
+  "example": "Several readers were turned off by the ad that covered the opening paragraph.",
+  "translation": "一則廣告蓋住了第一段，讓好幾位讀者感到反感。"
+ },
+ {
+  "id": "discourage",
+  "group": "discourage",
+  "term": "discourage",
+  "meaning": "使氣餒；阻止",
+  "example": "One low score should not discourage you from asking more questions.",
+  "translation": "一次低分不該讓你失去繼續發問的信心。"
+ },
+ {
+  "id": "frustrate",
+  "group": "discourage",
+  "term": "frustrate",
+  "meaning": "使挫折，使沮喪",
+  "example": "The constant changes to the timetable frustrated passengers trying to plan their trips.",
+  "translation": "班表一改再改，讓想安排行程的乘客感到挫折。"
+ },
+ {
+  "id": "temptation",
+  "group": "temptation",
+  "term": "temptation",
+  "meaning": "誘惑",
+  "example": "I put my phone in my bag to resist the temptation to check it during class.",
+  "translation": "我把手機收進包包，好抵抗上課時想查看手機的誘惑。"
+ },
+ {
+  "id": "look-out-for",
+  "group": "look-out-for",
+  "term": "look out for",
+  "meaning": "留意、提防",
+  "example": "Look out for loose stones on the last part of the trail.",
+  "translation": "步道的最後一段要留意鬆動的石頭。"
+ },
+ {
+  "id": "alert",
+  "group": "look-out-for",
+  "term": "alert",
+  "meaning": "警覺的；警報",
+  "example": "Even after a long shift, the nurse stayed alert to changes in the patient's breathing.",
+  "translation": "即使值了很長的班，護理師仍警覺地留意病人的呼吸變化。"
+ },
+ {
+  "id": "be-critical-to",
+  "group": "be-critical-to",
+  "term": "be critical to …",
+  "meaning": "對……至關重要",
+  "example": "Strong passwords are critical to online security.",
+  "translation": "高強度密碼對網路安全至關重要。"
+ },
+ {
+  "id": "diversity",
+  "group": "diversity",
+  "term": "diversity",
+  "meaning": "多樣性",
+  "example": "The different stalls at the market reflect the cultural diversity of the neighborhood.",
+  "translation": "市場裡各式各樣的攤位反映出這個社區的文化多樣性。"
+ },
+ {
+  "id": "distinguish",
+  "group": "distinguish",
+  "term": "distinguish",
+  "meaning": "區分、辨別",
+  "example": "A narrow white stripe helps birdwatchers distinguish this species from its close relative.",
+  "translation": "一道細白條紋能幫助賞鳥者區別這種鳥與牠的近親。"
+ },
+ {
+  "id": "armor",
+  "group": "armor",
+  "term": "armor",
+  "meaning": "盔甲",
+  "example": "At the museum, we saw the metal armor worn by a knight and his horse.",
+  "translation": "我們在博物館裡看到了騎士和戰馬所穿的金屬盔甲。"
+ },
+ {
+  "id": "gear",
+  "group": "gear",
+  "term": "gear",
+  "meaning": "裝備",
+  "example": "We dried our camping gear in the sun before packing it away.",
+  "translation": "我們先把露營裝備拿到太陽下曬乾，再收起來。"
+ },
+ {
+  "id": "bulky",
+  "group": "bulky",
+  "term": "bulky",
+  "meaning": "笨重的",
+  "example": "The package was too bulky to fit in my bicycle basket, although it weighed very little.",
+  "translation": "包裹雖然很輕，體積卻大到塞不進我的腳踏車籃。"
+ },
+ {
+  "id": "massive",
+  "group": "bulky",
+  "term": "massive",
+  "meaning": "巨大的，大量的",
+  "example": "The storm knocked a massive tree across the road.",
+  "translation": "暴風雨把一棵巨樹吹倒，橫在路上。"
+ },
+ {
+  "id": "intricate",
+  "group": "intricate",
+  "term": "intricate",
+  "meaning": "複雜精細的",
+  "example": "The weaver used three colors to create the intricate pattern on the cloth.",
+  "translation": "織布師用三種顏色織出布上精細複雜的圖案。"
+ },
+ {
+  "id": "elaborate",
+  "group": "intricate",
+  "term": "elaborate",
+  "meaning": "精心製作的，詳盡的",
+  "example": "The students built an elaborate model showing every room of the theater.",
+  "translation": "學生精心製作了一座模型，呈現劇院的每一個房間。"
+ },
+ {
+  "id": "depiction",
+  "group": "depiction",
+  "term": "depiction",
+  "meaning": "描繪",
+  "example": "Her drawing is a lively depiction of a morning at the fish market.",
+  "translation": "她的畫生動描繪了魚市場的清晨景象。"
+ },
+ {
+  "id": "be-inspired-by",
+  "group": "be-inspired-by",
+  "term": "be inspired by",
+  "meaning": "從……得到靈感",
+  "example": "The designer was inspired by the shape of a leaf when she made this chair.",
+  "translation": "設計師製作這張椅子時，從葉子的形狀得到靈感。"
+ },
+ {
+  "id": "motivate",
+  "group": "be-inspired-by",
+  "term": "motivate",
+  "meaning": "激勵",
+  "example": "Watching the younger runners improve motivated me to keep training.",
+  "translation": "看著年紀較小的跑者不斷進步，激勵我繼續訓練。"
+ },
+ {
+  "id": "hostility",
+  "group": "hostility",
+  "term": "hostility",
+  "meaning": "敵意",
+  "example": "The unexpected hostility in his voice made the room fall silent.",
+  "translation": "他語氣中出乎意料的敵意讓全場安靜了下來。"
+ },
+ {
+  "id": "effortless",
+  "group": "effortless",
+  "term": "effortless",
+  "meaning": "不費力的",
+  "example": "The dancer made the difficult jump look effortless.",
+  "translation": "舞者把那個高難度跳躍做得看似毫不費力。"
+ },
+ {
+  "id": "be-prone-to",
+  "group": "be-prone-to",
+  "term": "be prone to",
+  "meaning": "容易……",
+  "example": "This low-lying road is prone to flooding during heavy rain.",
+  "translation": "這條地勢低窪的道路在大雨時容易淹水。"
+ },
+ {
+  "id": "tendency",
+  "group": "be-prone-to",
+  "term": "tendency",
+  "meaning": "傾向",
+  "example": "I have a tendency to speak too quickly when I feel nervous.",
+  "translation": "我一緊張，就容易說得太快。"
+ },
+ {
+  "id": "bias",
+  "group": "bias",
+  "term": "bias",
+  "meaning": "偏見",
+  "example": "To reduce bias, the judges read the essays without seeing the writers' names.",
+  "translation": "為減少偏見，評審在不知作者姓名的情況下閱讀文章。"
+ },
+ {
+  "id": "objective",
+  "group": "bias",
+  "term": "objective",
+  "meaning": "客觀的；目標",
+  "example": "To stay objective, the reporter interviewed people on both sides of the dispute.",
+  "translation": "為保持客觀，記者訪問了爭議雙方的人。"
+ },
+ {
+  "id": "deliberate",
+  "group": "deliberate",
+  "term": "deliberate",
+  "meaning": "深思熟慮的",
+  "example": "Leaving the final page blank was a deliberate choice by the artist.",
+  "translation": "最後一頁留白，是藝術家深思熟慮後的選擇。"
+ },
+ {
+  "id": "impractical",
+  "group": "impractical",
+  "term": "impractical",
+  "meaning": "不切實際的",
+  "example": "Bringing a piano onto the tiny boat was an imaginative but impractical idea.",
+  "translation": "把鋼琴搬上小船，這個點子很有想像力，卻不切實際。"
+ },
+ {
+  "id": "realistic",
+  "group": "impractical",
+  "term": "realistic",
+  "meaning": "實際的，現實的",
+  "example": "Set a realistic goal, such as reading two pages on the bus each morning.",
+  "translation": "訂一個實際的目標，例如每天早上搭公車時讀兩頁書。"
+ },
+ {
+  "id": "solely",
+  "group": "solely",
+  "term": "solely",
+  "meaning": "僅僅",
+  "example": "The shop relies solely on local farms for its fruit.",
+  "translation": "這家店的水果全都來自當地農場。"
+ },
+ {
+  "id": "independent-of",
+  "group": "independent-of",
+  "term": "independent of",
+  "meaning": "不依賴……",
+  "example": "The class chose judges who were independent of both teams.",
+  "translation": "全班選了與兩支隊伍皆無關聯的人擔任評審。"
+ },
+ {
+  "id": "cutting-edge",
+  "group": "cutting-edge",
+  "term": "cutting-edge",
+  "meaning": "最先進的",
+  "example": "The lab uses cutting-edge cameras to film insects in flight.",
+  "translation": "這間實驗室使用尖端攝影機拍下昆蟲飛行的樣子。"
+ },
+ {
+  "id": "innovative",
+  "group": "cutting-edge",
+  "term": "innovative",
+  "meaning": "創新的",
+  "example": "The class suggested an innovative way to reuse broken umbrellas as shopping bags.",
+  "translation": "全班提出一個創新的點子，把壞雨傘改製成購物袋。"
+ },
+ {
+  "id": "farming-practices",
+  "group": "farming-practices",
+  "term": "farming practices",
+  "meaning": "耕作方式",
+  "example": "The family changed its farming practices to keep more rainwater in the soil.",
+  "translation": "這一家人改變了耕作方式，讓土壤留住更多雨水。"
+ },
+ {
+  "id": "authority-figure",
+  "group": "authority-figure",
+  "term": "authority figure",
+  "meaning": "權威人物",
+  "example": "A coach can be an important authority figure in a young athlete's life.",
+  "translation": "對年輕運動員而言，教練可能是生命中重要的權威人物。"
+ },
+ {
+  "id": "approval",
+  "group": "approval",
+  "term": "approval",
+  "meaning": "贊同；批准",
+  "example": "The club needs the principal's approval before it can use the roof for a garden.",
+  "translation": "社團要先取得校長的同意，才能在屋頂闢設花園。"
+ },
+ {
+  "id": "endorse",
+  "group": "endorse",
+  "term": "endorse",
+  "meaning": "支持、背書",
+  "example": "The cycling club endorsed the proposal to put bike racks outside the station.",
+  "translation": "自行車社支持在車站外設置自行車架的提案。"
+ },
+ {
+  "id": "deem",
+  "group": "deem",
+  "term": "deem",
+  "meaning": "認為",
+  "example": "The judges deemed the field too wet for the match.",
+  "translation": "裁判認為場地太濕，不適合比賽。"
+ },
+ {
+  "id": "dismiss",
+  "group": "dismiss",
+  "term": "dismiss",
+  "meaning": "不予理會；駁回",
+  "example": "The group dismissed the rumor after checking the original report.",
+  "translation": "小組查閱原始報導後，便不再理會那個謠言。"
+ },
+ {
+  "id": "critique",
+  "group": "critique",
+  "term": "critique",
+  "meaning": "批評",
+  "example": "Her critique of the poster explained why its smallest words were hard to read.",
+  "translation": "她在評論海報時，解釋了為什麼最小的那些字難以辨讀。"
+ },
+ {
+  "id": "fallacy",
+  "group": "fallacy",
+  "term": "fallacy",
+  "meaning": "謬誤",
+  "example": "Assuming that a popular opinion must be correct is a logical fallacy.",
+  "translation": "認定廣受歡迎的看法必定正確，是一種邏輯謬誤。"
+ }
+]
+</script>
+<script src="vendor/use-gesture-10.3.1.min.js"></script>
+<script src="vocab-progress.js?v=3"></script>
+<script src="vocab-list.js?v=14"></script>
+</body></html>

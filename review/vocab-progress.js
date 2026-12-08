@@ -87,7 +87,7 @@ const vocabProgress = (() => {
       if (valid.test(new URLSearchParams(location.hash.slice(1)).get('vocab') || '')) location.reload();
     });
     if (!hosted && token && !new URLSearchParams(location.search).has('local')) {
-      const destination = new URL('/vocab/vocab-01.html',course);
+      const destination = new URL('/vocab/vocab-' + set + '.html',course);
       destination.searchParams.set('openExternalBrowser','1');
       destination.searchParams.set('v','device2');
       const previous = get('gsat-vocab-family:' + set);
@@ -157,7 +157,7 @@ const vocabProgress = (() => {
       const controller = new AbortController();
       const timer = setTimeout(()=>controller.abort(),12000);
       try {
-        const res = await fetch('/api/vocab01/student',{method:'POST',cache:'no-store',credentials:'same-origin',
+        const res = await fetch('/api/vocab/student?set=' + set,{method:'POST',cache:'no-store',credentials:'same-origin',
           headers:{'Content-Type':'application/json',Authorization:'Bearer ' + token},
           body:JSON.stringify({action,device,marks}),signal:controller.signal});
         if (res.status === 401) {

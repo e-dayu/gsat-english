@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>單字複習 03｜觀察、文化與變化</title>
+<link rel="stylesheet" href="vocab-cards.css?v=14">
+</head>
+<body data-set="03">
+<main>
+<a href="../index.html#review">← 回錯題補強專區</a>
+<p class="kicker">單字複習 · 第 3 份</p>
+<div class="title"><h1>觀察、文化與變化</h1><button id="reset" type="button">清除記錄</button></div>
+<div class="filters" role="group" aria-label="篩選單字">
+<button data-filter="all" aria-pressed="true">全部 <span>66</span></button>
+<button data-filter="review" aria-pressed="false">不熟 <span>0</span></button>
+<button data-filter="known" aria-pressed="false">已背 <span>0</span></button>
+</div>
+<p class="help"><b>上下滑瀏覽，點卡看中文。</b>左滑標「不熟」，右滑標「已背」。已背的卡會收成一行，點一下展開、再點看中文、第三下收回。主詞條背完，延伸詞會在下方展開。</p>
+<div class="progress-tools">
+  <button id="copy-progress" type="button">複製學習現況</button>
+  <span id="copy-status" role="status"></span>
+  <textarea id="report-text" aria-label="可手動複製的學習現況" rows="7" readonly hidden></textarea>
+  <span id="sync-status" role="status">使用家長提供的單字專用連結，可自動同步進度。</span>
+  <button id="claim-device" type="button" hidden>我是學生，開始同步</button>
+  <a id="parent-preview" href="https://e-dayu.github.io/gsat-english/review/vocab-03.html?preview=1&amp;openExternalBrowser=1&amp;v=device2" hidden>家長預覽字卡</a>
+  <button id="retry-sync" type="button" hidden>重試同步</button>
+</div>
+<p id="warning" role="status" hidden>目前的瀏覽器無法保存標記。</p>
+<div id="groups"></div>
+<p id="empty" hidden></p>
+<div id="notice" class="feedback" hidden><span id="message" role="status"></span><button id="undo">復原</button></div>
+</main>
+<template id="entry-template">
+<article class="entry">
+  <div class="stage">
+    <button class="face" type="button" aria-expanded="false">
+      <span class="meta"><span class="kind"></span><span class="status"></span></span>
+      <span class="term" lang="en"></span><span class="zh meaning"></span>
+      <span class="sentence" lang="en"></span><span class="zh translation"></span>
+    </button>
+    <span class="verdict" aria-hidden="true"><span></span></span>
+  </div>
+</article>
+</template>
+
+<script id="word-data" type="application/json">
+[
+ {
+  "id": "strangle",
+  "group": "strangle",
+  "term": "strangle",
+  "meaning": "勒死",
+  "example": "Discarded fishing line can strangle seabirds that get caught in it.",
+  "translation": "被丟棄的釣魚線可能勒死受困其中的海鳥。"
+ },
+ {
+  "id": "frantically",
+  "group": "frantically",
+  "term": "frantically",
+  "meaning": "瘋狂地",
+  "example": "Hearing the last call, Ava searched frantically for her boarding pass.",
+  "translation": "聽見最後登機廣播，艾娃慌忙翻找登機證。"
+ },
+ {
+  "id": "consecutive",
+  "group": "consecutive",
+  "term": "consecutive",
+  "meaning": "連續的",
+  "example": "It rained for five consecutive days, so both matches had to be delayed.",
+  "translation": "雨一連下了五天，兩場比賽都只好延期。"
+ },
+ {
+  "id": "featured",
+  "group": "featured",
+  "term": "featured",
+  "meaning": "被專題報導",
+  "example": "Our school orchestra was featured in a documentary about young musicians.",
+  "translation": "我們的校樂團在一部介紹年輕音樂家的紀錄片中受到專題報導。"
+ },
+ {
+  "id": "highlight",
+  "group": "featured",
+  "term": "highlight",
+  "meaning": "強調；最精彩的部分",
+  "example": "The report highlights the difficulties that blind passengers face at this station.",
+  "translation": "這份報告特別指出視障乘客在這個車站遇到的困難。"
+ },
+ {
+  "id": "phenomenon",
+  "group": "phenomenon",
+  "term": "phenomenon",
+  "meaning": "現象",
+  "example": "The guide explained the natural phenomenon that makes the sea glow at night.",
+  "translation": "導覽員解釋了使海面在夜裡發光的自然現象。"
+ },
+ {
+  "id": "incident",
+  "group": "phenomenon",
+  "term": "incident",
+  "meaning": "事件",
+  "example": "After the incident, the driver stayed to tell police exactly what had happened.",
+  "translation": "事件發生後，司機留下來向警方說明經過。"
+ },
+ {
+  "id": "tycoon",
+  "group": "tycoon",
+  "term": "tycoon",
+  "meaning": "大亨",
+  "example": "The shipping tycoon began his career by loading boxes onto boats.",
+  "translation": "這位航運大亨最初的工作是把箱子搬上船。"
+ },
+ {
+  "id": "house",
+  "group": "house",
+  "term": "house",
+  "meaning": "收藏、容納（動詞）",
+  "example": "The old station now houses a collection of railway maps.",
+  "translation": "這座舊車站如今收藏了一批鐵路地圖。"
+ },
+ {
+  "id": "be-stocked-with",
+  "group": "be-stocked-with",
+  "term": "be stocked with",
+  "meaning": "存放著",
+  "example": "Before the hike, we checked that the cabin was stocked with drinking water.",
+  "translation": "健行前，我們確認過小木屋裡備有飲用水。"
+ },
+ {
+  "id": "equip",
+  "group": "be-stocked-with",
+  "term": "equip",
+  "meaning": "配備（be equipped with）",
+  "example": "The volunteers equipped each bicycle with a front light.",
+  "translation": "志工們替每輛自行車裝上了前燈。"
+ },
+ {
+  "id": "ever-changing",
+  "group": "ever-changing",
+  "term": "ever-changing",
+  "meaning": "不斷改變的",
+  "example": "Sailors must keep up with the ever-changing weather at sea.",
+  "translation": "水手必須隨時掌握變化不定的海上天氣。"
+ },
+ {
+  "id": "over-emphasize",
+  "group": "over-emphasize",
+  "term": "over-emphasize",
+  "meaning": "過度強調",
+  "example": "If we over-emphasize speed, readers may rush past important details.",
+  "translation": "如果我們過度強調速度，讀者可能匆匆讀過而漏掉重要細節。"
+ },
+ {
+  "id": "exaggerate",
+  "group": "over-emphasize",
+  "term": "exaggerate",
+  "meaning": "誇大",
+  "example": "The headline exaggerated the damage. Only one window was broken.",
+  "translation": "標題誇大了損害。其實只破了一扇窗戶。"
+ },
+ {
+  "id": "turn",
+  "group": "turn",
+  "term": "turn",
+  "meaning": "轉彎處（at every turn 處處）",
+  "example": "We found a different mural at every turn in the old neighborhood.",
+  "translation": "在那個老社區，我們每到一個轉角就看到一幅不同的壁畫。"
+ },
+ {
+  "id": "enchant",
+  "group": "enchant",
+  "term": "enchant",
+  "meaning": "使著迷",
+  "example": "The storyteller enchanted the children with a tale about a talking fox.",
+  "translation": "說書人用一則狐狸會說話的故事迷住了孩子們。"
+ },
+ {
+  "id": "concentration",
+  "group": "concentration",
+  "term": "concentration",
+  "meaning": "專注",
+  "example": "A sudden burst of laughter broke my concentration just as I began the calculation.",
+  "translation": "我正要開始計算，一陣突如其來的笑聲打斷了我的思緒。"
+ },
+ {
+  "id": "stimuli",
+  "group": "stimuli",
+  "term": "stimuli",
+  "meaning": "刺激（複數，單數為 stimulus）",
+  "example": "Babies respond to stimuli such as bright colors and sudden sounds.",
+  "translation": "嬰兒會對鮮豔的顏色、突如其來的聲音等刺激產生反應。"
+ },
+ {
+  "id": "tune-out",
+  "group": "tune-out",
+  "term": "tune out",
+  "meaning": "不去理會",
+  "example": "Once I got interested in the novel, I could tune out the noise of the train.",
+  "translation": "一投入小說情節，我就能對火車的噪音聽而不聞。"
+ },
+ {
+  "id": "intently",
+  "group": "intently",
+  "term": "intently",
+  "meaning": "專注地",
+  "example": "The dancer watched her teacher's feet intently before trying the step herself.",
+  "translation": "舞者專注地看著老師的腳，才自己試跳那個舞步。"
+ },
+ {
+  "id": "at-hand",
+  "group": "at-hand",
+  "term": "at hand",
+  "meaning": "眼前的",
+  "example": "Let's finish the task at hand before we discuss next week's project.",
+  "translation": "我們先把眼前的工作做完，再討論下週的專案。"
+ },
+ {
+  "id": "to-the-near-exclusion-of",
+  "group": "to-the-near-exclusion-of",
+  "term": "to the near exclusion of",
+  "meaning": "幾乎完全排除",
+  "example": "He practiced the piano to the near exclusion of all other activities.",
+  "translation": "他專心練琴，幾乎把其他活動全擱在一旁。"
+ },
+ {
+  "id": "ethnic-group",
+  "group": "ethnic-group",
+  "term": "ethnic group",
+  "meaning": "族群",
+  "example": "Members of each ethnic group shared a song in their own language.",
+  "translation": "各族群的成員都用自己的語言分享了一首歌。"
+ },
+ {
+  "id": "linguistic",
+  "group": "linguistic",
+  "term": "linguistic",
+  "meaning": "語言的",
+  "example": "The class explored linguistic differences by comparing words for rain in three languages.",
+  "translation": "全班比較三種語言中表示「雨」的詞，藉此探討語言差異。"
+ },
+ {
+  "id": "surroundings",
+  "group": "surroundings",
+  "term": "surroundings",
+  "meaning": "周遭環境",
+  "example": "Give the kitten time to get used to its new surroundings.",
+  "translation": "給小貓一點時間適應新環境。"
+ },
+ {
+  "id": "circumstance",
+  "group": "surroundings",
+  "term": "circumstance",
+  "meaning": "情況，環境",
+  "example": "Under normal circumstances, the boat reaches the island in twenty minutes.",
+  "translation": "一般情況下，船二十分鐘就能抵達島上。"
+ },
+ {
+  "id": "evaluate",
+  "group": "evaluate",
+  "term": "evaluate",
+  "meaning": "評估",
+  "example": "Students evaluated the two designs by testing which bridge could hold more weight.",
+  "translation": "學生測試哪座橋能承受較大重量，藉此評估兩種設計。"
+ },
+ {
+  "id": "civilization",
+  "group": "civilization",
+  "term": "civilization",
+  "meaning": "文明",
+  "example": "The exhibition shows how an ancient civilization carried water into its cities.",
+  "translation": "這場展覽呈現一個古文明如何把水引進城市。"
+ },
+ {
+  "id": "primitive",
+  "group": "civilization",
+  "term": "primitive",
+  "meaning": "原始的",
+  "example": "The hikers built a primitive shelter from branches and leaves.",
+  "translation": "健行者用樹枝和樹葉搭了一個簡陋的遮蔽處。"
+ },
+ {
+  "id": "inhabit",
+  "group": "inhabit",
+  "term": "inhabit",
+  "meaning": "居住於",
+  "example": "Several species of frog inhabit the wetlands around the lake.",
+  "translation": "湖邊的溼地棲息著好幾種青蛙。"
+ },
+ {
+  "id": "occupy",
+  "group": "inhabit",
+  "term": "occupy",
+  "meaning": "占據；居住於",
+  "example": "The town library occupies the entire ground floor of the old post office.",
+  "translation": "鎮立圖書館占了舊郵局的整個一樓。"
+ },
+ {
+  "id": "odor",
+  "group": "odor",
+  "term": "odor",
+  "meaning": "氣味",
+  "example": "A sour odor from the carton warned us that the milk had gone bad.",
+  "translation": "紙盒裡的酸味提醒我們，牛奶已經壞了。"
+ },
+ {
+  "id": "turbulence",
+  "group": "turbulence",
+  "term": "turbulence",
+  "meaning": "動盪",
+  "example": "During a period of political turbulence, the newspaper changed hands three times.",
+  "translation": "在一段政治動盪時期，這家報社三度易主。"
+ },
+ {
+  "id": "spin-out-of-control",
+  "group": "spin-out-of-control",
+  "term": "spin out of control",
+  "meaning": "失控",
+  "example": "One careless comment was enough to make the argument spin out of control.",
+  "translation": "一句不經意的話就讓這場爭論失控了。"
+ },
+ {
+  "id": "mystical",
+  "group": "mystical",
+  "term": "mystical",
+  "meaning": "神秘的",
+  "example": "In the legend, the lake has mystical powers that reveal a traveler's dreams.",
+  "translation": "在這則傳說中，湖泊有神秘力量，能顯現旅人的夢境。"
+ },
+ {
+  "id": "whiff",
+  "group": "whiff",
+  "term": "whiff",
+  "meaning": "一絲氣味；些微跡象",
+  "example": "The West got its first whiff of the okapi in 1890 when Welsh journalist Henry Morton Stanley had puzzled over a strange \"African donkey\" in his book.",
+  "translation": "1890 年，威爾斯記者亨利・莫頓・史丹利在書中對一種奇特的「非洲驢」感到困惑，西方世界也因此初次得知有關 okapi 這種動物的線索。"
+ },
+ {
+  "id": "puzzle-over",
+  "group": "puzzle-over",
+  "term": "puzzle over",
+  "meaning": "苦思",
+  "example": "We puzzled over the old map until we realized that north was at the bottom.",
+  "translation": "我們對著舊地圖苦思良久，才發現北方畫在下方。"
+ },
+ {
+  "id": "fleeting",
+  "group": "fleeting",
+  "term": "fleeting",
+  "meaning": "短暫的",
+  "example": "Through the train window, I caught a fleeting glimpse of the sea.",
+  "translation": "透過車窗，我短暫瞥見了大海。"
+ },
+ {
+  "id": "permanent",
+  "group": "fleeting",
+  "term": "permanent",
+  "meaning": "永久的",
+  "example": "The summer exhibit was so popular that the museum gave it a permanent home.",
+  "translation": "暑期特展太受歡迎，博物館便設置了常設展區。"
+ },
+ {
+  "id": "recklessly",
+  "group": "recklessly",
+  "term": "recklessly",
+  "meaning": "魯莽地",
+  "example": "The cyclist rode recklessly through the crowd and nearly hit a child.",
+  "translation": "那名騎士魯莽地騎車穿過人群，差點撞到小孩。"
+ },
+ {
+  "id": "disgracefully",
+  "group": "disgracefully",
+  "term": "disgracefully",
+  "meaning": "可恥地",
+  "example": "The fans behaved disgracefully when they mocked an injured player.",
+  "translation": "那些球迷嘲笑一名受傷的球員，行為十分可恥。"
+ },
+ {
+  "id": "fabulously",
+  "group": "fabulously",
+  "term": "fabulously",
+  "meaning": "極好地",
+  "example": "The two actors worked fabulously well together despite having met only once.",
+  "translation": "兩位演員雖然只見過一次面，合作起來卻默契十足。"
+ },
+ {
+  "id": "noticeably",
+  "group": "noticeably",
+  "term": "noticeably",
+  "meaning": "顯著地",
+  "example": "The hall grew noticeably quieter when the lights went out.",
+  "translation": "燈一熄滅，大廳裡明顯安靜了下來。"
+ },
+ {
+  "id": "apparent",
+  "group": "noticeably",
+  "term": "apparent",
+  "meaning": "明顯的",
+  "example": "The difference between the paintings became apparent when we saw them side by side.",
+  "translation": "把兩幅畫並排來看，差異就很明顯了。"
+ },
+ {
+  "id": "mix-up",
+  "group": "mix-up",
+  "term": "mix up",
+  "meaning": "混淆",
+  "example": "I often mix up the twins' names, but I can tell their voices apart.",
+  "translation": "我常把這對雙胞胎的名字搞混，卻分得出他們的聲音。"
+ },
+ {
+  "id": "scrambled",
+  "group": "scrambled",
+  "term": "Scrambled",
+  "meaning": "弄亂的",
+  "example": "The letters in the puzzle are scrambled. Rearrange them to find a city name.",
+  "translation": "謎題中的字母順序被打亂了。重新排列就能找出一個城市名。"
+ },
+ {
+  "id": "alternative",
+  "group": "alternative",
+  "term": "alternative",
+  "meaning": "替代的",
+  "example": "When the main road flooded, the guide found an alternative route.",
+  "translation": "主要道路淹水時，嚮導找到了另一條路。"
+ },
+ {
+  "id": "substitute",
+  "group": "alternative",
+  "term": "substitute",
+  "meaning": "替代品；代替",
+  "example": "You can substitute plain yogurt for cream in this soup.",
+  "translation": "煮這道湯時，可以用原味優格代替鮮奶油。"
+ },
+ {
+  "id": "classify",
+  "group": "classify",
+  "term": "classify",
+  "meaning": "分類",
+  "example": "The children classified the shells by shape before counting each group.",
+  "translation": "孩子們先依形狀將貝殼分類，再清點每組的數量。"
+ },
+ {
+  "id": "belong-to",
+  "group": "belong-to",
+  "term": "belong to",
+  "meaning": "屬於",
+  "example": "These handwritten notes belong to the artist who drew the map.",
+  "translation": "這些手寫筆記屬於繪製這張地圖的藝術家。"
+ },
+ {
+  "id": "evolve-into",
+  "group": "evolve-into",
+  "term": "evolve into",
+  "meaning": "演變成",
+  "example": "A small book swap gradually evolved into a free neighborhood library.",
+  "translation": "一個小小的換書活動逐漸發展成免費的社區圖書館。"
+ },
+ {
+  "id": "addicted",
+  "group": "addicted",
+  "term": "addicted",
+  "meaning": "上癮的",
+  "example": "I realized I was addicted to the game when I kept checking it during meals.",
+  "translation": "當我連吃飯時都忍不住查看遊戲，就發現自己玩上癮了。"
+ },
+ {
+  "id": "delicate",
+  "group": "delicate",
+  "term": "delicate",
+  "meaning": "易碎的；精緻的",
+  "example": "Use both hands to lift the delicate porcelain bowl.",
+  "translation": "請用雙手拿起這個易碎的瓷碗。"
+ },
+ {
+  "id": "fragile",
+  "group": "delicate",
+  "term": "fragile",
+  "meaning": "易碎的，脆弱的",
+  "example": "The old letters were too fragile to unfold without tearing.",
+  "translation": "那些舊信件太脆弱，一攤開就會破。"
+ },
+ {
+  "id": "accidental",
+  "group": "accidental",
+  "term": "accidental",
+  "meaning": "意外的",
+  "example": "The recording captured an accidental meeting between two old friends.",
+  "translation": "錄影拍下了兩位老朋友意外相遇的情景。"
+ },
+ {
+  "id": "found",
+  "group": "found",
+  "term": "found",
+  "meaning": "創立（founded）",
+  "example": "The sisters founded a publishing company to print books in their own language.",
+  "translation": "這對姊妹創辦了一家出版社，用自己的語言出版書籍。"
+ },
+ {
+  "id": "foundation",
+  "group": "found",
+  "term": "foundation",
+  "meaning": "基礎；基金會",
+  "example": "The volunteers collected donations for a foundation that provides guide dogs.",
+  "translation": "志工為一家提供導盲犬的基金會募款。"
+ },
+ {
+  "id": "reinvent",
+  "group": "reinvent",
+  "term": "reinvent",
+  "meaning": "重新改造",
+  "example": "The store reinvented itself as a café where people could also buy secondhand books.",
+  "translation": "這家店轉型成一間也販售二手書的咖啡館。"
+ },
+ {
+  "id": "overlooked",
+  "group": "overlooked",
+  "term": "overlooked",
+  "meaning": "被忽視的",
+  "example": "The youngest runner was overlooked until she won the final race.",
+  "translation": "這位年紀最小的跑者一直受到忽視，直到她贏得決賽。"
+ },
+ {
+  "id": "landmark",
+  "group": "landmark",
+  "term": "landmark",
+  "meaning": "地標；里程碑",
+  "example": "The clock tower is a local landmark that visitors can see from the station.",
+  "translation": "鐘樓是當地的地標，遊客從車站就能看見。"
+ },
+ {
+  "id": "monument",
+  "group": "landmark",
+  "term": "monument",
+  "meaning": "紀念碑，歷史遺跡",
+  "example": "The town built a monument to honor the workers who dug the tunnel.",
+  "translation": "小鎮立了一座紀念碑，向當年開鑿隧道的工人致敬。"
+ },
+ {
+  "id": "box-office-hit",
+  "group": "box-office-hit",
+  "term": "box-office hit",
+  "meaning": "賣座片",
+  "example": "The comedy became a box-office hit, and cinemas added extra screenings.",
+  "translation": "這部喜劇十分賣座，各家電影院因此加開場次。"
+ },
+ {
+  "id": "acknowledgement",
+  "group": "acknowledgement",
+  "term": "acknowledgement",
+  "meaning": "致謝",
+  "example": "The author ended her speech with an acknowledgement of the librarian who had helped her.",
+  "translation": "作者在演講結尾向曾幫助她的圖書館員致謝。"
+ },
+ {
+  "id": "endeavor",
+  "group": "endeavor",
+  "term": "endeavor",
+  "meaning": "努力",
+  "example": "Restoring the theater was a shared endeavor involving dozens of local families.",
+  "translation": "修復劇院是數十個當地家庭共同投入的工作。"
+ },
+ {
+  "id": "mileage",
+  "group": "mileage",
+  "term": "mileage",
+  "meaning": "里程",
+  "example": "We recorded the car's mileage before the trip and again when we got home.",
+  "translation": "我們在出發前及回家時，分別記下了汽車的里程數。"
+ },
+ {
+  "id": "follow-suit",
+  "group": "follow-suit",
+  "term": "follow suit",
+  "meaning": "跟著做",
+  "example": "When the first shop stopped giving out plastic bags, its neighbors soon followed suit.",
+  "translation": "第一家商店停止提供塑膠袋後，附近其他店家很快也跟著做。"
+ }
+]
+</script>
+<script src="vendor/use-gesture-10.3.1.min.js"></script>
+<script src="vocab-progress.js?v=3"></script>
+<script src="vocab-list.js?v=14"></script>
+</body></html>
