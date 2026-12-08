@@ -17,6 +17,7 @@ button { font:inherit; color:inherit; cursor:pointer; min-height:46px; backgroun
 .filters button[aria-pressed="true"] { color:white; background:var(--teal); border-color:var(--teal); }
 .help { font-size:15px; margin:10px 0 18px; }
 .progress-tools { margin:0 0 18px; }
+body[data-awaiting-device] :is(#groups,.filters,.help,#copy-progress,#reset,#notice,#empty) { display:none; }
 .progress-tools button { min-height:44px; color:var(--teal); }
 .progress-tools [role="status"] { display:block; font-size:14px; color:var(--muted); }
 .progress-tools [role="status"]:not(:empty) { margin-top:5px; }

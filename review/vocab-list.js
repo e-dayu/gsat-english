@@ -11,11 +11,13 @@ let filter = 'all';
 let lastChange = null;
 
 function read(id) {
+  if (vocabProgress.preview) return null;
   try { return localStorage.getItem(prefix + id); }
   catch { document.querySelector('#warning').hidden = false; return null; }
 }
 function write(id, value, share = true) {
   statuses.set(id, value);
+  if (vocabProgress.preview) return;
   try {
     if (value) localStorage.setItem(prefix + id, value);
     else localStorage.removeItem(prefix + id);
@@ -26,6 +28,7 @@ function write(id, value, share = true) {
 const revealed = new Set();
 function reveal(id, shown) {
   if (shown) revealed.add(id); else revealed.delete(id);
+  if (vocabProgress.preview) return;
   try {
     if (shown) localStorage.setItem(prefix + '~shown:' + id, '1');
     else localStorage.removeItem(prefix + '~shown:' + id);
@@ -263,11 +266,11 @@ for (const word of words) {
 }
 // Forget everything stored for this set only; other sets use a different key prefix.
 document.querySelector('#reset').onclick = () => {
-  if (!confirm('要清除這一篇的「不熟／已背」記錄嗎？\n' + (vocabProgress.paired ? '家長頁也會同步清除這一份的標記。' : '只清除這台裝置上的這一篇，其他篇不受影響。'))) return;
+  if (!confirm(vocabProgress.preview ? '要清除這次預覽的標記嗎？' : '要清除這一篇的「不熟／已背」記錄嗎？\n' + (vocabProgress.paired ? '家長頁也會同步清除這一份的標記。' : '只清除這台裝置上的這一篇，其他篇不受影響。'))) return;
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
-    for (const key of keys) if (key.startsWith(prefix)) localStorage.removeItem(key);
+    for (const key of keys) if (!vocabProgress.preview && key.startsWith(prefix)) localStorage.removeItem(key);
   } catch { document.querySelector('#warning').hidden = false; }
   statuses.clear();
   if (vocabProgress.paired) for (const word of words) vocabProgress.changed(word.id, null);
@@ -280,6 +283,7 @@ document.querySelector('#reset').onclick = () => {
 };
 for (const button of filters) button.onclick = () => { filter = button.dataset.filter; refresh(); };
 window.addEventListener('storage', event => {
+  if (vocabProgress.preview) return;
   if (event.key !== null && !event.key.startsWith(prefix)) return;
   for (const word of words) {
     const value = read(word.id);
