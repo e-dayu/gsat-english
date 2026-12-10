@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfaf7">
+<title>Day20｜園遊會題的第二段：表態＋經驗</title>
+<style>
+:root{--ink:#1b2733;--muted:#566473;--blue:#0f5f8c;--blue-light:#e6f2f9;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--red:#c81e2d;--red-bg:#fdf1f1;--del:#7b8794;--warn:#fff3d6;--good:#0e7a55;--good-bg:#eaf7f1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.85}
+button,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 90px}
+a{color:var(--blue)}
+a.back{font-size:16px;text-decoration:none}
+.course-id{font-weight:800;letter-spacing:.08em;color:var(--blue);font-size:13.5px;margin-top:12px}
+h1{font-size:26px;line-height:1.4;margin:4px 0 8px}
+.sub{color:var(--muted);font-size:17px;margin:4px 0 14px}
+.step{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.06em;margin-top:40px}
+h2{font-size:22px;line-height:1.45;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(27,39,51,.04)}
+.goal{background:var(--blue-light);border-color:#c3deee}
+.praise{background:var(--good-bg);border-color:#c4e6d6}
+.praise li{margin-bottom:6px}
+ul{padding-left:22px;margin:6px 0}
+.tip{background:var(--warn);border-left:5px solid #e0a43a;border-radius:10px;padding:10px 13px;font-size:17.5px;margin:12px 0}
+.legend{font-size:16px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px}
+/* 英文：手機上用無襯線、字放大 */
+.en{font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;font-size:20px;line-height:1.75;letter-spacing:.005em;color:#000}
+.fix{color:var(--red);font-weight:400}
+del{color:var(--del);text-decoration-thickness:1.5px}
+.must{color:var(--red);font-weight:700}
+.must u,.en u{text-decoration-thickness:2px;text-underline-offset:4px}
+.must u{color:#000}
+.zh{font-size:16.5px;color:var(--muted)}
+.n{display:inline-block;font-size:13.5px;font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:2px}
+.fixed{margin-top:10px;padding:10px 12px;background:var(--red-bg);border-radius:12px}
+.note{font-size:17px;line-height:1.8;color:#2a3a49;margin-top:10px}
+.note .en{font-size:18px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rule:last-child{border-bottom:0}
+.num{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin-top:3px}
+.rule b{display:block}
+.rule small{font-size:16.5px;color:var(--muted);display:block;line-height:1.7}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:first-child{padding-top:0}.q:last-child{border-bottom:0;padding-bottom:0}
+.show{display:block;margin-top:10px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:9px 18px;font-size:17px;font-weight:700;min-height:44px}
+.ans{display:none;margin-top:10px;background:var(--red-bg);border-radius:12px;padding:11px 13px}
+.ans.open{display:block}
+.why{color:#2a3a49;font-size:16.5px;display:block;margin-top:4px;line-height:1.7}
+.pt{display:inline-block;font-size:13.5px;font-weight:700;color:var(--blue);background:var(--blue-light);border-radius:999px;padding:2px 11px;margin-bottom:6px}
+.pat .zh{margin-top:6px}
+textarea{width:100%;border:1.5px solid #a9bac7;border-radius:12px;padding:12px;font-size:19px;line-height:1.7;font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;color:#000;background:#fff;resize:vertical;margin-top:8px}
+textarea:focus{outline:3px solid #0f5f8c33;border-color:var(--blue)}
+.count{font-size:15px;color:var(--muted);text-align:right}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:17.5px;border-bottom:1px dashed var(--line)}
+.check label:last-child{border-bottom:0}
+.check input{width:24px;height:24px;flex:none;margin-top:5px;accent-color:var(--blue)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:12px 20px;font-size:18px;min-height:48px}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.msg{font-size:16px;color:var(--good);min-height:1.7em;margin-top:6px}
+.foot{font-size:15px;color:var(--muted);margin-top:30px;text-align:center}
+.tapline{line-height:2.3}
+.w{display:inline-block;color:#000;padding:1px 5px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tapline.done .w{border-color:transparent;background:none;cursor:default;padding:1px 0}
+.w.hit{background:var(--red-bg)!important}
+.w.miss{background:#e9edf1;color:var(--del)}
+
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg button{flex:1;min-height:42px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:10px;font-size:16px;padding:4px 2px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.item{padding:10px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item.ok .t::after{content:" ✓";color:var(--good);font-weight:800}
+.item.no .t::after{content:" ✗";color:var(--red);font-weight:800}
+.item.no .seg button.right{outline:3px solid #0e7a5566}
+.ph{display:inline-block;padding:0 3px;margin:0 -1px;border:2.5px solid transparent;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1.5}
+.ph.on{border-color:var(--red)}
+.ph.hit{border-color:var(--good);font-weight:700}
+.ph.okay{border-color:#8aa0b3}
+.ph.bad{border-color:#c9cfd6;color:var(--del)}
+.ph.missed{border:2.5px dashed var(--good);font-weight:700}
+.circ{display:inline-block;padding:0 5px;border:2.5px solid var(--red);border-radius:50%;line-height:1.5}
+.circ sup,.ph sup{color:var(--red);font-weight:800;font-size:13px;margin-left:1px}
+.prompt{font-size:19px;line-height:2.3}
+.seg.nums button{min-width:0;font-size:17px}
+.res{font-size:16.5px;margin-top:8px;color:#2a3a49}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-height:44px;border:1.5px solid #a9bac7;background:#fff;color:#000;border-radius:12px;padding:6px 12px;font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;font-size:18px}
+.chip.on{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.chip.miss{background:#e9edf1;color:var(--del);text-decoration:line-through}
+.chip.used{opacity:.35}
+.built{min-height:64px;border:1.5px dashed #a9bac7;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff}
+.pics{display:flex;gap:8px}
+.pics figure{flex:1;margin:0}
+.pics img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.pics figcaption{font-size:14.5px;color:var(--muted);text-align:center}
+.dock{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.dock .tabs{display:flex;gap:6px}
+.dock .tabs button{flex:1;min-height:42px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;font-size:15.5px;font-weight:700;padding:2px}
+.dock .tabs button.on{background:var(--blue);color:#fff}
+.dock .pane{display:none;max-height:40vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:16.5px}
+.dock .pane.open{display:block}
+.dock .pane .en{font-size:17.5px;line-height:1.6}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:none;align-items:center;justify-content:center;padding:8px}
+.zoom.open{display:flex}
+.zoom img{max-width:100%;max-height:100%}
+.cw,.must u.cw{color:#b45309;font-weight:700}
+.cd,.must u.cd{color:#0e7a55;font-weight:700}
+.cp,.must u.cp{color:#6d28d9;font-weight:700}
+.cf,.must u.cf{color:#0f5f8c;font-weight:700}
+.n .cw,.n .cd,.n .cp,.n .cf{font-size:15.5px}
+.stickpics{position:sticky;top:0;z-index:4;background:var(--bg);padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.stickpics img{max-height:118px;object-fit:cover}
+.stickpics .zh{font-size:14px;text-align:center;margin-top:2px}
+.zoom{flex-direction:column}
+.zoom .x{color:#fff;font-size:17px;margin-top:10px;border:1.5px solid #fff;border-radius:999px;padding:6px 18px}
+.legend2{font-size:16px;margin-top:6px}
+.rate{display:flex;gap:8px;margin-top:8px}
+.rate button{flex:1;min-height:42px;border:1.5px solid #a9bac7;background:#fff;border-radius:10px;font-size:16px}
+.rate button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:8px}
+.stepper button{width:52px;height:48px;border-radius:12px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-size:24px;font-weight:700}
+.stepper span{font-size:26px;font-weight:800;min-width:36px;text-align:center}
+.zhta{font-family:inherit;font-size:18px;color:var(--ink)}
+
+.exp{margin-top:12px}
+.exp b{display:block}
+.mine{background:#f3f1ec;border-radius:10px;padding:8px 10px;margin-top:6px}
+.fxres{font-size:16px;margin-top:6px}
+.fxres.good{color:var(--good);font-weight:700}
+
+.w.on{border-color:var(--red);background:var(--red-bg)}
+.tapline.done .w{cursor:default;border-color:var(--line);background:#fff;padding:1px 5px}
+.w.hit{border-color:var(--good)!important;background:var(--good-bg)!important;font-weight:700}
+.w.missed{border:2px dashed var(--good)!important;font-weight:700}
+.w.bad{background:#e9edf1!important;color:var(--del)}
+.okbox{margin-top:10px;padding:10px 12px;background:var(--good-bg);border-radius:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.two>div{border-radius:12px;padding:10px 12px;background:var(--blue-light)}
+.two b{display:block;font-size:16px;color:var(--blue)}
+.pick2{display:flex;gap:8px;margin-top:8px}
+.pick2 button{flex:1;min-height:64px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;font-size:17px;line-height:1.4;padding:6px}
+.pick2 button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.rchip{display:block;width:100%;text-align:left;min-height:48px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;margin-top:8px}
+.rchip .en{font-size:18px;display:block}
+.rchip.on{background:var(--good-bg);border-color:var(--good)}
+.chip{text-align:left}
+.cs,.must u.cs{color:#b45309;font-weight:700}.cr,.must u.cr{color:#0e7a55;font-weight:700}.ce,.must u.ce{color:#6d28d9;font-weight:700}
+.n.cs,.n.cr,.n.ce{font-size:15.5px}
+.vt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+#mycard>div{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← 回課程首頁</a>
+<div class="course-id">GSAT ENGLISH · DAY 20 · 約 25 分鐘</div>
+<h1>園遊會題的第二段：<br>沒參加過，也寫得出經驗</h1>
+<p class="sub">上一課你寫了第一段（描述圖片）。今天寫第二段，兩段合起來就是一整篇。</p>
+
+<div class="card goal">
+<b>今天的路線</b>（每一段都會自動儲存）<br>
+① 上一課的回饋 → ② 拆題＋經驗卡 → ③ 骨架（不加新的）→ ④ 寫第二段 → ⑤ 翻譯一句
+</div>
+
+<div class="step">01 / 4 分鐘 / 看＋點四題</div>
+<h2>一、上一課的回饋</h2>
+<div class="card praise"><ul>
+<li><b>名詞的 s 全部寫對</b>：<span class="en">people、things、friends、balloons、children、students、stands</span>。上一課最大的問題，這次沒有出現。</li>
+<li><span class="en">is playing、are waiting、is holding、are selling</span>，進行式全對。</li>
+<li>檢查時自己把 <span class="en">tome</span> 改成 <span class="en">time</span>。</li>
+<li>有自己的好句子：<span class="en">Although some people need to work, it seems that everyone is having a great time.</span></li>
+</ul></div>
+
+<div class="card">
+<b>要動手的：a / an，和兩個動作怎麼接（用點的）</b>
+<div id="fbq"></div>
+</div>
+
+<div class="card">
+<b>其他地方（看過就好）</b>
+<div class="fixed"><div class="en"><del>In detail</del> → <span class="fix">For example</span>, on the left is a boy playing ring toss …</div>
+<div class="zh">舉例用 <span class="en">For example</span>。</div></div>
+<div class="fixed"><div class="en"><del>Further more</del> → <span class="fix">Furthermore</span></div>
+<div class="zh">是一個字，中間不空格。</div></div>
+<div class="fixed"><div class="zh"><b>翻譯</b>（上一課）</div>
+<div class="en">They <span class="fix">divide</span> students into different groups according to <span class="fix">their</span> English ability <span class="fix">and</span> do various <span class="fix">listening and speaking activities</span>.</div>
+<div class="zh">講現在的做法 → 現在式 <span class="en">divide</span>；「學生的」英語能力 → <span class="en">their</span>。<span class="en">divide … into</span>、<span class="en">groups</span>、<span class="en">according to</span>、<span class="en">English</span> 大寫都對。</div></div>
+</div>
+
+<div class="step">02 / 5 分鐘 / 點＋打中文</div>
+<h2>二、拆題＋經驗卡</h2>
+<div class="card">
+<span class="pt">題目的第二段</span>
+<div class="prompt" style="line-height:2">第二段請就你<span class="circ">自己或是他人的經驗<sup>①</sup></span>，討論你認為高中<span class="circ">是否應該舉辦園遊會<sup>②</sup></span>，並且<span class="circ">詳述原因<sup>③</sup></span>。</div>
+<div class="note">要寫三件事：應不應該、為什麼、一個經驗。<br>注意「自己<b>或是他人</b>的經驗」：沒參加過園遊會也能寫。</div>
+</div>
+<div class="card">
+<span class="n cs">第 1 格｜立場</span>
+<div>高中應不應該辦園遊會？</div>
+<div class="pick2" id="side">
+<button type="button" data-v="yes">應該<br><span class="en" style="font-size:16px;color:inherit">should hold</span></button>
+<button type="button" data-v="no">不應該<br><span class="en" style="font-size:16px;color:inherit">should not hold</span></button>
+</div>
+</div>
+<div class="card">
+<span class="n cr">第 2 格｜理由</span>
+<div>選 <b>1–2 個</b>你同意的。選了就要寫進段落。</div>
+<div id="reasons"><div class="zh" style="margin-top:6px">先選上面的立場。</div></div>
+</div>
+<div class="card">
+<span class="n ce">第 3 格｜經驗：沒參加過園遊會，選一條路</span>
+<div class="zh">考試常遇到「我沒有這個經驗」。不用編故事，用真的事。</div>
+<div id="paths"></div>
+<div style="margin-top:10px">照你選的路，用<b>中文</b>寫：什麼活動、你（或他）做了什麼、結果怎樣。</div>
+<textarea id="expZh" class="zhta" rows="3" placeholder="例：高一校慶，我們班表演舞蹈，我和同學練了兩個星期，最後大家感情變很好"></textarea>
+</div>
+
+<div class="step">03 / 4 分鐘 / 用點的</div>
+<h2 id="frames">三、骨架：今天不加新的</h2>
+<p class="sub">表態的段落你寫過兩次了。今天只換第 ① 句，再把第一課背過的一句拿回來用。</p>
+
+<div class="card pat"><span class="pt">① 表態</span>
+<div class="en must">In my opinion, high schools should (not) hold school fairs.</div>
+<div class="zh">我認為，高中應該（不應該）舉辦園遊會。</div>
+<div class="note"><span class="en">should</span> 後面接原形 <span class="en">hold</span>。<span class="en">hold</span> 是「舉辦」，過去式 <span class="en">held</span>。</div></div>
+
+<div class="card pat"><span class="pt">② 理由（不變）</span>
+<div class="en must">The main reason is that <u class="cr">主詞＋動詞</u>.</div></div>
+
+<div class="card pat"><span class="pt">③ 經驗：三種開頭，用你選的那一種</span>
+<div class="en must">Although I have never joined a school fair, I once <u class="ce">過去式</u> ….</div>
+<div class="zh">雖然我沒參加過園遊會，但我曾經＿＿。（類似的活動）</div>
+<div class="en must" style="margin-top:8px">For example, my friend once told me that <u class="ce">主詞＋過去式</u> ….</div>
+<div class="zh">舉例來說，我朋友曾經告訴我＿＿。（別人的經驗）</div>
+<div class="en must" style="margin-top:8px">My school has never held a school fair, and I think it is a pity.</div>
+<div class="zh">我的學校從來沒辦過園遊會，我覺得很可惜。</div>
+<div class="note"><span class="en">have never joined</span>、<span class="en">has never held</span>：<span class="en">have / has</span> 後面用過去分詞。<br><span class="en">Although</span> 開頭的句子，後半句<b>不加</b> <span class="en">but</span>。</div></div>
+
+<div class="card pat"><span class="pt">④ 把經驗接回理由（第一課背過）</span>
+<div class="en must">Through this meaningful experience, I could <u class="ce">原形動詞</u> ….</div>
+<div class="en" style="margin-top:6px">Through this meaningful experience, I could <span class="ce">learn how to work with my classmates</span>.</div>
+<div class="zh">透過這次有意義的經驗，我能＿＿。寫別人的經驗時，把 <span class="en">I</span> 換成 <span class="en">he / she</span>。</div></div>
+
+<div class="card pat"><span class="pt">⑤ 所以（不變）</span>
+<div class="en must">Therefore, I think high schools should (not) hold school fairs.</div></div>
+
+<div class="card">
+<b>練習 1｜骨架裡的字</b>
+<div class="zh">不要往上看。</div>
+<div id="skq"></div>
+</div>
+<div class="card">
+<b>練習 2｜蓋起來背</b>
+<div class="zh">看中文，在心裡把整句說出來，再翻開對。</div>
+<div id="recall"></div>
+</div>
+
+<section id="write">
+<div class="step">04 / 9 分鐘 / 打字</div>
+<h2>四、寫第二段</h2>
+<p class="sub">約 80–100 字。順序：<b>① 表態 → ② 理由 → ③ 經驗（兩到三句，有細節）→ ④ Through this … → ⑤ 所以</b>。先靠記憶寫，真的忘了才點開「句構」。</p>
+<div class="dock">
+<div class="zh" id="live" style="text-align:center;font-weight:700;margin:0 0 6px">目前 0 字 ／ 目標 80–100 字</div>
+<div class="tabs">
+<button data-p="p1">題目</button><button data-p="p3">我的卡</button><button data-p="p4">句構</button><button data-p="p5">過去式</button>
+</div>
+<div class="pane" id="p1">許多高中都會在學期間舉辦園遊會（school fair）……第一段描述圖片當中發生的事情，<b>第二段請就你自己或是他人的經驗，討論你認為高中是否應該舉辦園遊會，並且詳述原因。</b><div class="zh">今天只寫第二段。</div></div>
+<div class="pane" id="p3"><div id="mycard"></div></div>
+<div class="pane" id="p4">
+<div class="zh">先靠記憶寫，真的忘了才看。</div>
+<div class="en must">① In my opinion, high schools should (not) hold school fairs.</div>
+<div class="en must" style="margin-top:6px">② The main reason is that <u class="cr">主詞＋動詞</u>.</div>
+<div class="en must" style="margin-top:6px">③ Although I have never joined a school fair, I once <u class="ce">過去式</u> ….</div>
+<div class="en must" style="margin-top:2px">　 For example, my friend once told me that ….</div>
+<div class="en must" style="margin-top:2px">　 My school has never held a school fair, and I think it is a pity.</div>
+<div class="en must" style="margin-top:6px">④ Through this meaningful experience, I could <u class="ce">原形</u> ….</div>
+<div class="en must" style="margin-top:6px">⑤ Therefore, I think ….</div>
+</div>
+<div class="pane" id="p5"><div class="vt en"><span>join → joined</span><span>hold → held</span><span>tell → told</span><span>sell → sold</span><span>practice → practiced</span><span>work → worked</span><span>make → made</span><span>learn → learned</span><span>become → became</span><span>is → was</span></div></div>
+</div>
+<div class="card">
+<textarea id="essay" rows="9" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="In my opinion, …" style="margin-top:0"></textarea>
+<div class="count"><span id="wc">0</span> 個英文單字（建議 80–100 字）</div>
+</div>
+
+<div class="card">
+<b>寫完了，讓系統幫你對</b>
+<div class="zh">它看四格有沒有都寫到。有問題只會告訴你<b>在第幾句</b>，錯在哪要自己找。</div>
+<button class="btn" id="covGo" type="button" style="margin-top:8px">寫完了，對一下</button>
+<div id="cover" style="margin-top:8px"></div>
+</div>
+
+<div class="card check">
+<b>再照這四項看一遍，有錯直接在上面的框裡改</b>
+<label><input type="checkbox" data-k="c1"><span><b>只看名詞</b>：一個還是很多個？<span class="en">school fairs</span>、<span class="en">classmates</span> 加 s；<span class="en">a / an</span> 看後面的音。</span></label>
+<label><input type="checkbox" data-k="c2"><span><b>經驗用過去式</b>：<span class="en">I once joined</span>、<span class="en">told</span>、<span class="en">was</span>；<span class="en">have never joined</span>。</span></label>
+<label><input type="checkbox" data-k="c3"><span><b>卡片上選的理由</b>有沒有寫進去？</span></label>
+<label><input type="checkbox" data-k="c4"><span><b>拼字</b>：從最後一個字往前讀；<span class="en">I</span> 要大寫。</span></label>
+<div class="zh" id="diffMsg" style="margin-top:8px"></div>
+</div>
+
+<div class="card">
+<b>兩段合起來</b>
+<div class="zh">上一課的第一段＋今天的第二段（存在這支手機的瀏覽器裡）。</div>
+<button class="show" id="bothGo" type="button">看兩段合起來</button>
+<div id="both" style="display:none;margin-top:8px"></div>
+</div>
+</section>
+
+<div class="step">05 / 4 分鐘 / 打字</div>
+<h2>五、翻譯一句</h2>
+<p class="sub">113 學測中譯英第 2 題（接 Day17 的第 1 題：政治人物造訪廟宇）。<b>先不看答案寫一次。</b></p>
+<div class="card">
+<b>除了祈求好的選舉結果，他們也希望展現對在地文化與習俗的尊重。</b>
+<div class="zh">提示：祈求 pray for　·　習俗 custom　·　尊重 respect　·　在地的 local</div>
+<textarea id="tr" rows="4" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="In addition to …"></textarea>
+<button class="btn" id="trGo" style="margin-top:10px">寫好了，看解析</button>
+<div class="msg" id="trMsg"></div>
+<div id="trAns" style="display:none">
+<div class="fixed"><div class="zh">參考譯法（老師寫的，不是官方答案；寫法不只一種）</div>
+<div class="en"><span class="fix">In addition to praying for</span> <span class="fix">good election results</span>, <span class="fix">they also hope to show</span> <span class="fix">respect for local culture and customs</span>.</div></div>
+<div class="note">對照你的句子，寫對的部分打勾：</div>
+<div class="check">
+<label><input type="checkbox" data-k="t1"><span><span class="en">In addition to praying for</span>：「除了…」<span class="en">In addition to</span>（或 <span class="en">Besides</span>）後面用 <span class="en">V-ing</span>。</span></label>
+<label><input type="checkbox" data-k="t2"><span><span class="en">good election results</span>：<span class="en">results</span> 加 s。</span></label>
+<label><input type="checkbox" data-k="t3"><span><span class="en">they also hope to show</span>：「也希望」；<span class="en">hope to ＋ 原形</span>。</span></label>
+<label><input type="checkbox" data-k="t4"><span><span class="en">respect for local culture and customs</span>：「對…的尊重」用 <span class="en">respect for</span>；<span class="en">customs</span> 加 s。</span></label>
+</div>
+</div>
+</div>
+
+<div class="card">
+<b>交給老師</b>
+<div class="btns"><button class="btn" id="copy">複製我的作答</button><button class="btn ghost" id="export">匯出 TXT</button></div>
+<div class="msg" id="msg"></div>
+<div class="zh">作答只暫存在這個瀏覽器，完成後請複製貼到 LINE。</div>
+</div>
+
+<div class="card">
+<b>交出後再看：第二段參考寫法</b>
+<div class="zh">這不是唯一答案。例子是老師編的，你的例子要用自己的。</div>
+<button class="show">看參考寫法（類似的活動）</button><div class="ans"><div class="en">In my opinion, high schools should hold school fairs. The main reason is that students can learn to work with their classmates. Although I have never joined a school fair, I once performed a dance with my class on our school anniversary. We practiced together for two weeks, and we became closer than before. Through this meaningful experience, I could learn how to work with others. A school fair can give students the same chance. Therefore, I think high schools should hold school fairs.</div></div>
+<button class="show">看參考寫法（別人的經驗）</button><div class="ans"><div class="en">In my opinion, high schools should hold school fairs. The main reason is that students can learn how to plan an event and manage money. For example, my friend once told me that his class sold drinks at their school fair. They decided the prices and counted the money by themselves. Through this meaningful experience, he could learn things that books cannot teach. Therefore, I think high schools should hold school fairs.</div></div>
+</div>
+
+<p class="foot">Day 20｜should (not) hold → 理由 → 經驗（Although I have never … / my friend once told me …）→ Through this meaningful experience → 所以。</p>
+</div>
+<script>
+(function(){
+var KEY='gsat-day20-v1',data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function words(v){return v.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g)||[]}
+function count(v){return words(v).length}
+
+function quiz(boxId,list,doneKey,missKey){
+  data[doneKey]=data[doneKey]||{};data[missKey]=data[missKey]||0;
+  var box=document.getElementById(boxId);
+  list.forEach(function(o){
+    var q=el('div','q');q.appendChild(el('div',o.zh?null:'en',o.q));
+    var cs=el('div','chips'),why=el('span','why');why.style.display='none';
+    o.o.forEach(function(t,i){
+      var c=el('button','chip',t);c.type='button';
+      if(data[doneKey][o.k]&&i===o.a){c.classList.add('on');why.textContent='✓ '+o.w;why.style.display='block'}
+      c.addEventListener('click',function(){
+        if(data[doneKey][o.k])return;
+        if(i===o.a){data[doneKey][o.k]=true;c.classList.add('on');why.textContent='✓ '+o.w}
+        else{data[missKey]++;c.classList.add('miss');why.textContent='再想一下。'}
+        why.style.display='block';save();
+      });
+      cs.appendChild(c);
+    });
+    q.appendChild(cs);q.appendChild(why);box.appendChild(q);
+  });
+}
+var FB=[
+ {k:'f1',q:'The picture shows ____ appealing school fair.',o:['a','an'],a:1,w:'appealing 開頭是母音的音 → an。'},
+ {k:'f2',q:'It was ____ unforgettable experience.',o:['a','an'],a:1,w:'unforgettable 開頭是母音的音 → an。這是你 Day15 寫過的字。'},
+ {k:'f3',q:'They divide students into groups ____ do various activities.',o:[',（只用逗號）','and'],a:1,w:'同一個主詞做兩個動作，用 and 接，不能只用逗號。'},
+ {k:'f4',q:'A boy is playing ring toss. ____, another boy is holding balloons.',o:['On their back','Behind them'],a:1,w:'「在他們後面」是 behind them。on their back 是「在他們背上」。'}
+];
+quiz('fbq',FB,'fb','fbMiss');
+
+/* 經驗卡 */
+var NAME={yes:['high schools should hold school fairs','應該'],no:['high schools should not hold school fairs','不應該']};
+var RS={yes:[['students can learn to work with their classmates','學生可以學會和同學合作'],
+  ['students can relax after studying hard','用功念書之後可以放鬆'],
+  ['students can learn how to plan an event and manage money','學會規畫活動和管錢']],
+ no:[['preparing for a school fair takes too much time','準備園遊會太花時間'],
+  ['students are already busy with schoolwork and tests','學生的課業和考試已經很忙'],
+  ['a school fair produces a lot of garbage','園遊會會產生很多垃圾']]};
+var PT=[['類似的活動','校慶、運動會、社團發表、班級活動','Although I have never joined a school fair, I once …'],
+ ['別人的經驗','朋友、兄姊、親戚學校的園遊會','For example, my friend once told me that …'],
+ ['學校沒辦過','沒辦過，覺得可惜（或覺得沒關係）','My school has never held a school fair, and I think it is a pity.']];
+data.rs=data.rs||{};
+var sideBox=document.getElementById('side'),rBox=document.getElementById('reasons'),pBox=document.getElementById('paths'),mycard=document.getElementById('mycard'),expZh=document.getElementById('expZh');
+function picked(){return data.side?RS[data.side].filter(function(r,i){return data.rs[i]}):[]}
+function drawCard(){
+  mycard.innerHTML='';
+  function row(cls,label,node){var d=el('div');d.appendChild(el('span','n '+cls,label+'　'));d.appendChild(node);mycard.appendChild(d)}
+  row('cs','立場',el('span','en',data.side?NAME[data.side][0]:'（還沒選）'));
+  var p=picked();row('cr','理由',el('span','en',p.length?p.map(function(r){return r[0]}).join(' / '):'（還沒選）'));
+  row('ce','經驗開頭',el('span','en',data.path!=null?PT[data.path][2]:'（還沒選）'));
+  row('ce','經驗',el('span',null,(data.expZh||'').trim()||'（還沒寫）'));
+  row('cs','所以',el('span',null,'把立場再說一次'));
+}
+function drawReasons(){
+  rBox.innerHTML='';
+  if(!data.side){rBox.appendChild(el('div','zh','先選上面的立場。'));return}
+  RS[data.side].forEach(function(r,i){
+    var b=el('button','rchip'+(data.rs[i]?' on':''));b.type='button';
+    b.appendChild(el('span','en',r[0]));b.appendChild(el('span','zh',r[1]));
+    b.addEventListener('click',function(){
+      if(!data.rs[i]&&picked().length>=2)return;
+      data.rs[i]=!data.rs[i];b.classList.toggle('on',!!data.rs[i]);save();drawCard();
+    });
+    rBox.appendChild(b);
+  });
+}
+function drawPaths(){
+  pBox.innerHTML='';
+  PT.forEach(function(p,i){
+    var b=el('button','rchip'+(data.path===i?' on':''));b.type='button';
+    var h=el('span',null);h.appendChild(el('b',null,p[0]));h.appendChild(el('span','zh','　'+p[1]));b.appendChild(h);
+    b.appendChild(el('span','en',p[2]));
+    b.addEventListener('click',function(){data.path=i;save();drawPaths();drawCard()});
+    pBox.appendChild(b);
+  });
+}
+function drawSide(){sideBox.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===data.side)})}
+sideBox.querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click',function(){var v=b.getAttribute('data-v');if(v===data.side)return;data.side=v;data.rs={};save();drawSide();drawReasons();drawCard()});
+});
+if(data.expZh)expZh.value=data.expZh;
+expZh.addEventListener('input',function(){data.expZh=expZh.value;save();drawCard()});
+drawSide();drawReasons();drawPaths();drawCard();
+
+/* 骨架 */
+var SK=[
+ {k:'s1',q:'In my opinion, high schools should ____ school fairs.',o:['hold','held','holding'],a:0,w:'should 後面接原形 hold。'},
+ {k:'s2',q:'Although I have never ____ a school fair, …',o:['join','joined','joining'],a:1,w:'have never ＋ 過去分詞 joined。'},
+ {k:'s3',q:'Although I have never joined a school fair, ____ I once joined a class activity.',o:['but','（不加）'],a:1,w:'Although 和 but 不能一起用，後半句直接寫。'},
+ {k:'s4',q:'For example, my friend once ____ me that his class sold drinks.',o:['tell','told','tells'],a:1,w:'過去的事 → told。'},
+ {k:'s5',q:'Through this meaningful experience, I could ____ how to work with others.',o:['learn','learned','learning'],a:0,w:'could 後面接原形 learn。'}
+];
+quiz('skq',SK,'sk','skMiss');
+var RC=[
+ ['① 我認為，高中應該（不應該）舉辦園遊會。','In my opinion, high schools should (not) hold school fairs.'],
+ ['③ 雖然我沒參加過園遊會，但我曾經＿＿。','Although I have never joined a school fair, I once …'],
+ ['③ 舉例來說，我朋友曾經告訴我＿＿。','For example, my friend once told me that …'],
+ ['④ 透過這次有意義的經驗，我能＿＿。','Through this meaningful experience, I could …']
+];
+data.rc=data.rc||{};
+var rcBox=document.getElementById('recall');
+RC.forEach(function(r,i){
+  var q=el('div','q');q.appendChild(el('div',null,r[0]));
+  var open=el('button','show','想好了，翻開');open.type='button';
+  var ans=el('div','ans');ans.appendChild(el('div','en must',r[1]));
+  var rate=el('div','rate');
+  [['背出來了',1],['還沒',0]].forEach(function(x){
+    var b=el('button',null,x[0]);b.type='button';if(data.rc[i]===x[1])b.classList.add('on');
+    b.addEventListener('click',function(){data.rc[i]=x[1];save();rate.querySelectorAll('button').forEach(function(y){y.classList.toggle('on',y===b)})});
+    rate.appendChild(b);
+  });
+  ans.appendChild(rate);
+  if(data.rc[i]!=null){ans.classList.add('open');open.textContent='收起'}
+  open.addEventListener('click',function(){var o=ans.classList.toggle('open');open.textContent=o?'收起':'想好了，翻開'});
+  q.appendChild(open);q.appendChild(ans);rcBox.appendChild(q);
+});
+
+/* 寫作 */
+var COV=[['立場',/\bshould(n't| not)? h[eo]ld\w*\b|\bin my opinion\b|\bI (agree|disagree|think|believe)\b/i,'找不到表態。第一句先說應不應該：In my opinion, high schools should (not) hold school fairs.'],
+ ['理由',/\breasons?\b|\bbecause\b|\bfirst\b/i,'找不到理由。補上：The main reason is that …'],
+ ['經驗',/\bonce\b|\b(have|has) never\b|\btold me\b|\blast (year|month|week|summer|winter|semester)\b|\bago\b/i,'找不到經驗。補上：Although I have never joined a school fair, I once …'],
+ ['所以',/\btherefore\b|\bthat is why\b|\bin conclusion\b|\b(for|because of) these reasons\b|\bin short\b/i,'找不到收尾。補上：Therefore, I think …']];
+var RULES=[[/\bshould( not)? (holds|held|holding)\b/i,'should 後面的動詞有問題'],
+ [/\b(have|has) never (join|hold|take|go|see|attend|be|try|have)\b/i,'have / has never 後面的動詞有問題'],
+ [/\balthough\b[^.]*,\s*but\b/i,'Although 和 but 有問題'],
+ [/\ba (?!one\b|once\b)[aeio][a-z]+/,'a / an 有問題'],
+ [/\bI once (join|go|have|take|sell|help|am|is|work|attend|perform|practice|play)\b/i,'動詞時態（過去的事）有問題'],
+ [/\bcould (learned|learning|made|making|worked)\b/i,'could 後面的動詞有問題'],
+ [/\bfurther more\b/i,'Furthermore 的寫法有問題'],
+ [/\bhomeworks\b|\binformations\b/i,'名詞的 s 有問題'],
+ [/(^|\s)i(\s|')/,'I 的大小寫有問題']];
+var covBox=document.getElementById('cover'),ta=document.getElementById('essay'),wc=document.getElementById('wc'),live=document.getElementById('live');
+function sents(v){return (v.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(function(x){return x})}
+function flags(v){var out=[];sents(v).forEach(function(s,i){RULES.forEach(function(r){if(r[0].test(s))out.push('第 '+(i+1)+' 句：'+r[1])})});return out}
+function drawCover(){
+  var v=ta.value,miss=0;covBox.innerHTML='';
+  COV.forEach(function(c){
+    var ok=c[1].test(v);if(!ok)miss++;
+    var row=el('div','item '+(ok?'ok':'no'));row.appendChild(el('div','t',c[0]));
+    if(!ok)row.appendChild(el('div','zh',c[2]));
+    covBox.appendChild(row);
+  });
+  var fl=flags(v),n=count(v);
+  if(fl.length){var w=el('div','res');w.style.color='#b3261e';w.textContent=fl.join('；')+'。自己找出來改，改完再按一次。';covBox.appendChild(w)}
+  covBox.appendChild(el('div','res','共 '+sents(v).length+' 句、'+n+' 個字。'+(miss?'有 '+miss+' 格沒寫到，補完再按一次。':'四格都寫到了。')+(!fl.length&&!miss?' 系統沒有發現骨架的問題，但拼字、名詞的 s 和過去式它看不完整，要自己檢查。':'')+(n<80?' 字數還不到 80，經驗再加一句細節。':'')));
+  return [miss,fl.length];
+}
+document.getElementById('covGo').addEventListener('click',function(){
+  var v=ta.value.trim();
+  if(!v){covBox.textContent='先寫完再按。';return}
+  var m=drawCover();data.covPress=(data.covPress||0)+1;
+  if(data.draft1==null){data.draft1=v;data.covFirstMiss=m[0];data.flagFirst=flags(v).join('；')||'無';data.wCov=Date.now()}
+  data.covShown=true;save();drawDiff();
+});
+function lcs(a,b){var m=a.length,n=b.length,p=[],i,j,c;for(j=0;j<=n;j++)p[j]=0;
+  for(i=1;i<=m;i++){c=[0];for(j=1;j<=n;j++)c[j]=a[i-1]===b[j-1]?p[j-1]+1:Math.max(p[j],c[j-1]);p=c}return p[n]}
+function diffN(){if(data.draft1==null)return null;var a=words(data.draft1),b=words(ta.value);return Math.max(a.length,b.length)-lcs(a,b)}
+function drawDiff(){var d=diffN(),m=document.getElementById('diffMsg');m.textContent=d==null?'':(d===0?'按下「寫完了」之後，你還沒有改任何字。':'按下「寫完了」之後，你改了 '+d+' 個字。')}
+var tabs=document.querySelectorAll('.dock .tabs button');
+tabs.forEach(function(b){
+  b.addEventListener('click',function(){
+    var id=b.getAttribute('data-p'),open=!document.getElementById(id).classList.contains('open');
+    document.querySelectorAll('.dock .pane').forEach(function(p){p.classList.remove('open')});
+    tabs.forEach(function(x){x.classList.remove('on')});
+    if(open){document.getElementById(id).classList.add('open');b.classList.add('on');
+      if(id==='p4'){data.peek=(data.peek||0)+1;save()}if(id==='p5'){data.peekV=(data.peekV||0)+1;save()}}
+  });
+});
+document.querySelectorAll('.show').forEach(function(b){
+  if(b.id||b.parentNode.parentNode.id==='recall'||b.nextElementSibling==null||!b.nextElementSibling.classList.contains('ans'))return;
+  var label=b.textContent;
+  b.addEventListener('click',function(){var a=b.nextElementSibling,open=a.classList.toggle('open');b.textContent=open?'收起':label});
+});
+if(data.essay)ta.value=data.essay;wc.textContent=count(ta.value);
+function drawLive(){var n=count(ta.value);live.textContent='目前 '+n+' 字 ／ 目標 80–100 字'+(n>=80?'　✓':'');live.style.color=n>=80?'#0e7a55':''}
+drawLive();
+ta.addEventListener('focus',function(){if(!data.wStart){data.wStart=Date.now();save()}});
+ta.addEventListener('input',function(){
+  var now=Date.now();if(!data.wStart)data.wStart=now;
+  if(data.wLast&&now-data.wLast<60000)data.wActive=(data.wActive||0)+(now-data.wLast);
+  data.wLast=now;data.essay=ta.value;save();wc.textContent=count(ta.value);drawLive();drawDiff()});
+if(data.covShown){drawCover();drawDiff()}
+document.querySelectorAll('.check input').forEach(function(c){
+  var k=c.getAttribute('data-k');c.checked=!!data[k];
+  c.addEventListener('change',function(){data[k]=c.checked;save()});
+});
+
+/* 兩段合起來（只讀 Day19，不改它） */
+function day19Essay(){try{return ((JSON.parse(localStorage.getItem('gsat-day19-v1')||'{}').essay)||'').trim()}catch(e){return ''}}
+var both=document.getElementById('both'),bothGo=document.getElementById('bothGo');
+bothGo.addEventListener('click',function(){
+  if(both.style.display==='block'){both.style.display='none';bothGo.textContent='看兩段合起來';return}
+  var p2=ta.value.trim(),p1=day19Essay();both.innerHTML='';
+  if(!p2){both.appendChild(el('div','zh','先寫完今天的第二段。'))}
+  else if(!p1){both.appendChild(el('div','zh','這個瀏覽器找不到 Day19 的第一段（可能換了手機或瀏覽器）。今天的第二段 '+count(p2)+' 字。'))}
+  else{
+    var a=el('div','mine en',p1),b=el('div','mine en',p2);b.style.marginTop='8px';
+    both.appendChild(a);both.appendChild(b);var n=count(p1)+count(p2);
+    both.appendChild(el('div','res','兩段合計 '+n+' 字'+(n>=120?'，超過學測要求的 120 字。這是你第一篇完整的新題作文。':'，學測要求至少 120 字。')));
+  }
+  both.style.display='block';bothGo.textContent='收起';
+});
+
+/* 翻譯 */
+var tr=document.getElementById('tr'),trAns=document.getElementById('trAns'),trMsg=document.getElementById('trMsg'),trGo=document.getElementById('trGo');
+if(data.tr)tr.value=data.tr;
+function lockTr(){tr.readOnly=true;tr.style.background='#f3f1ec';trAns.style.display='block';trGo.style.display='none'}
+if(data.trFirst!=null)lockTr();
+tr.addEventListener('input',function(){if(data.trFirst==null){data.tr=tr.value;save()}});
+trGo.addEventListener('click',function(){
+  if(!tr.value.trim()){trMsg.textContent='先寫一次再看解析，寫不完整也沒關係。';return}
+  data.trFirst=tr.value.trim();save();trMsg.textContent='';lockTr();
+});
+
+function ms(x){x=Math.round(x/1000);return Math.floor(x/60)+' 分 '+(x%60)+' 秒'}
+function output(){
+  var tm=!data.wStart?'未開始':('開始 '+new Date(data.wStart).toLocaleString('zh-TW',{hour12:false})+'；到第一次按「寫完了」'+(data.wCov?ms(data.wCov-data.wStart):'（未按）')+'；到最後一次輸入 '+(data.wLast?ms(data.wLast-data.wStart):'0')+'；其中連續打字約 '+ms(data.wActive||0)+'（停頓超過 1 分鐘不計）');
+  var fd=FB.filter(function(o){return data.fb[o.k]}).length;
+  var sd=SK.filter(function(o){return data.sk[o.k]}).length,rk=0,rn=0;for(var i=0;i<RC.length;i++){if(data.rc[i]!=null)rn++;if(data.rc[i]===1)rk++}
+  var tp=['t1','t2','t3','t4'].filter(function(k){return data[k]}).length;
+  var n=['c1','c2','c3','c4'].filter(function(k){return data[k]}).length;
+  var cur=ta.value.trim(),dn=diffN(),nowMiss=COV.filter(function(c){return !c[1].test(cur)}).map(function(c){return c[0]}),nowFl=flags(cur);
+  var cov=data.draft1==null?'未按「寫完了，對一下」':('共按 '+(data.covPress||0)+' 次；第一次按時缺 '+data.covFirstMiss+' 格、骨架提示：'+data.flagFirst+'；目前'+(nowMiss.length?'仍缺：'+nowMiss.join('、'):'四格都有')+'、骨架提示：'+(nowFl.join('；')||'無'));
+  var d1=(data.draft1!=null&&data.draft1!==cur)?'\n\n【第一次寫完時的版本（系統自動留存）】\n'+data.draft1:'';
+  var p1=day19Essay(),bothT=p1&&cur?'兩段合計 '+(count(cur)+count(p1))+' 字（Day19 第一段 '+count(p1)+' 字）':'無法合計（找不到 Day19 第一段或今天未寫）';
+  var card='立場：'+(data.side?NAME[data.side][1]:'（未選）')+'\n理由：'+(picked().map(function(r){return r[0]}).join(' / ')||'（未選）')+'\n經驗的路：'+(data.path!=null?PT[data.path][0]:'（未選）')+'\n經驗（中文）：'+((data.expZh||'').trim()||'（空白）');
+  return 'Day20｜學生作答\n題目：園遊會（第二段，表態＋經驗）\n\n【上一課回饋｜a/an、and、behind】\n完成 '+fd+' / '+FB.length+'，點錯 '+data.fbMiss+' 次\n\n【經驗卡】\n'+card+'\n\n【句構】\n骨架選字完成 '+sd+' / '+SK.length+'，點錯 '+data.skMiss+' 次；蓋起來背：自評背出 '+rk+' / '+RC.length+'（已翻開 '+rn+' 句）\n\n【第二段英文】\n'+(cur||'（未作答）')+'\n\n字數：'+count(ta.value)+'\n'+bothT+'\n寫作時間（系統記錄）：'+tm+'\n寫作時點開「句構」：'+(data.peek||0)+' 次；點開「過去式」：'+(data.peekV||0)+' 次\n系統比對：'+cov+'\n檢查後更動（系統比對）：'+(dn==null?'無法比對':dn+' 個字')+'\n四項檢查已勾選：'+n+' / 4'+d1+'\n\n【翻譯｜首答（未看解析）】\n'+(data.trFirst||'（未作答）')+'\n自評寫對的部分：'+tp+' / 4';
+}
+window.__day20out=output;
+var msg=document.getElementById('msg');
+function fallback(v){var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+function copyText(v){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(v).then(function(){return true},function(){return fallback(v)})}
+  return Promise.resolve(fallback(v));
+}
+document.getElementById('copy').addEventListener('click',function(){
+  copyText(output()).then(function(ok){msg.textContent=ok?'已複製，請貼到 LINE 傳給老師。':'無法自動複製，請改用匯出 TXT 或手動選取。'});
+});
+document.getElementById('export').addEventListener('click',function(){
+  var blob=new Blob(['﻿'+output()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='Day20_我的作答.txt';document.body.appendChild(a);a.click();a.remove();
+  msg.textContent='已匯出 Day20_我的作答.txt。';
+});
+})();
+</script>
+</body>
+</html>
