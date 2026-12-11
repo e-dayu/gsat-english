@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfaf7">
+<title>Day21｜寵物題的第一段：圖片在說什麼現象</title>
+<style>
+:root{--ink:#1b2733;--muted:#566473;--blue:#0f5f8c;--blue-light:#e6f2f9;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--red:#c81e2d;--red-bg:#fdf1f1;--del:#7b8794;--warn:#fff3d6;--good:#0e7a55;--good-bg:#eaf7f1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.85}
+button,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 90px}
+a{color:var(--blue)}
+a.back{font-size:16px;text-decoration:none}
+.course-id{font-weight:800;letter-spacing:.08em;color:var(--blue);font-size:13.5px;margin-top:12px}
+h1{font-size:26px;line-height:1.4;margin:4px 0 8px}
+.sub{color:var(--muted);font-size:17px;margin:4px 0 14px}
+.step{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.06em;margin-top:40px}
+h2{font-size:22px;line-height:1.45;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(27,39,51,.04)}
+.goal{background:var(--blue-light);border-color:#c3deee}
+.praise{background:var(--good-bg);border-color:#c4e6d6}
+.praise li{margin-bottom:6px}
+ul{padding-left:22px;margin:6px 0}
+.tip{background:var(--warn);border-left:5px solid #e0a43a;border-radius:10px;padding:10px 13px;font-size:17.5px;margin:12px 0}
+.legend{font-size:16px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px}
+/* 英文：手機上用無襯線、字放大 */
+.en{font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;font-size:20px;line-height:1.75;letter-spacing:.005em;color:#000}
+.fix{color:var(--red);font-weight:400}
+del{color:var(--del);text-decoration-thickness:1.5px}
+.must{color:var(--red);font-weight:700}
+.must u,.en u{text-decoration-thickness:2px;text-underline-offset:4px}
+.must u{color:#000}
+.zh{font-size:16.5px;color:var(--muted)}
+.n{display:inline-block;font-size:13.5px;font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:2px}
+.fixed{margin-top:10px;padding:10px 12px;background:var(--red-bg);border-radius:12px}
+.note{font-size:17px;line-height:1.8;color:#2a3a49;margin-top:10px}
+.note .en{font-size:18px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rule:last-child{border-bottom:0}
+.num{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin-top:3px}
+.rule b{display:block}
+.rule small{font-size:16.5px;color:var(--muted);display:block;line-height:1.7}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:first-child{padding-top:0}.q:last-child{border-bottom:0;padding-bottom:0}
+.show{display:block;margin-top:10px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:9px 18px;font-size:17px;font-weight:700;min-height:44px}
+.ans{display:none;margin-top:10px;background:var(--red-bg);border-radius:12px;padding:11px 13px}
+.ans.open{display:block}
+.why{color:#2a3a49;font-size:16.5px;display:block;margin-top:4px;line-height:1.7}
+.pt{display:inline-block;font-size:13.5px;font-weight:700;color:var(--blue);background:var(--blue-light);border-radius:999px;padding:2px 11px;margin-bottom:6px}
+.pat .zh{margin-top:6px}
+textarea{width:100%;border:1.5px solid #a9bac7;border-radius:12px;padding:12px;font-size:19px;line-height:1.7;font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;color:#000;background:#fff;resize:vertical;margin-top:8px}
+textarea:focus{outline:3px solid #0f5f8c33;border-color:var(--blue)}
+.count{font-size:15px;color:var(--muted);text-align:right}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:17.5px;border-bottom:1px dashed var(--line)}
+.check label:last-child{border-bottom:0}
+.check input{width:24px;height:24px;flex:none;margin-top:5px;accent-color:var(--blue)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:12px 20px;font-size:18px;min-height:48px}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.msg{font-size:16px;color:var(--good);min-height:1.7em;margin-top:6px}
+.foot{font-size:15px;color:var(--muted);margin-top:30px;text-align:center}
+.tapline{line-height:2.3}
+.w{display:inline-block;color:#000;padding:1px 5px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tapline.done .w{border-color:transparent;background:none;cursor:default;padding:1px 0}
+.w.hit{background:var(--red-bg)!important}
+.w.miss{background:#e9edf1;color:var(--del)}
+
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg button{flex:1;min-height:42px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:10px;font-size:16px;padding:4px 2px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.item{padding:10px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item.ok .t::after{content:" ✓";color:var(--good);font-weight:800}
+.item.no .t::after{content:" ✗";color:var(--red);font-weight:800}
+.item.no .seg button.right{outline:3px solid #0e7a5566}
+.ph{display:inline-block;padding:0 3px;margin:0 -1px;border:2.5px solid transparent;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1.5}
+.ph.on{border-color:var(--red)}
+.ph.hit{border-color:var(--good);font-weight:700}
+.ph.okay{border-color:#8aa0b3}
+.ph.bad{border-color:#c9cfd6;color:var(--del)}
+.ph.missed{border:2.5px dashed var(--good);font-weight:700}
+.circ{display:inline-block;padding:0 5px;border:2.5px solid var(--red);border-radius:50%;line-height:1.5}
+.circ sup,.ph sup{color:var(--red);font-weight:800;font-size:13px;margin-left:1px}
+.prompt{font-size:19px;line-height:2.3}
+.seg.nums button{min-width:0;font-size:17px}
+.res{font-size:16.5px;margin-top:8px;color:#2a3a49}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-height:44px;border:1.5px solid #a9bac7;background:#fff;color:#000;border-radius:12px;padding:6px 12px;font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;font-size:18px}
+.chip.on{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.chip.miss{background:#e9edf1;color:var(--del);text-decoration:line-through}
+.chip.used{opacity:.35}
+.built{min-height:64px;border:1.5px dashed #a9bac7;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff}
+.pics{display:flex;gap:8px}
+.pics figure{flex:1;margin:0}
+.pics img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.pics figcaption{font-size:14.5px;color:var(--muted);text-align:center}
+.dock{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.dock .tabs{display:flex;gap:6px}
+.dock .tabs button{flex:1;min-height:42px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;font-size:15.5px;font-weight:700;padding:2px}
+.dock .tabs button.on{background:var(--blue);color:#fff}
+.dock .pane{display:none;max-height:40vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:16.5px}
+.dock .pane.open{display:block}
+.dock .pane .en{font-size:17.5px;line-height:1.6}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:none;align-items:center;justify-content:center;padding:8px}
+.zoom.open{display:flex}
+.zoom img{max-width:100%;max-height:100%}
+.cw,.must u.cw{color:#b45309;font-weight:700}
+.cd,.must u.cd{color:#0e7a55;font-weight:700}
+.cp,.must u.cp{color:#6d28d9;font-weight:700}
+.cf,.must u.cf{color:#0f5f8c;font-weight:700}
+.n .cw,.n .cd,.n .cp,.n .cf{font-size:15.5px}
+.stickpics{position:sticky;top:0;z-index:4;background:var(--bg);padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.stickpics img{max-height:118px;object-fit:cover}
+.stickpics .zh{font-size:14px;text-align:center;margin-top:2px}
+.zoom{flex-direction:column}
+.zoom .x{color:#fff;font-size:17px;margin-top:10px;border:1.5px solid #fff;border-radius:999px;padding:6px 18px}
+.legend2{font-size:16px;margin-top:6px}
+.rate{display:flex;gap:8px;margin-top:8px}
+.rate button{flex:1;min-height:42px;border:1.5px solid #a9bac7;background:#fff;border-radius:10px;font-size:16px}
+.rate button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:8px}
+.stepper button{width:52px;height:48px;border-radius:12px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-size:24px;font-weight:700}
+.stepper span{font-size:26px;font-weight:800;min-width:36px;text-align:center}
+.zhta{font-family:inherit;font-size:18px;color:var(--ink)}
+
+.exp{margin-top:12px}
+.exp b{display:block}
+.mine{background:#f3f1ec;border-radius:10px;padding:8px 10px;margin-top:6px}
+.fxres{font-size:16px;margin-top:6px}
+.fxres.good{color:var(--good);font-weight:700}
+
+.w.on{border-color:var(--red);background:var(--red-bg)}
+.tapline.done .w{cursor:default;border-color:var(--line);background:#fff;padding:1px 5px}
+.w.hit{border-color:var(--good)!important;background:var(--good-bg)!important;font-weight:700}
+.w.missed{border:2px dashed var(--good)!important;font-weight:700}
+.w.bad{background:#e9edf1!important;color:var(--del)}
+.okbox{margin-top:10px;padding:10px 12px;background:var(--good-bg);border-radius:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.two>div{border-radius:12px;padding:10px 12px;background:var(--blue-light)}
+.two b{display:block;font-size:16px;color:var(--blue)}
+.pick2{display:flex;gap:8px;margin-top:8px}
+.pick2 button{flex:1;min-height:64px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;font-size:17px;line-height:1.4;padding:6px}
+.pick2 button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.rchip{display:block;width:100%;text-align:left;min-height:48px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;margin-top:8px}
+.rchip .en{font-size:18px;display:block}
+.rchip.on{background:var(--good-bg);border-color:var(--good)}
+.chip{text-align:left}
+.cs,.must u.cs{color:#b45309;font-weight:700}.cr,.must u.cr{color:#0e7a55;font-weight:700}.ce,.must u.ce{color:#6d28d9;font-weight:700}
+.n.cs,.n.cr,.n.ce{font-size:15.5px}
+.vt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+#mycard>div{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← 回課程首頁</a>
+<div class="course-id">GSAT ENGLISH · DAY 21 · 約 23 分鐘</div>
+<h1>寵物題的第一段：<br>圖片在說什麼「現象」</h1>
+<p class="sub">115 學測的題目。今天寫第一段。從今天起，架構只是參考，句子用你自己的。</p>
+
+<div class="card goal">
+<b>今天的路線</b>（每一段都會自動儲存）<br>
+① 上一課的回饋 → ② 看圖：現象和畫面 → ③ 工具箱（可用可不用）→ ④ 寫第一段 → ⑤ 重譯一句
+</div>
+
+<div class="step">01 / 5 分鐘 / 看＋點五題</div>
+<h2>一、上一課的回饋</h2>
+<div class="card praise"><ul>
+<li>12 分鐘寫了 <b>130 字</b>，沒點開句構。立場、理由、真實的經驗、結論都有，<b>內容和組織是這幾課最好的一次</b>。</li>
+<li>經驗寫得具體：討論、分工、有人當天沒來、其他人要補位。這種細節別人寫不出來。</li>
+<li>檢查時自己改了 6 個字，例如 <span class="en">force → forcing</span>。</li>
+</ul></div>
+
+<div class="card">
+<b>你說的對</b>
+<div class="note" style="margin-top:4px">你說寫得已經完整，不需要全部照架構。同意。<br>上一課系統說你缺「經驗」「所以」，是<b>系統找錯</b>：它只認固定的幾個字，你其實都寫了。<br><b>今天起改三件事：</b><br>① 架構改成「要交代的事」清單，句子用你自己的。<br>② 不再蓋起來背。<br>③ 系統找不到時只是提醒，你有寫就不用改。<br>省下來的時間，放在你現在最會掉分的地方：<b>文法準確</b>。130 字裡大約有 9 個小錯，下面挑 5 個最常見的。</div>
+</div>
+
+<div class="card">
+<b>要動手的：你自己的五個句子（用點的）</b>
+<div id="fbq"></div>
+</div>
+
+<div class="card">
+<b>其他地方（看過就好）</b>
+<div class="fixed"><div class="zh"><b>頭尾的立場要一樣</b></div>
+<div class="zh">你第一句說「不應該辦」，最後卻說「要辦的話，讓想參加的人參加」。讀的人會不知道你到底反不反對。第一句直接寫你真正的想法：</div>
+<div class="en" style="margin-top:4px">In my opinion, high schools should not <span class="fix">force every student to join</span> school fairs.</div></div>
+<div class="fixed"><div class="en">forcing everyone to join is <del>not independent</del> → <span class="fix">unfair</span></div>
+<div class="zh"><span class="en">independent</span> 是「獨立的」，用來形容人。</div></div>
+<div class="fixed"><div class="en">we <del>appointed the tasks for</del> → <span class="fix">assigned tasks to</span> everyone</div>
+<div class="zh">分配工作：<span class="en">assign … to …</span>。</div></div>
+<div class="fixed"><div class="en"><del>Owing to their wrong doing</del> → <span class="fix">Because of this</span>, other students needed to …</div></div>
+<div class="fixed"><div class="zh"><b>翻譯</b>（上一課）</div>
+<div class="en">In addition to <span class="fix">praying</span> for <span class="fix">good election results</span>, they also hope to <span class="fix">show respect for</span> local culture and <span class="fix">customs</span>.</div>
+<div class="zh"><span class="en">In addition to</span> 後面用 <span class="en">V-ing</span>。<span class="en">In addition to …, they also hope to …</span> 的句型你寫對了。</div></div>
+</div>
+
+<div class="step">02 / 5 分鐘 / 用點的</div>
+<h2>二、看圖：現象和畫面</h2>
+<div class="card">
+<span class="pt">題目</span>
+<div class="prompt" style="line-height:2">近年來養寵物的風氣在臺灣日漸普遍，而寵物在人們生活中的角色也與過去不同。請以此為主題，並參照下列圖片，寫一篇英文作文，文分兩段。第一段<span class="circ">描述這些圖片中所呈現的現象<sup>①</sup></span>；第二段則根據你自身的經驗或觀察，說明此現象的原因以及可能的影響。</div>
+<figure style="margin:10px 0 0"><img src="img/pet-left.jpg" alt="左圖" class="zoomable" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block"><figcaption class="zh" style="text-align:center">左圖（點圖放大）</figcaption></figure>
+<figure style="margin:10px 0 0"><img src="img/pet-right.jpg" alt="右圖" class="zoomable" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block"><figcaption class="zh" style="text-align:center">右圖（點圖放大）</figcaption></figure>
+<div class="note">題目要的是「<b>現象</b>」，不只是「畫面」。<br><b>畫面</b>：圖上某個人正在做什麼。<br><b>現象</b>：這些畫面合起來，說明了現在的人怎麼樣。</div>
+</div>
+
+<div class="card">
+<b>練習 1｜這句是畫面，還是現象？</b>
+<div id="phq"></div>
+<div class="tip" style="margin-bottom:0">上一課的園遊會只要寫畫面。這一題要<b>先用一句點出現象</b>，再拿畫面當證據。</div>
+</div>
+
+<div class="card">
+<b>字詞提示（看懂就好，不用背）</b>
+<div class="vt" style="display:block">
+<div><span class="en">stroller</span>　嬰兒推車</div>
+<div><span class="en">wagon</span>　拉車</div>
+<div><span class="en">feed … with a spoon</span>　用湯匙餵</div>
+<div><span class="en">pet owner</span>　飼主</div>
+<div><span class="en">family member</span>　家人</div>
+</div>
+<div class="note">想不起 <span class="en">stroller</span>，寫 <span class="en">a woman is pushing her dogs like babies</span> 也可以。</div>
+</div>
+
+<div class="card">
+<span class="n cw">觀察卡</span>
+<div>選 <b>2–3 個</b>你要拿來當證據的畫面。</div>
+<div id="obs"></div>
+</div>
+
+<div class="step">03 / 2 分鐘 / 看＋點兩題</div>
+<h2 id="frames">三、工具箱（可用可不用）</h2>
+<div class="card">
+<b>第一段要交代的三件事</b>
+<div class="rule"><span class="num">1</span><div><b>現象</b><small>一句話：現在的人怎麼對待寵物？</small></div></div>
+<div class="rule"><span class="num">2</span><div><b>畫面當證據</b><small>左圖、右圖各寫一兩個畫面。</small></div></div>
+<div class="rule"><span class="num">3</span><div><b>收尾</b><small>這些畫面說明寵物現在是什麼角色。</small></div></div>
+<div class="note">順序和句子你自己決定。下面三句是工具，覺得好用才用。</div>
+</div>
+<div class="card pat"><span class="pt">工具 1｜把 A 當成 B</span>
+<div class="en must">treat <u class="cw">A</u> like <u class="cw">B</u></div>
+<div class="en" style="margin-top:6px">More and more people treat <span class="cw">their pets</span> like <span class="cw">their own children</span>.</div></div>
+<div class="card pat"><span class="pt">工具 2｜就像…一樣</span>
+<div class="en must">…, just like <u class="cw">名詞</u></div>
+<div class="en" style="margin-top:6px">A woman is pushing her dogs in a stroller, just like <span class="cw">a mother with her baby</span>.</div></div>
+<div class="card pat"><span class="pt">工具 3｜不再只是…，已經變成…</span>
+<div class="en must">Pets are no longer just <u class="cw">animals</u>. They have become <u class="cw">family members</u>.</div>
+<div class="zh"><span class="en">have become</span>：have ＋ 過去分詞。</div></div>
+<div class="card">
+<div id="skq"></div>
+</div>
+
+<section id="write">
+<div class="step">04 / 9 分鐘 / 打字</div>
+<h2>四、寫第一段</h2>
+<p class="sub">約 80–100 字。交代三件事：<b>現象、兩張圖的畫面、收尾</b>。原因和影響留到第二段。</p>
+<div class="dock">
+<div class="zh" id="live" style="text-align:center;font-weight:700;margin:0 0 6px">目前 0 字 ／ 目標 80–100 字</div>
+<div class="tabs">
+<button data-p="p1">圖片</button><button data-p="p3">我的卡</button><button data-p="p4">工具箱</button><button data-p="p5">字詞</button>
+</div>
+<div class="pane" id="p1"><img src="img/pet-left.jpg" alt="左圖" class="zoomable" style="width:100%;border-radius:10px;display:block"><img src="img/pet-right.jpg" alt="右圖" class="zoomable" style="width:100%;border-radius:10px;display:block;margin-top:6px"><div class="zh">第一段：描述這些圖片中所呈現的現象。</div></div>
+<div class="pane" id="p3"><div id="mycard"></div></div>
+<div class="pane" id="p4">
+<div class="zh">三件事：現象 → 畫面當證據 → 收尾。</div>
+<div class="en must" style="margin-top:4px">treat <u class="cw">A</u> like <u class="cw">B</u></div>
+<div class="en must" style="margin-top:4px">…, just like <u class="cw">名詞</u></div>
+<div class="en must" style="margin-top:4px">Pets are no longer just animals. They have become family members.</div>
+</div>
+<div class="pane" id="p5"><div class="vt en"><span>stroller 推車</span><span>wagon 拉車</span><span>feed 餵</span><span>spoon 湯匙</span><span>pet owner 飼主</span><span>family member 家人</span><span>carry 抱／背</span></div></div>
+</div>
+<div class="card">
+<textarea id="essay" rows="9" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="用你自己的句子開始寫" style="margin-top:0"></textarea>
+<div class="count"><span id="wc">0</span> 個英文單字（建議 80–100 字）</div>
+</div>
+
+<div class="card">
+<b>寫完了，讓系統提醒一下</b>
+<div class="zh">它只認得一部分說法。<b>這是提醒，不是規定</b>：它說找不到，但你有寫，就不用改。</div>
+<button class="btn" id="covGo" type="button" style="margin-top:8px">寫完了，對一下</button>
+<div id="cover" style="margin-top:8px"></div>
+</div>
+
+<div class="card check">
+<b>自己找錯：只看這四樣，有錯直接在上面改</b>
+<label><input type="checkbox" data-k="c1"><span><b>名詞</b>：一個還是很多個？<span class="en">every / each</span> 後面用單數；<span class="en">work、information、food</span> 不加 s。</span></label>
+<label><input type="checkbox" data-k="c2"><span><b>動詞配主詞</b>：<span class="en">a woman is</span>、<span class="en">two people are</span>、<span class="en">every owner wants</span>。</span></label>
+<label><input type="checkbox" data-k="c3"><span><b>a / an</b>：看後面那個字開頭的音。</span></label>
+<label><input type="checkbox" data-k="c4"><span><b>拼字</b>：從最後一個字往前讀。</span></label>
+<div class="zh" id="diffMsg" style="margin-top:8px"></div>
+</div>
+</section>
+
+<div class="step">05 / 4 分鐘 / 打字</div>
+<h2>五、重譯一句</h2>
+<p class="sub">Day19 寫過的那一句（115 學測第 2 題），昨天看過訂正。<b>不要往回翻</b>，看看改過的地方記住了沒。</p>
+<div class="card">
+<b>他們將學生依英語能力分成不同組別，進行多樣的聽、說活動。</b>
+<textarea id="tr" rows="4" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="They …"></textarea>
+<button class="btn" id="trGo" style="margin-top:10px">寫好了，看解析</button>
+<div class="msg" id="trMsg"></div>
+<div id="trAns" style="display:none">
+<div class="fixed"><div class="zh">參考譯法（老師寫的，不是官方答案；寫法不只一種）</div>
+<div class="en">They <span class="fix">divide</span> students into different groups according to <span class="fix">their</span> English ability <span class="fix">and</span> do various <span class="fix">listening and speaking activities</span>.</div></div>
+<div class="note">上次錯的四個地方，這次寫對的打勾：</div>
+<div class="check">
+<label><input type="checkbox" data-k="t1"><span><span class="en">divide</span>：現在式（上次寫 <span class="en">divided</span>）。</span></label>
+<label><input type="checkbox" data-k="t2"><span><span class="en">their English ability</span>（上次寫 <span class="en">the</span>）。</span></label>
+<label><input type="checkbox" data-k="t3"><span><span class="en">and do</span>：兩個動作用 <span class="en">and</span> 接（上次只用逗號）。</span></label>
+<label><input type="checkbox" data-k="t4"><span><span class="en">listening and speaking activities</span>（上次寫 <span class="en">activities of …</span>）。</span></label>
+</div>
+</div>
+</div>
+
+<div class="card">
+<b>交給老師</b>
+<div class="btns"><button class="btn" id="copy">複製我的作答</button><button class="btn ghost" id="export">匯出 TXT</button></div>
+<div class="msg" id="msg"></div>
+<div class="zh">作答只暫存在這個瀏覽器，完成後請複製貼到 LINE。對這一課的做法有意見，也可以一起傳。</div>
+</div>
+
+<div class="card">
+<b>交出後再看：第一段參考寫法</b>
+<div class="zh">這不是唯一答案，你的寫法可以完全不同。</div>
+<button class="show">看參考寫法</button><div class="ans"><div class="en">The pictures show that more and more people treat their pets like their own children. In the picture on the left, a woman is pushing two dogs in a stroller, just like the man pulling his two children in a wagon. Two other people are carrying their dogs on their shoulders. In the picture on the right, a couple is feeding their dog with a spoon, and another dog is wearing clothes, just like the parents taking care of their baby and son. Pets are no longer just animals. They have become family members.</div></div>
+</div>
+
+<p class="foot">Day 21｜現象一句 → 兩張圖的畫面當證據 → 收尾。句子用自己的。</p>
+</div>
+<div class="zoom" id="zoom"><img alt=""><div class="x">點一下任何地方關閉</div></div>
+<script>
+(function(){
+var KEY='gsat-day21-v1',data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function words(v){return v.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g)||[]}
+function count(v){return words(v).length}
+
+var zoom=document.getElementById('zoom');
+document.querySelectorAll('.zoomable').forEach(function(im){im.addEventListener('click',function(){zoom.firstChild.src=im.src;zoom.classList.add('open')})});
+zoom.addEventListener('click',function(){zoom.classList.remove('open')});
+
+function quiz(boxId,list,doneKey,missKey){
+  data[doneKey]=data[doneKey]||{};data[missKey]=data[missKey]||0;
+  var box=document.getElementById(boxId);
+  list.forEach(function(o){
+    var q=el('div','q');q.appendChild(el('div',o.zh?null:'en',o.q));
+    var cs=el('div','chips'),why=el('span','why');why.style.display='none';
+    o.o.forEach(function(t,i){
+      var c=el('button','chip',t);c.type='button';
+      if(data[doneKey][o.k]&&i===o.a){c.classList.add('on');why.textContent='✓ '+o.w;why.style.display='block'}
+      c.addEventListener('click',function(){
+        if(data[doneKey][o.k])return;
+        if(i===o.a){data[doneKey][o.k]=true;c.classList.add('on');why.textContent='✓ '+o.w}
+        else{data[missKey]++;c.classList.add('miss');why.textContent='再想一下。'}
+        why.style.display='block';save();
+      });
+      cs.appendChild(c);
+    });
+    q.appendChild(cs);q.appendChild(why);box.appendChild(q);
+  });
+}
+var FB=[
+ {k:'f1',q:'The main reason is that not every ____ to join it.',o:['students want','student wants','student want'],a:1,w:'every 後面用單數名詞，動詞也跟著加 s：every student wants。'},
+ {k:'f2',q:'We should ____ their choice.',o:['respect for','respect'],a:1,w:'respect 當動詞直接接受詞。當名詞才加 for：show respect for …（今天的翻譯訂正就是這個）。'},
+ {k:'f3',q:'For example, my class ____ food and drinks for the school anniversary.',o:['had prepared','prepared'],a:1,w:'單純講過去的事，用過去式就好。had ＋ 過去分詞只用在「比另一件過去的事更早」。'},
+ {k:'f4',q:'Other students needed to help them finish their ____.',o:['works','work'],a:1,w:'work（工作）不可數，不加 s。'},
+ {k:'f5',q:'High school students have ____ to make decisions.',o:['abilities','the ability','ability'],a:1,w:'have the ability to ＋ 原形。Day17 也寫過 have ability，少了 the。'}
+];
+quiz('fbq',FB,'fb','fbMiss');
+
+/* 畫面還是現象 */
+var PH=[
+ ['A woman is pushing two dogs in a stroller.',0],
+ ['More and more people treat their pets like their own children.',1],
+ ['A couple is feeding a dog with a spoon.',0],
+ ['Pets have become family members in many homes.',1]
+];
+data.ph=data.ph||{};data.phMiss=data.phMiss||0;
+var phBox=document.getElementById('phq');
+PH.forEach(function(s,i){
+  var row=el('div','item');row.appendChild(el('div','t en',s[0]));
+  var seg=el('div','seg');
+  [['畫面',0],['現象',1]].forEach(function(x){
+    var b=el('button',null,x[0]);b.type='button';if(x[1]===s[1])b.className='right';
+    b.addEventListener('click',function(){
+      if(data.ph[i]===s[1])return;
+      data.ph[i]=x[1];if(x[1]!==s[1])data.phMiss++;save();paint();
+    });
+    seg.appendChild(b);
+  });
+  function paint(){
+    var v=data.ph[i];row.classList.toggle('ok',v===s[1]);row.classList.toggle('no',v!=null&&v!==s[1]);
+    seg.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',v===j)});
+  }
+  row.appendChild(seg);phBox.appendChild(row);paint();
+});
+
+/* 觀察卡 */
+var OB=[
+ ['a woman is pushing two dogs in a stroller','左圖：女生用推車推兩隻狗'],
+ ['a man is pulling two children in a wagon','左圖：爸爸用拉車拉兩個小孩'],
+ ['two people are carrying their dogs on their shoulders','左圖：兩個人把狗背在肩上'],
+ ['parents are feeding their baby with a bottle','右圖：爸媽用奶瓶餵寶寶'],
+ ['a couple is feeding their dog with a spoon','右圖：一對男女用湯匙餵狗'],
+ ['a dog is wearing clothes','右圖：狗穿著衣服']
+];
+data.ob=data.ob||{};
+var obBox=document.getElementById('obs'),mycard=document.getElementById('mycard');
+function pickedO(){return OB.filter(function(o,i){return data.ob[i]})}
+function drawCard(){
+  mycard.innerHTML='';
+  var p=pickedO();
+  if(!p.length){mycard.appendChild(el('div','zh','（還沒選畫面）'));return}
+  p.forEach(function(o){var d=el('div');d.appendChild(el('span','en',o[0]));d.appendChild(el('span','zh','　'+o[1]));mycard.appendChild(d)});
+}
+OB.forEach(function(o,i){
+  var b=el('button','rchip'+(data.ob[i]?' on':''));b.type='button';
+  b.appendChild(el('span','en',o[0]));b.appendChild(el('span','zh',o[1]));
+  b.addEventListener('click',function(){
+    if(!data.ob[i]&&pickedO().length>=3)return;
+    data.ob[i]=!data.ob[i];b.classList.toggle('on',!!data.ob[i]);save();drawCard();
+  });
+  obBox.appendChild(b);
+});
+drawCard();
+
+var SK=[
+ {k:'s1',q:'More and more people treat their pets ____ their own children.',o:['like','same','to'],a:0,w:'treat A like B：把 A 當成 B。'},
+ {k:'s2',q:'Pets have ____ family members.',o:['become','became','becoming'],a:0,w:'have ＋ 過去分詞。become 的過去分詞還是 become。'}
+];
+quiz('skq',SK,'sk','skMiss');
+
+/* 寫作：提醒，不是規定 */
+var COV=[['現象（一句點出來）',/\bmore and more\b|\btreat\w*\b|\blike (their|a|his|her|our) (own )?(child|children|kid|kids|bab)|\bfamily members?\b|\brole\b|\bphenomenon\b|\btrend\b|\bbecom(e|es|ing)\b|\bbecame\b|\bcommon\b|\bpopular\b|\bsame way\b|\bas if\b/i,'系統沒找到「現象」的句子。'],
+ ['左圖的畫面',/\bleft\b|\bfirst picture\b|\bpark\b|\bstroller\b|\bwagon\b|\bpush\w*\b|\bpull\w*\b|\bshoulders?\b|\boutdoors?\b|\boutside\b/i,'系統沒找到左圖的畫面。'],
+ ['右圖的畫面',/\bright\b|\bsecond picture\b|\bother picture\b|\bfeed\w*\b|\bspoon\b|\bcloth\w*\b|\bbaby\b|\bbottle\b|\bat home\b|\bindoors?\b|\btable\b/i,'系統沒找到右圖的畫面。']];
+var RULES=[[/\bevery (students|pets|owners|families|dogs|cats|children|people|parents|kids)\b/i,'every 後面的名詞'],
+ [/\bmore and more (owner|family|student|person|couple|parent)\b/i,'more and more 後面的名詞'],
+ [/\b(is|are) (push|pull|feed|carry|hold|walk|wear|take|treat|help|sit|play)\b/i,'is / are 後面的動詞'],
+ [/\bpictures? show that\b[^.]*\b(people|owners) (treats|takes|sees)\b/i,'主詞和動詞的配合'],
+ [/\b(have|has) (became|becoming)\b/i,'have / has 後面的動詞'],
+ [/\btheir works\b|\binformations\b|\bhomeworks\b|\bfoods\b/i,'不可數名詞的 s'],
+ [/\ba (?!one\b|once\b)[aeio][a-z]+/,'a / an'],
+ [/(^|\s)i(\s|')/,'I 的大小寫']];
+var SOFT=/\bthe (main )?reason\b|\bin my opinion\b|\bI (think|once|believe)\b|\binfluence\b|\beffects?\b/i;
+var covBox=document.getElementById('cover'),ta=document.getElementById('essay'),wc=document.getElementById('wc'),live=document.getElementById('live');
+function sents(v){return (v.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(function(x){return x})}
+function flags(v){var out=[];sents(v).forEach(function(s,i){RULES.forEach(function(r){if(r[0].test(s))out.push('第 '+(i+1)+' 句：'+r[1])})});return out}
+function drawCover(){
+  var v=ta.value,miss=0;covBox.innerHTML='';
+  COV.forEach(function(c){
+    var ok=c[1].test(v);if(!ok)miss++;
+    var row=el('div','item '+(ok?'ok':''));row.appendChild(el('div','t',c[0]+(ok?'':'　？')));
+    if(!ok)row.appendChild(el('div','zh',c[2]+'如果你用別的說法寫了，就不用改。'));
+    covBox.appendChild(row);
+  });
+  var fl=flags(v),n=count(v);
+  if(fl.length){var w=el('div','res');w.style.color='#b3261e';w.textContent='文法可能有問題：'+fl.join('；')+'。自己找出來看看。';covBox.appendChild(w)}
+  if(SOFT.test(v))covBox.appendChild(el('div','res','提醒：原因、影響和你的看法是第二段的內容。如果你只是在描述圖片，就不用改。'));
+  covBox.appendChild(el('div','res','共 '+sents(v).length+' 句、'+n+' 個字。'+(n<80?'字數還不到 80，可以再加一個畫面。':'')+' 拼字和名詞的 s 系統看不完整，要自己檢查。'));
+  return [miss,fl.length];
+}
+document.getElementById('covGo').addEventListener('click',function(){
+  var v=ta.value.trim();
+  if(!v){covBox.textContent='先寫完再按。';return}
+  var m=drawCover();data.covPress=(data.covPress||0)+1;
+  if(data.draft1==null){data.draft1=v;data.covFirstMiss=m[0];data.flagFirst=flags(v).join('；')||'無';data.wCov=Date.now()}
+  data.covShown=true;save();drawDiff();
+});
+function lcs(a,b){var m=a.length,n=b.length,p=[],i,j,c;for(j=0;j<=n;j++)p[j]=0;
+  for(i=1;i<=m;i++){c=[0];for(j=1;j<=n;j++)c[j]=a[i-1]===b[j-1]?p[j-1]+1:Math.max(p[j],c[j-1]);p=c}return p[n]}
+function diffN(){if(data.draft1==null)return null;var a=words(data.draft1),b=words(ta.value);return Math.max(a.length,b.length)-lcs(a,b)}
+function drawDiff(){var d=diffN(),m=document.getElementById('diffMsg');m.textContent=d==null?'':(d===0?'按下「寫完了」之後，你還沒有改任何字。':'按下「寫完了」之後，你改了 '+d+' 個字。')}
+var tabs=document.querySelectorAll('.dock .tabs button');
+tabs.forEach(function(b){
+  b.addEventListener('click',function(){
+    var id=b.getAttribute('data-p'),open=!document.getElementById(id).classList.contains('open');
+    document.querySelectorAll('.dock .pane').forEach(function(p){p.classList.remove('open')});
+    tabs.forEach(function(x){x.classList.remove('on')});
+    if(open){document.getElementById(id).classList.add('open');b.classList.add('on');
+      if(id==='p4'){data.peek=(data.peek||0)+1;save()}if(id==='p5'){data.peekW=(data.peekW||0)+1;save()}}
+  });
+});
+document.querySelectorAll('.show').forEach(function(b){
+  if(b.id||b.nextElementSibling==null||!b.nextElementSibling.classList.contains('ans'))return;
+  var label=b.textContent;
+  b.addEventListener('click',function(){var a=b.nextElementSibling,open=a.classList.toggle('open');b.textContent=open?'收起':label});
+});
+if(data.essay)ta.value=data.essay;wc.textContent=count(ta.value);
+function drawLive(){var n=count(ta.value);live.textContent='目前 '+n+' 字 ／ 目標 80–100 字'+(n>=80?'　✓':'');live.style.color=n>=80?'#0e7a55':''}
+drawLive();
+ta.addEventListener('focus',function(){if(!data.wStart){data.wStart=Date.now();save()}});
+ta.addEventListener('input',function(){
+  var now=Date.now();if(!data.wStart)data.wStart=now;
+  if(data.wLast&&now-data.wLast<60000)data.wActive=(data.wActive||0)+(now-data.wLast);
+  data.wLast=now;data.essay=ta.value;save();wc.textContent=count(ta.value);drawLive();drawDiff()});
+if(data.covShown){drawCover();drawDiff()}
+document.querySelectorAll('.check input').forEach(function(c){
+  var k=c.getAttribute('data-k');c.checked=!!data[k];
+  c.addEventListener('change',function(){data[k]=c.checked;save()});
+});
+
+/* 重譯 */
+var tr=document.getElementById('tr'),trAns=document.getElementById('trAns'),trMsg=document.getElementById('trMsg'),trGo=document.getElementById('trGo');
+if(data.tr)tr.value=data.tr;
+function lockTr(){tr.readOnly=true;tr.style.background='#f3f1ec';trAns.style.display='block';trGo.style.display='none'}
+if(data.trFirst!=null)lockTr();
+tr.addEventListener('input',function(){if(data.trFirst==null){data.tr=tr.value;save()}});
+trGo.addEventListener('click',function(){
+  if(!tr.value.trim()){trMsg.textContent='先寫一次再看解析，寫不完整也沒關係。';return}
+  data.trFirst=tr.value.trim();save();trMsg.textContent='';lockTr();
+});
+
+function ms(x){x=Math.round(x/1000);return Math.floor(x/60)+' 分 '+(x%60)+' 秒'}
+function output(){
+  var tm=!data.wStart?'未開始':('開始 '+new Date(data.wStart).toLocaleString('zh-TW',{hour12:false})+'；到第一次按「寫完了」'+(data.wCov?ms(data.wCov-data.wStart):'（未按）')+'；到最後一次輸入 '+(data.wLast?ms(data.wLast-data.wStart):'0')+'；其中連續打字約 '+ms(data.wActive||0)+'（停頓超過 1 分鐘不計）');
+  var fd=FB.filter(function(o){return data.fb[o.k]}).length,sd=SK.filter(function(o){return data.sk[o.k]}).length;
+  var pd=PH.filter(function(s,i){return data.ph[i]===s[1]}).length;
+  var tp=['t1','t2','t3','t4'].filter(function(k){return data[k]}).length;
+  var n=['c1','c2','c3','c4'].filter(function(k){return data[k]}).length;
+  var cur=ta.value.trim(),dn=diffN(),nowMiss=COV.filter(function(c){return !c[1].test(cur)}).map(function(c){return c[0]}),nowFl=flags(cur);
+  var cov=data.draft1==null?'未按「寫完了，對一下」':('共按 '+(data.covPress||0)+' 次；第一次按時系統沒找到 '+data.covFirstMiss+' 項、文法提示：'+data.flagFirst+'；目前'+(nowMiss.length?'系統沒找到：'+nowMiss.join('、'):'三項都找到')+'、文法提示：'+(nowFl.join('；')||'無')+'（系統只認部分說法，沒找到不代表沒寫）');
+  var d1=(data.draft1!=null&&data.draft1!==cur)?'\n\n【第一次寫完時的版本（系統自動留存）】\n'+data.draft1:'';
+  return 'Day21｜學生作答\n題目：寵物在生活中的角色（115 學測，第一段）\n\n【上一課回饋｜自己的五個句子】\n完成 '+fd+' / '+FB.length+'，點錯 '+data.fbMiss+' 次\n\n【畫面還是現象】\n答對 '+pd+' / '+PH.length+'，點錯 '+data.phMiss+' 次\n\n【觀察卡】\n'+(pickedO().map(function(o){return o[0]}).join(' / ')||'（未選）')+'\n\n【工具箱兩題】\n完成 '+sd+' / '+SK.length+'，點錯 '+data.skMiss+' 次\n\n【第一段英文】\n'+(cur||'（未作答）')+'\n\n字數：'+count(ta.value)+'\n寫作時間（系統記錄）：'+tm+'\n寫作時點開「工具箱」：'+(data.peek||0)+' 次；點開「字詞」：'+(data.peekW||0)+' 次\n系統比對：'+cov+'\n檢查後更動（系統比對）：'+(dn==null?'無法比對':dn+' 個字')+'\n四項檢查已勾選：'+n+' / 4'+d1+'\n\n【重譯｜首答（未看解析）】\n'+(data.trFirst||'（未作答）')+'\n上次錯的四處，自評這次寫對：'+tp+' / 4';
+}
+window.__day21out=output;
+var msg=document.getElementById('msg');
+function fallback(v){var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+function copyText(v){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(v).then(function(){return true},function(){return fallback(v)})}
+  return Promise.resolve(fallback(v));
+}
+document.getElementById('copy').addEventListener('click',function(){
+  copyText(output()).then(function(ok){msg.textContent=ok?'已複製，請貼到 LINE 傳給老師。':'無法自動複製，請改用匯出 TXT 或手動選取。'});
+});
+document.getElementById('export').addEventListener('click',function(){
+  var blob=new Blob(['﻿'+output()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='Day21_我的作答.txt';document.body.appendChild(a);a.click();a.remove();
+  msg.textContent='已匯出 Day21_我的作答.txt。';
+});
+})();
+</script>
+</body>
+</html>
