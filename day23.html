@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfaf7">
+<title>Day23｜圖表題第一段：零用錢</title>
+<style>
+:root{--ink:#1b2733;--muted:#566473;--blue:#0f5f8c;--blue-light:#e6f2f9;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--red:#c81e2d;--red-bg:#fdf1f1;--del:#7b8794;--warn:#fff3d6;--good:#0e7a55;--good-bg:#eaf7f1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.85}
+button,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 90px}
+a{color:var(--blue)}
+a.back{font-size:16px;text-decoration:none}
+.course-id{font-weight:800;letter-spacing:.08em;color:var(--blue);font-size:13.5px;margin-top:12px}
+h1{font-size:26px;line-height:1.4;margin:4px 0 8px}
+.sub{color:var(--muted);font-size:17px;margin:4px 0 14px}
+.step{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.06em;margin-top:40px}
+h2{font-size:22px;line-height:1.45;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(27,39,51,.04)}
+.goal{background:var(--blue-light);border-color:#c3deee}
+.praise{background:var(--good-bg);border-color:#c4e6d6}
+.praise li{margin-bottom:6px}
+ul{padding-left:22px;margin:6px 0}
+.tip{background:var(--warn);border-left:5px solid #e0a43a;border-radius:10px;padding:10px 13px;font-size:17.5px;margin:12px 0}
+.legend{font-size:16px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px}
+/* 英文：手機上用無襯線、字放大 */
+.en{font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;font-size:20px;line-height:1.75;letter-spacing:.005em;color:#000}
+.fix{color:var(--red);font-weight:400}
+del{color:var(--del);text-decoration-thickness:1.5px}
+.must{color:var(--red);font-weight:700}
+.must u,.en u{text-decoration-thickness:2px;text-underline-offset:4px}
+.must u{color:#000}
+.zh{font-size:16.5px;color:var(--muted)}
+.n{display:inline-block;font-size:13.5px;font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:2px}
+.fixed{margin-top:10px;padding:10px 12px;background:var(--red-bg);border-radius:12px}
+.note{font-size:17px;line-height:1.8;color:#2a3a49;margin-top:10px}
+.note .en{font-size:18px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rule:last-child{border-bottom:0}
+.num{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin-top:3px}
+.rule b{display:block}
+.rule small{font-size:16.5px;color:var(--muted);display:block;line-height:1.7}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:first-child{padding-top:0}.q:last-child{border-bottom:0;padding-bottom:0}
+.show{display:block;margin-top:10px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:9px 18px;font-size:17px;font-weight:700;min-height:44px}
+.ans{display:none;margin-top:10px;background:var(--red-bg);border-radius:12px;padding:11px 13px}
+.ans.open{display:block}
+.why{color:#2a3a49;font-size:16.5px;display:block;margin-top:4px;line-height:1.7}
+.pt{display:inline-block;font-size:13.5px;font-weight:700;color:var(--blue);background:var(--blue-light);border-radius:999px;padding:2px 11px;margin-bottom:6px}
+.pat .zh{margin-top:6px}
+textarea{width:100%;border:1.5px solid #a9bac7;border-radius:12px;padding:12px;font-size:19px;line-height:1.7;font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;color:#000;background:#fff;resize:vertical;margin-top:8px}
+textarea:focus{outline:3px solid #0f5f8c33;border-color:var(--blue)}
+.count{font-size:15px;color:var(--muted);text-align:right}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:17.5px;border-bottom:1px dashed var(--line)}
+.check label:last-child{border-bottom:0}
+.check input{width:24px;height:24px;flex:none;margin-top:5px;accent-color:var(--blue)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:12px 20px;font-size:18px;min-height:48px}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.msg{font-size:16px;color:var(--good);min-height:1.7em;margin-top:6px}
+.foot{font-size:15px;color:var(--muted);margin-top:30px;text-align:center}
+.tapline{line-height:2.3}
+.w{display:inline-block;color:#000;padding:1px 5px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tapline.done .w{border-color:transparent;background:none;cursor:default;padding:1px 0}
+.w.hit{background:var(--red-bg)!important}
+.w.miss{background:#e9edf1;color:var(--del)}
+
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg button{flex:1;min-height:42px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:10px;font-size:16px;padding:4px 2px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.item{padding:10px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item.ok .t::after{content:" ✓";color:var(--good);font-weight:800}
+.item.no .t::after{content:" ✗";color:var(--red);font-weight:800}
+.item.no .seg button.right{outline:3px solid #0e7a5566}
+.ph{display:inline-block;padding:0 3px;margin:0 -1px;border:2.5px solid transparent;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1.5}
+.ph.on{border-color:var(--red)}
+.ph.hit{border-color:var(--good);font-weight:700}
+.ph.okay{border-color:#8aa0b3}
+.ph.bad{border-color:#c9cfd6;color:var(--del)}
+.ph.missed{border:2.5px dashed var(--good);font-weight:700}
+.circ{display:inline-block;padding:0 5px;border:2.5px solid var(--red);border-radius:50%;line-height:1.5}
+.circ sup,.ph sup{color:var(--red);font-weight:800;font-size:13px;margin-left:1px}
+.prompt{font-size:19px;line-height:2.3}
+.seg.nums button{min-width:0;font-size:17px}
+.res{font-size:16.5px;margin-top:8px;color:#2a3a49}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-height:44px;border:1.5px solid #a9bac7;background:#fff;color:#000;border-radius:12px;padding:6px 12px;font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;font-size:18px}
+.chip.on{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.chip.miss{background:#e9edf1;color:var(--del);text-decoration:line-through}
+.chip.used{opacity:.35}
+.built{min-height:64px;border:1.5px dashed #a9bac7;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff}
+.pics{display:flex;gap:8px}
+.pics figure{flex:1;margin:0}
+.pics img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.pics figcaption{font-size:14.5px;color:var(--muted);text-align:center}
+.dock{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.dock .tabs{display:flex;gap:6px}
+.dock .tabs button{flex:1;min-height:42px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;font-size:15.5px;font-weight:700;padding:2px}
+.dock .tabs button.on{background:var(--blue);color:#fff}
+.dock .pane{display:none;max-height:40vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:16.5px}
+.dock .pane.open{display:block}
+.dock .pane .en{font-size:17.5px;line-height:1.6}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:none;align-items:center;justify-content:center;padding:8px}
+.zoom.open{display:flex}
+.zoom img{max-width:100%;max-height:100%}
+.cw,.must u.cw{color:#b45309;font-weight:700}
+.cd,.must u.cd{color:#0e7a55;font-weight:700}
+.cp,.must u.cp{color:#6d28d9;font-weight:700}
+.cf,.must u.cf{color:#0f5f8c;font-weight:700}
+.n .cw,.n .cd,.n .cp,.n .cf{font-size:15.5px}
+.stickpics{position:sticky;top:0;z-index:4;background:var(--bg);padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.stickpics img{max-height:118px;object-fit:cover}
+.stickpics .zh{font-size:14px;text-align:center;margin-top:2px}
+.zoom{flex-direction:column}
+.zoom .x{color:#fff;font-size:17px;margin-top:10px;border:1.5px solid #fff;border-radius:999px;padding:6px 18px}
+.legend2{font-size:16px;margin-top:6px}
+.rate{display:flex;gap:8px;margin-top:8px}
+.rate button{flex:1;min-height:42px;border:1.5px solid #a9bac7;background:#fff;border-radius:10px;font-size:16px}
+.rate button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:8px}
+.stepper button{width:52px;height:48px;border-radius:12px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-size:24px;font-weight:700}
+.stepper span{font-size:26px;font-weight:800;min-width:36px;text-align:center}
+.zhta{font-family:inherit;font-size:18px;color:var(--ink)}
+
+.exp{margin-top:12px}
+.exp b{display:block}
+.mine{background:#f3f1ec;border-radius:10px;padding:8px 10px;margin-top:6px}
+.fxres{font-size:16px;margin-top:6px}
+.fxres.good{color:var(--good);font-weight:700}
+
+.w.on{border-color:var(--red);background:var(--red-bg)}
+.tapline.done .w{cursor:default;border-color:var(--line);background:#fff;padding:1px 5px}
+.w.hit{border-color:var(--good)!important;background:var(--good-bg)!important;font-weight:700}
+.w.missed{border:2px dashed var(--good)!important;font-weight:700}
+.w.bad{background:#e9edf1!important;color:var(--del)}
+.okbox{margin-top:10px;padding:10px 12px;background:var(--good-bg);border-radius:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.two>div{border-radius:12px;padding:10px 12px;background:var(--blue-light)}
+.two b{display:block;font-size:16px;color:var(--blue)}
+.pick2{display:flex;gap:8px;margin-top:8px}
+.pick2 button{flex:1;min-height:64px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;font-size:17px;line-height:1.4;padding:6px}
+.pick2 button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.rchip{display:block;width:100%;text-align:left;min-height:48px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;margin-top:8px}
+.rchip .en{font-size:18px;display:block}
+.rchip.on{background:var(--good-bg);border-color:var(--good)}
+.chip{text-align:left}
+.cs,.must u.cs{color:#b45309;font-weight:700}.cr,.must u.cr{color:#0e7a55;font-weight:700}.ce,.must u.ce{color:#6d28d9;font-weight:700}
+.n.cs,.n.cr,.n.ce{font-size:15.5px}
+.vt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+#mycard>div{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← 回課程首頁</a>
+<div class="course-id">GSAT ENGLISH · DAY 23 · 約 26 分鐘</div>
+<h1>第一次寫圖表題：<br>從一堆數字裡挑出重點</h1>
+<p class="sub">圖片題是描述畫面，圖表題是描述數字。今天只寫第一段。</p>
+
+<div class="card goal">
+<b>今天的路線</b>（每一段都會自動儲存）<br>
+① 上一課的回饋 → ② 拆題＋讀圖表 → ③ 工具箱（可用可不用）→ ④ 寫第一段 → ⑤ 翻譯一句
+</div>
+
+<div class="step">01 / 4 分鐘 / 看＋點五題</div>
+<h2>一、上一課的回饋</h2>
+<div class="card praise"><ul>
+<li>9 分 47 秒寫了 113 字，速度回來了，工具箱一次都沒點開。</li>
+<li>原因和影響都有。「寵物生病 → 醫療費比人還貴 → 養不起可能被虧待」是你自己推出來的，一步接一步，很有說服力。</li>
+<li>回饋五題全對；系統提醒之後，自己把 <span class="en">a pets</span>、<span class="en">a children</span> 改掉了。</li>
+</ul></div>
+
+<div class="card">
+<b>最重要的一件事：題目要的「觀察」沒寫進去</b>
+<div class="zh">題目要求「根據你的經驗或觀察」。你在卡片上寫了「路上溜狗的人變多了」，英文段落裡卻沒有出現。<span class="en">For example</span> 後面寫的是假設的情況，不是你看到的事。系統看到 <span class="en">For example</span> 就打勾，是系統判斷錯了。</div>
+<div class="fixed"><div class="zh">其實一句就夠：</div>
+<div class="en"><span class="fix">From my observation, more and more people are walking their dogs on the street.</span></div></div>
+<div class="note">漏掉題目要的東西，是作文最常見的扣分。寫完前，回頭對一次題目。今天第四段的檢查，第一項就是這個。</div>
+</div>
+
+<div class="card">
+<b>要動手的：你自己的五個句子（用點的）</b>
+<div class="zh">點錯沒關係，看完說明再點。</div>
+<div id="fbq"></div>
+</div>
+
+<div class="card">
+<b>其他地方（看過就好）</b>
+<div class="fixed"><div class="en">it might cost a lot of money because <del>its cost is higher than human</del> → <span class="fix">it costs more than treating a human</span></div>
+<div class="zh">要比的是「看寵物的病」和「看人的病」，不是「寵物」和「人」。</div></div>
+<div class="fixed"><div class="en">If people <del>can not</del> <span class="fix">cannot</span> make sure that they can afford <span class="fix">it</span>, …</div>
+<div class="zh"><span class="en">cannot</span> 寫成一個字。<span class="en">afford</span> 後面要接「負擔得起什麼」。</div></div>
+<div class="fixed"><div class="zh"><b>翻譯</b></div>
+<div class="en">the record-breaking low <span class="fix">temperatures</span> <span class="fix">at the beginning of this year</span> in <span class="fix">the</span> US <span class="fix">were</span> related to global warming</div>
+<div class="zh">「年初」是 <span class="en">at the beginning of</span>；美國要加 <span class="en">the</span>；年初的事用過去式 <span class="en">were</span>。今天的翻譯就是這題的下一句。</div></div>
+</div>
+
+<div class="step">02 / 6 分鐘 / 看＋點</div>
+<h2>二、拆題＋讀圖表</h2>
+<div class="card">
+<span class="pt">題目（111 北模）</span>
+<div class="prompt" style="line-height:2">下圖呈現的是一項針對日本高中生的零用錢用途的調查與統計結果。請依據圖表內容寫一篇英文作文，文長至少 120 個單詞。文分兩段，<span class="circ">第一段描述該圖表所呈現之現象<sup>①</sup></span>；第二段請以自己為例，說明你平時如何使用零用錢，以及在用途上與圖表之異同，並說明其理由。</div>
+<div class="note">今天只寫第一段，第二段（拿自己比較）下一課寫。</div>
+<figure style="margin:10px 0 0"><img src="img/allowance.jpg" alt="日本高中生的零用錢用途長條圖" class="zoomable" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block"><figcaption class="zh" style="text-align:center">點圖放大</figcaption></figure>
+</div>
+
+<div class="card">
+<b>圖上的中文，英文怎麼說</b>
+<div class="vt">
+<span>零用錢 <span class="en">pocket money</span> / <span class="en">allowance</span></span>
+<span>調查 <span class="en">survey</span></span>
+<span>長條圖 <span class="en">bar chart</span></span>
+</div>
+<div style="margin-top:8px">
+<div>交友（聚餐、出遊）<span class="en">socializing with friends (eating out, going on trips)</span></div>
+<div>興趣（遊戲、音樂、追星）<span class="en">hobbies (games, music, following idols)</span></div>
+<div>零食 <span class="en">snacks</span>　·　儲蓄 <span class="en">saving money</span></div>
+<div>流行、化妝品、美容 <span class="en">fashion and beauty products</span></div>
+<div>交通費 <span class="en">transportation</span>　·　學習（買參考書）<span class="en">studying (buying reference books)</span></div>
+</div>
+<div class="zh" style="margin-top:6px">交友也可以寫 <span class="en">spending time with friends</span>。看不懂的項目，用自己會的字描述就好。</div>
+</div>
+
+<div class="card">
+<b>先讀懂圖：點四題</b>
+<div id="rdq"></div>
+</div>
+
+<div class="card">
+<span class="n cr">重點卡</span>
+<div>七個項目不用全寫。選 <b>3 個</b>你要寫的重點。</div>
+<div id="pts"></div>
+<div class="note">圖表題第一段，至少要有<b>最高的</b>、<b>最低的</b>和<b>兩個以上的數字</b>。</div>
+</div>
+
+<div class="step">03 / 3 分鐘 / 看＋點三題</div>
+<h2 id="frames">三、工具箱（可用可不用）</h2>
+<div class="card">
+<b>第一段要交代的</b>
+<div class="rule"><span class="num">1</span><div><b>這張圖在講什麼</b><small>一句就好。</small></div></div>
+<div class="rule"><span class="num">2</span><div><b>重點和數字</b><small>最高、最低，加上你覺得有意思的地方。</small></div></div>
+<div class="rule"><span class="num">3</span><div><b>一句總結</b><small>這些數字看起來代表什麼。</small></div></div>
+<div class="note">順序和句子你自己決定。下面是工具，覺得好用才用。</div>
+</div>
+<div class="card pat"><span class="pt">介紹圖表</span>
+<div class="en must">The bar chart shows how <u class="cr">誰＋做什麼</u>.</div></div>
+<div class="card pat"><span class="pt">最高、其次</span>
+<div class="en must"><u class="cr">項目</u> ranks first, with <u class="ce">76.9%</u> of students spending money on it.</div>
+<div class="en must" style="margin-top:4px">It is followed by <u class="cr">項目</u> (<u class="ce">62.9%</u>) and <u class="cr">項目</u> (<u class="ce">62.0%</u>).</div></div>
+<div class="card pat"><span class="pt">最低</span>
+<div class="en must">Only <u class="ce">24.8%</u> of students spend money on <u class="cr">項目</u>, the lowest of all.</div></div>
+<div class="card pat"><span class="pt">總結</span>
+<div class="en must">This shows that <u class="cw">主詞＋動詞</u>.</div>
+<div class="zh">例：<span class="en">This shows that Japanese teenagers care more about friends than school.</span></div></div>
+<div class="card"><div id="skq"></div></div>
+
+<section id="write">
+<div class="step">04 / 9 分鐘 / 打字</div>
+<h2>四、寫第一段</h2>
+<p class="sub">約 70–100 字。交代三件事：<b>這張圖在講什麼、重點和數字、一句總結</b>。寫完先檢查，不要整段重寫。</p>
+<div class="dock">
+<div class="zh" id="live" style="text-align:center;font-weight:700;margin:0 0 6px">目前 0 字 ／ 目標 70–100 字</div>
+<div class="tabs">
+<button data-p="p1">圖表</button><button data-p="p3">我的重點</button><button data-p="p4">工具箱</button>
+</div>
+<div class="pane" id="p1"><img src="img/allowance.jpg" alt="日本高中生的零用錢用途長條圖" class="zoomable" style="width:100%;border-radius:10px;display:block"><div class="zh">第一段：描述該圖表所呈現之現象。</div></div>
+<div class="pane" id="p3"><div id="mycard"></div></div>
+<div class="pane" id="p4">
+<div class="zh">三件事：這張圖在講什麼、重點和數字、一句總結。</div>
+<div class="en must" style="margin-top:4px">The bar chart shows how …</div>
+<div class="en must" style="margin-top:4px">… ranks first, with 76.9% of students spending money on it.</div>
+<div class="en must" style="margin-top:4px">It is followed by … (62.9%) and … (62.0%).</div>
+<div class="en must" style="margin-top:4px">Only 24.8% of students spend money on …, the lowest of all.</div>
+<div class="en must" style="margin-top:4px">This shows that …</div>
+</div>
+</div>
+<div class="card">
+<textarea id="essay" rows="9" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="用你自己的句子開始寫" style="margin-top:0"></textarea>
+<div class="count"><span id="wc">0</span> 個英文單字（建議 70–100 字）</div>
+</div>
+
+<div class="card">
+<b>寫完了，讓系統提醒一下</b>
+<div class="zh">它只認得一部分說法。<b>這是提醒，不是規定</b>：它說找不到，但你有寫，就不用改。</div>
+<button class="btn" id="covGo" type="button" style="margin-top:8px">寫完了，對一下</button>
+<div id="cover" style="margin-top:8px"></div>
+</div>
+
+<div class="card check">
+<b>自己找錯：只看這四樣，有錯直接在上面改</b>
+<label><input type="checkbox" data-k="c1"><span><b>對題目</b>：最高的、最低的、兩個以上的數字，都寫進去了嗎？</span></label>
+<label><input type="checkbox" data-k="c2"><span><b>動詞配主詞</b>：<span class="en">76.9% of students spend</span>、<span class="en">the chart shows</span>、<span class="en">people's ideas have</span>。</span></label>
+<label><input type="checkbox" data-k="c3"><span><b>助動詞後面用原形</b>：<span class="en">can lead</span>、<span class="en">may spend</span>，不是 <span class="en">can leads</span>。</span></label>
+<label><input type="checkbox" data-k="c4"><span><b>名詞的 s 和拼字</b>：<span class="en">students</span>、<span class="en">percent</span>（不加 s）、<span class="en">money</span>（不加 s）；倒著讀一次。</span></label>
+<div class="zh" id="diffMsg" style="margin-top:8px"></div>
+</div>
+</section>
+
+<div class="step">05 / 4 分鐘 / 打字</div>
+<h2>五、翻譯一句</h2>
+<p class="sub">110 指考中譯英第 2 題，接著上一課那句。<b>先不看答案寫一次。</b></p>
+<div class="card">
+<b>不論答案為何，氣候專家預告這種不正常的天氣將會變成新的常態。</b>
+<div class="zh">提示：氣候專家 climate experts　·　預告 predict　·　不正常的 abnormal　·　新的常態 the new normal</div>
+<textarea id="tr" rows="4" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Whatever …"></textarea>
+<button class="btn" id="trGo" style="margin-top:10px">寫好了，看解析</button>
+<div class="msg" id="trMsg"></div>
+<div id="trAns" style="display:none">
+<div class="fixed"><div class="zh">參考譯法（老師寫的，不是官方答案；寫法不只一種）</div>
+<div class="en"><span class="fix">Whatever the answer is</span>, <span class="fix">climate experts predict that</span> <span class="fix">this abnormal weather</span> <span class="fix">will become the new normal</span>.</div></div>
+<div class="note">對照你的句子，寫對的部分打勾：</div>
+<div class="check">
+<label><input type="checkbox" data-k="t1"><span><span class="en">Whatever the answer is</span>（或 <span class="en">No matter what the answer is</span>）：「不論答案為何」。<span class="en">No matter</span> 後面要有 <span class="en">what</span>。</span></label>
+<label><input type="checkbox" data-k="t2"><span><span class="en">climate experts predict that</span>：專家是複數，<span class="en">predict</span> 不加 s。</span></label>
+<label><input type="checkbox" data-k="t3"><span><span class="en">this abnormal weather</span>：<span class="en">weather</span> 不可數，前面不加 <span class="en">a</span>，後面不加 s。</span></label>
+<label><input type="checkbox" data-k="t4"><span><span class="en">will become the new normal</span>：「將會變成」用 <span class="en">will become</span>。</span></label>
+</div>
+</div>
+</div>
+
+<div class="card">
+<b>交給老師</b>
+<div class="btns"><button class="btn" id="copy">複製我的作答</button><button class="btn ghost" id="export">匯出 TXT</button></div>
+<div class="msg" id="msg"></div>
+<div class="zh">作答只暫存在這個瀏覽器，完成後請複製貼到 LINE。對這一課的做法有意見，也可以一起傳。</div>
+</div>
+
+<div class="card">
+<b>交出後再看：第一段參考寫法</b>
+<div class="zh">這不是唯一答案，挑的重點也可以不一樣。</div>
+<button class="show">看參考寫法</button><div class="ans"><div class="en">The bar chart shows how Japanese high school students use their pocket money. Socializing with friends, such as eating out and going on trips, ranks first, with 76.9% of students spending money on it. It is followed by hobbies (62.9%) and snacks (62.0%), which are almost equally popular. Nearly half of the students (46.8%) also save part of their money. However, only 24.8% of them spend money on studying, the lowest of all. This shows that Japanese teenagers use their pocket money more for fun and friends than for school.</div></div>
+</div>
+
+<p class="foot">Day 23｜圖表題第一段：挑重點，用數字說話。</p>
+</div>
+<div class="zoom" id="zoom"><img alt=""><div class="x">點一下任何地方關閉</div></div>
+<script>
+(function(){
+var KEY='gsat-day23-v1',data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function words(v){return v.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g)||[]}
+function count(v){return words(v).length}
+
+var zoom=document.getElementById('zoom');
+document.querySelectorAll('.zoomable').forEach(function(im){im.addEventListener('click',function(){zoom.firstChild.src=im.src;zoom.classList.add('open')})});
+zoom.addEventListener('click',function(){zoom.classList.remove('open')});
+
+function quiz(boxId,list,doneKey,missKey){
+  data[doneKey]=data[doneKey]||{};data[missKey]=data[missKey]||0;
+  var box=document.getElementById(boxId);
+  list.forEach(function(o){
+    var q=el('div','q');q.appendChild(el('div',o.zh?null:'en',o.q));
+    var cs=el('div','chips'),why=el('span','why');why.style.display='none';
+    o.o.forEach(function(t,i){
+      var c=el('button','chip',t);c.type='button';
+      if(data[doneKey][o.k]&&i===o.a){c.classList.add('on');why.textContent='✓ '+o.w;why.style.display='block'}
+      c.addEventListener('click',function(){
+        if(data[doneKey][o.k])return;
+        if(i===o.a){data[doneKey][o.k]=true;c.classList.add('on');why.textContent='✓ '+o.w}
+        else{data[missKey]++;c.classList.add('miss');why.textContent='再想一下。'}
+        why.style.display='block';save();
+      });
+      cs.appendChild(c);
+    });
+    q.appendChild(cs);q.appendChild(why);box.appendChild(q);
+  });
+}
+var FB=[
+ {k:'f1',q:'People’s ____ about family have changed.',o:['idea','ideas'],a:1,w:'動詞是 have，主詞要複數：ideas。'},
+ {k:'f2',q:'Having a pet can still ____ to some serious problems.',o:['leads','lead'],a:1,w:'can、may、will 後面一律用原形：can lead。'},
+ {k:'f3',q:'Pets ____.',o:['are easy to be infected','get sick easily'],a:1,w:'「容易生病」直接說 get sick easily。'},
+ {k:'f4',q:'Under ____ circumstances, owners have to take them to a vet.',o:['this','these'],a:1,w:'circumstances 是複數，用 these。'},
+ {k:'f5',q:'____ need to take their pets to see a doctor.',o:['Owner','Owners'],a:1,w:'泛指「飼主們」用複數 owners，動詞 need 才對得上。'}
+];
+quiz('fbq',FB,'fb','fbMiss');
+
+var RD=[
+ {k:'r1',zh:1,q:'最多人花錢的是哪一項？',o:['興趣','交友','零食'],a:1,w:'交友 76.9%，最高。'},
+ {k:'r2',zh:1,q:'76.9% 是什麼意思？',o:['零用錢的 76.9% 花在交友','76.9% 的學生會花錢在交友'],a:1,w:'這是複選的調查，加起來超過 100%。所以要寫 76.9% of students，不是 76.9% of the money。'},
+ {k:'r3',zh:1,q:'哪兩項幾乎一樣多？',o:['興趣和零食','儲蓄和流行'],a:0,w:'62.9% 和 62.0%，只差 0.9%。'},
+ {k:'r4',zh:1,q:'最少人花錢的是哪一項？',o:['交通費','學習'],a:1,w:'學習只有 24.8%，最低。'}
+];
+quiz('rdq',RD,'rd','rdMiss');
+
+/* 重點卡 */
+var PT=[['Socializing with friends ranks first (76.9%).','最高：交友 76.9%'],
+ ['Hobbies (62.9%) and snacks (62.0%) are almost the same.','興趣和零食幾乎一樣多'],
+ ['Nearly half of the students save money (46.8%).','將近一半的人會存錢'],
+ ['Only 24.8% spend money on studying.','最低：學習只有 24.8%'],
+ ['Friends and fun come before studying.','總結：朋友和玩樂比讀書優先']];
+var MAX=3;
+function pickCard(boxId,list,key){
+  data[key]=data[key]||{};
+  var box=document.getElementById(boxId);
+  list.forEach(function(r,i){
+    var b=el('button','rchip'+(data[key][i]?' on':''));b.type='button';
+    b.appendChild(el('span','en',r[0]));b.appendChild(el('span','zh',r[1]));
+    b.addEventListener('click',function(){
+      var n=list.filter(function(x,j){return data[key][j]}).length;
+      if(!data[key][i]&&n>=MAX)return;
+      data[key][i]=!data[key][i];b.classList.toggle('on',!!data[key][i]);save();drawCard();
+    });
+    box.appendChild(b);
+  });
+}
+function got(list,key){return list.filter(function(x,j){return data[key]&&data[key][j]})}
+var mycard=document.getElementById('mycard');
+function drawCard(){
+  mycard.innerHTML='';
+  var p=got(PT,'pt');
+  if(!p.length){mycard.appendChild(el('div','zh','（還沒選）'));return}
+  p.forEach(function(x){var d=el('div');d.appendChild(el('span','en',x[0]));d.appendChild(el('span','zh','　'+x[1]));mycard.appendChild(d)});
+}
+pickCard('pts',PT,'pt');drawCard();
+
+var SK=[
+ {k:'s1',q:'76.9% of the students ____ money on their friends.',o:['spend','spends'],a:0,w:'百分比 of 後面是 students（複數），動詞用複數 spend。'},
+ {k:'s2',q:'Socializing ranks first. It is ____ by hobbies.',o:['following','followed'],a:1,w:'be followed by：後面跟著是…。'},
+ {k:'s3',q:'Only 24.8% of students spend money ____ studying.',o:['on','in','for'],a:0,w:'spend money on＋名詞或 V-ing。'}
+];
+quiz('skq',SK,'sk','skMiss');
+
+/* 寫作：提醒 */
+function nums(v){return (v.match(/\d+(\.\d+)?\s*(%|percent\b)/gi)||[]).length}
+var COV=[['這張圖在講什麼',/\bcharts?\b|\bgraphs?\b|\bsurvey\b|\baccording to\b/i,'系統沒找到介紹圖表的句子。'],
+ ['最高的',/\bmost\b|\bhighest\b|\blargest\b|\bfirst\b|\btop\b|\bbiggest\b|76\.9|\b77\b/i,'系統沒找到最高的項目。'],
+ ['最低的',/\blowest\b|\bleast\b|\bsmallest\b|\bfewest\b|\blast\b|\bonly\b|24\.8|\b25\b/i,'系統沒找到最低的項目。'],
+ ['兩個以上的數字',{test:function(v){return nums(v)>=2}},'系統找到的百分比不到兩個。'],
+ ['總結',/\bshows? that\b|\bindicates?\b|\bsuggests?\b|\bit seems\b|\bin general\b|\boverall\b|\bto sum up\b|\bin short\b|\bin conclusion\b|\bmore than\b/i,'系統沒找到總結。']];
+var RULES=[[/\d+(\.\d+)?\s*(%|percent) of (the )?(students|teenagers|people|them|Japanese \w+ students) (spends|uses|is|has|buys|saves|likes)\b/i,'百分比 of 複數名詞，動詞用複數'],
+ [/\bpercents\b/i,'percent 不加 s'],
+ [/\bmoneys\b|\ba (pocket )?money\b/i,'money 不可數'],
+ [/\bspen[dt]\w* (their |his |her |the |some )?(pocket )?(money|allowance) (in|for|at|to) /i,'spend money 後面用 on'],
+ [/\bfollowing by\b/i,'被跟著是 followed by'],
+ [/\b(can|could|may|might|will|would|should|must) (leads|spends|uses|shows|is|has|goes|ranks|saves|buys)\b/i,'助動詞後面用原形'],
+ [/\bthis (circumstances|students|things|items|activities)\b/i,'this 後面接單數'],
+ [/\ba (women|men|people|children|students|teenagers|hobbies|snacks)\b/i,'a 後面接了複數'],
+ [/\bpeaple\b|\bstudnets?\b|\bpersent\b/i,'拼字'],
+ [/\ba (?!one\b|once\b|uni|use)[aeio][a-z]+/,'a / an'],
+ [/(^|\s)i(\s|')/,'I 的大小寫']];
+var covBox=document.getElementById('cover'),ta=document.getElementById('essay'),wc=document.getElementById('wc'),live=document.getElementById('live');
+function sents(v){return (v.replace(/(\d)\.(\d)/g,'$1·$2').match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(function(x){return x})}
+function flags(v){var out=[];sents(v).forEach(function(s,i){s=s.replace(/·/g,'.');RULES.forEach(function(r){if(r[0].test(s))out.push('第 '+(i+1)+' 句：'+r[1])})});return out}
+function drawCover(){
+  var v=ta.value,miss=0;covBox.innerHTML='';
+  COV.forEach(function(c){
+    var ok=c[1].test(v);if(!ok)miss++;
+    var row=el('div','item '+(ok?'ok':''));row.appendChild(el('div','t',c[0]+(ok?'':'　？')));
+    if(!ok)row.appendChild(el('div','zh',c[2]+'如果你用別的說法寫了，就不用改。'));
+    covBox.appendChild(row);
+  });
+  var fl=flags(v),n=count(v);
+  if(fl.length){var w=el('div','res');w.style.color='#b3261e';w.textContent='文法可能有問題：'+fl.join('；')+'。自己找出來看看。';covBox.appendChild(w)}
+  if(!/[.!?]\s*$/.test(v.trim()))covBox.appendChild(el('div','res','最後一句好像沒有句點。'));
+  covBox.appendChild(el('div','res','共 '+sents(v).length+' 句、'+n+' 個字。'+(n<70?'字數還不到 70，可以多寫一個重點。':'')+' 拼字和名詞的 s 系統看不完整，要自己檢查。'));
+  return [miss,fl.length];
+}
+document.getElementById('covGo').addEventListener('click',function(){
+  var v=ta.value.trim();
+  if(!v){covBox.textContent='先寫完再按。';return}
+  var m=drawCover();data.covPress=(data.covPress||0)+1;
+  if(data.draft1==null){data.draft1=v;data.covFirstMiss=m[0];data.flagFirst=flags(v).join('；')||'無';data.wCov=Date.now()}
+  data.covShown=true;save();drawDiff();
+});
+function lcs(a,b){var m=a.length,n=b.length,p=[],i,j,c;for(j=0;j<=n;j++)p[j]=0;
+  for(i=1;i<=m;i++){c=[0];for(j=1;j<=n;j++)c[j]=a[i-1]===b[j-1]?p[j-1]+1:Math.max(p[j],c[j-1]);p=c}return p[n]}
+function diffN(){if(data.draft1==null)return null;var a=words(data.draft1),b=words(ta.value);return Math.max(a.length,b.length)-lcs(a,b)}
+function drawDiff(){var d=diffN(),m=document.getElementById('diffMsg');m.textContent=d==null?'':(d===0?'按下「寫完了」之後，你還沒有改任何字。':'按下「寫完了」之後，你改了 '+d+' 個字。')}
+var tabs=document.querySelectorAll('.dock .tabs button');
+tabs.forEach(function(b){
+  b.addEventListener('click',function(){
+    var id=b.getAttribute('data-p'),open=!document.getElementById(id).classList.contains('open');
+    document.querySelectorAll('.dock .pane').forEach(function(p){p.classList.remove('open')});
+    tabs.forEach(function(x){x.classList.remove('on')});
+    if(open){document.getElementById(id).classList.add('open');b.classList.add('on');
+      if(id==='p4'){data.peek=(data.peek||0)+1;save()}}
+  });
+});
+document.querySelectorAll('.show').forEach(function(b){
+  if(b.id||b.nextElementSibling==null||!b.nextElementSibling.classList.contains('ans'))return;
+  var label=b.textContent;
+  b.addEventListener('click',function(){var a=b.nextElementSibling,open=a.classList.toggle('open');b.textContent=open?'收起':label});
+});
+if(data.essay)ta.value=data.essay;wc.textContent=count(ta.value);
+function drawLive(){var n=count(ta.value);live.textContent='目前 '+n+' 字 ／ 目標 70–100 字'+(n>=70?'　✓':'');live.style.color=n>=70?'#0e7a55':''}
+drawLive();
+ta.addEventListener('focus',function(){if(!data.wStart){data.wStart=Date.now();save()}});
+ta.addEventListener('input',function(){
+  var now=Date.now();if(!data.wStart)data.wStart=now;
+  if(data.wLast&&now-data.wLast<60000)data.wActive=(data.wActive||0)+(now-data.wLast);
+  data.wLast=now;data.essay=ta.value;save();wc.textContent=count(ta.value);drawLive();drawDiff()});
+if(data.covShown){drawCover();drawDiff()}
+document.querySelectorAll('.check input').forEach(function(c){
+  var k=c.getAttribute('data-k');c.checked=!!data[k];
+  c.addEventListener('change',function(){data[k]=c.checked;save()});
+});
+
+var tr=document.getElementById('tr'),trAns=document.getElementById('trAns'),trMsg=document.getElementById('trMsg'),trGo=document.getElementById('trGo');
+if(data.tr)tr.value=data.tr;
+function lockTr(){tr.readOnly=true;tr.style.background='#f3f1ec';trAns.style.display='block';trGo.style.display='none'}
+if(data.trFirst!=null)lockTr();
+tr.addEventListener('input',function(){if(data.trFirst==null){data.tr=tr.value;save()}});
+trGo.addEventListener('click',function(){
+  if(!tr.value.trim()){trMsg.textContent='先寫一次再看解析，寫不完整也沒關係。';return}
+  data.trFirst=tr.value.trim();save();trMsg.textContent='';lockTr();
+});
+
+function ms(x){x=Math.round(x/1000);return Math.floor(x/60)+' 分 '+(x%60)+' 秒'}
+function output(){
+  var tm=!data.wStart?'未開始':('開始 '+new Date(data.wStart).toLocaleString('zh-TW',{hour12:false})+'；到第一次按「寫完了」'+(data.wCov?ms(data.wCov-data.wStart):'（未按）')+'；到最後一次輸入 '+(data.wLast?ms(data.wLast-data.wStart):'0')+'；其中連續打字約 '+ms(data.wActive||0)+'（停頓超過 1 分鐘不計）');
+  var fd=FB.filter(function(o){return data.fb[o.k]}).length,rd=RD.filter(function(o){return data.rd[o.k]}).length,sd=SK.filter(function(o){return data.sk[o.k]}).length;
+  var tp=['t1','t2','t3','t4'].filter(function(k){return data[k]}).length;
+  var n=['c1','c2','c3','c4'].filter(function(k){return data[k]}).length;
+  var cur=ta.value.trim(),dn=diffN(),nowMiss=COV.filter(function(c){return !c[1].test(cur)}).map(function(c){return c[0]}),nowFl=flags(cur);
+  var cov=data.draft1==null?'未按「寫完了，對一下」':('共按 '+(data.covPress||0)+' 次；第一次按時系統沒找到 '+data.covFirstMiss+' 項、文法提示：'+data.flagFirst+'；目前'+(nowMiss.length?'系統沒找到：'+nowMiss.join('、'):'五項都找到')+'、文法提示：'+(nowFl.join('；')||'無')+'（系統只認部分說法，沒找到不代表沒寫）');
+  var d1=(data.draft1!=null&&data.draft1!==cur)?'\n\n【第一次寫完時的版本（系統自動留存）】\n'+data.draft1:'';
+  var card=got(PT,'pt').map(function(x){return x[1]}).join(' / ')||'（未選）';
+  return 'Day23｜學生作答\n題目：日本高中生的零用錢用途（111 北模，圖表題第一段）\n\n【上一課回饋｜自己的五個句子】\n完成 '+fd+' / '+FB.length+'，點錯 '+data.fbMiss+' 次\n\n【讀圖表四題】\n完成 '+rd+' / '+RD.length+'，點錯 '+data.rdMiss+' 次\n\n【重點卡】\n'+card+'\n\n【工具箱三題】\n完成 '+sd+' / '+SK.length+'，點錯 '+data.skMiss+' 次\n\n【第一段英文】\n'+(cur||'（未作答）')+'\n\n字數：'+count(ta.value)+'\n寫作時間（系統記錄）：'+tm+'\n寫作時點開「工具箱」：'+(data.peek||0)+' 次\n系統比對：'+cov+'\n檢查後更動（系統比對）：'+(dn==null?'無法比對':dn+' 個字')+'\n四項檢查已勾選：'+n+' / 4'+d1+'\n\n【翻譯｜首答（未看解析）】\n'+(data.trFirst||'（未作答）')+'\n自評寫對的部分：'+tp+' / 4';
+}
+window.__day23out=output;
+var msg=document.getElementById('msg');
+function fallback(v){var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+function copyText(v){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(v).then(function(){return true},function(){return fallback(v)})}
+  return Promise.resolve(fallback(v));
+}
+document.getElementById('copy').addEventListener('click',function(){
+  copyText(output()).then(function(ok){msg.textContent=ok?'已複製，請貼到 LINE 傳給老師。':'無法自動複製，請改用匯出 TXT 或手動選取。'});
+});
+document.getElementById('export').addEventListener('click',function(){
+  var blob=new Blob(['﻿'+output()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='Day23_我的作答.txt';document.body.appendChild(a);a.click();a.remove();
+  msg.textContent='已匯出 Day23_我的作答.txt。';
+});
+})();
+</script>
+</body>
+</html>
