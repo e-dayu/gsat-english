@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfaf7">
+<title>Day29｜上課時數該不該縮短：圖表＋表態</title>
+<style>
+:root{--ink:#1b2733;--muted:#566473;--blue:#0f5f8c;--blue-light:#e6f2f9;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--red:#c81e2d;--red-bg:#fdf1f1;--del:#7b8794;--warn:#fff3d6;--good:#0e7a55;--good-bg:#eaf7f1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.85}
+button,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 90px}
+a{color:var(--blue)}
+a.back{font-size:16px;text-decoration:none}
+.course-id{font-weight:800;letter-spacing:.08em;color:var(--blue);font-size:13.5px;margin-top:12px}
+h1{font-size:26px;line-height:1.4;margin:4px 0 8px}
+.sub{color:var(--muted);font-size:17px;margin:4px 0 14px}
+.step{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.06em;margin-top:40px}
+h2{font-size:22px;line-height:1.45;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(27,39,51,.04)}
+.goal{background:var(--blue-light);border-color:#c3deee}
+.praise{background:var(--good-bg);border-color:#c4e6d6}
+.praise li{margin-bottom:6px}
+ul{padding-left:22px;margin:6px 0}
+.tip{background:var(--warn);border-left:5px solid #e0a43a;border-radius:10px;padding:10px 13px;font-size:17.5px;margin:12px 0}
+.legend{font-size:16px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px}
+/* 英文：手機上用無襯線、字放大 */
+.en{font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;font-size:20px;line-height:1.75;letter-spacing:.005em;color:#000}
+.fix{color:var(--red);font-weight:400}
+del{color:var(--del);text-decoration-thickness:1.5px}
+.must{color:var(--red);font-weight:700}
+.must u,.en u{text-decoration-thickness:2px;text-underline-offset:4px}
+.must u{color:#000}
+.zh{font-size:16.5px;color:var(--muted)}
+.n{display:inline-block;font-size:13.5px;font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:2px}
+.fixed{margin-top:10px;padding:10px 12px;background:var(--red-bg);border-radius:12px}
+.note{font-size:17px;line-height:1.8;color:#2a3a49;margin-top:10px}
+.note .en{font-size:18px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rule:last-child{border-bottom:0}
+.num{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin-top:3px}
+.rule b{display:block}
+.rule small{font-size:16.5px;color:var(--muted);display:block;line-height:1.7}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:first-child{padding-top:0}.q:last-child{border-bottom:0;padding-bottom:0}
+.show{display:block;margin-top:10px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:9px 18px;font-size:17px;font-weight:700;min-height:44px}
+.ans{display:none;margin-top:10px;background:var(--red-bg);border-radius:12px;padding:11px 13px}
+.ans.open{display:block}
+.why{color:#2a3a49;font-size:16.5px;display:block;margin-top:4px;line-height:1.7}
+.pt{display:inline-block;font-size:13.5px;font-weight:700;color:var(--blue);background:var(--blue-light);border-radius:999px;padding:2px 11px;margin-bottom:6px}
+.pat .zh{margin-top:6px}
+textarea{width:100%;border:1.5px solid #a9bac7;border-radius:12px;padding:12px;font-size:19px;line-height:1.7;font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;color:#000;background:#fff;resize:vertical;margin-top:8px}
+textarea:focus{outline:3px solid #0f5f8c33;border-color:var(--blue)}
+.count{font-size:15px;color:var(--muted);text-align:right}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:17.5px;border-bottom:1px dashed var(--line)}
+.check label:last-child{border-bottom:0}
+.check input{width:24px;height:24px;flex:none;margin-top:5px;accent-color:var(--blue)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:12px 20px;font-size:18px;min-height:48px}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.msg{font-size:16px;color:var(--good);min-height:1.7em;margin-top:6px}
+.foot{font-size:15px;color:var(--muted);margin-top:30px;text-align:center}
+.tapline{line-height:2.3}
+.w{display:inline-block;color:#000;padding:1px 5px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tapline.done .w{border-color:transparent;background:none;cursor:default;padding:1px 0}
+.w.hit{background:var(--red-bg)!important}
+.w.miss{background:#e9edf1;color:var(--del)}
+
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg button{flex:1;min-height:42px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:10px;font-size:16px;padding:4px 2px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.item{padding:10px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item.ok .t::after{content:" ✓";color:var(--good);font-weight:800}
+.item.no .t::after{content:" ✗";color:var(--red);font-weight:800}
+.item.no .seg button.right{outline:3px solid #0e7a5566}
+.ph{display:inline-block;padding:0 3px;margin:0 -1px;border:2.5px solid transparent;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1.5}
+.ph.on{border-color:var(--red)}
+.ph.hit{border-color:var(--good);font-weight:700}
+.ph.okay{border-color:#8aa0b3}
+.ph.bad{border-color:#c9cfd6;color:var(--del)}
+.ph.missed{border:2.5px dashed var(--good);font-weight:700}
+.circ{display:inline-block;padding:0 5px;border:2.5px solid var(--red);border-radius:50%;line-height:1.5}
+.circ sup,.ph sup{color:var(--red);font-weight:800;font-size:13px;margin-left:1px}
+.prompt{font-size:19px;line-height:2.3}
+.seg.nums button{min-width:0;font-size:17px}
+.res{font-size:16.5px;margin-top:8px;color:#2a3a49}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-height:44px;border:1.5px solid #a9bac7;background:#fff;color:#000;border-radius:12px;padding:6px 12px;font-family:"Times New Roman",Times,"PingFang TC","Noto Sans TC","Microsoft JhengHei",serif;font-size:18px}
+.chip.on{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.chip.miss{background:#e9edf1;color:var(--del);text-decoration:line-through}
+.chip.used{opacity:.35}
+.built{min-height:64px;border:1.5px dashed #a9bac7;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff}
+.pics{display:flex;gap:8px}
+.pics figure{flex:1;margin:0}
+.pics img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.pics figcaption{font-size:14.5px;color:var(--muted);text-align:center}
+.dock{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.dock .tabs{display:flex;gap:6px}
+.dock .tabs button{flex:1;min-height:42px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;font-size:15.5px;font-weight:700;padding:2px}
+.dock .tabs button.on{background:var(--blue);color:#fff}
+.dock .pane{display:none;max-height:40vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:16.5px}
+.dock .pane.open{display:block}
+.dock .pane .en{font-size:17.5px;line-height:1.6}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:none;align-items:center;justify-content:center;padding:8px}
+.zoom.open{display:flex}
+.zoom img{max-width:100%;max-height:100%}
+.cw,.must u.cw{color:#b45309;font-weight:700}
+.cd,.must u.cd{color:#0e7a55;font-weight:700}
+.cp,.must u.cp{color:#6d28d9;font-weight:700}
+.cf,.must u.cf{color:#0f5f8c;font-weight:700}
+.n .cw,.n .cd,.n .cp,.n .cf{font-size:15.5px}
+.stickpics{position:sticky;top:0;z-index:4;background:var(--bg);padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.stickpics img{max-height:118px;object-fit:cover}
+.stickpics .zh{font-size:14px;text-align:center;margin-top:2px}
+.zoom{flex-direction:column}
+.zoom .x{color:#fff;font-size:17px;margin-top:10px;border:1.5px solid #fff;border-radius:999px;padding:6px 18px}
+.legend2{font-size:16px;margin-top:6px}
+.rate{display:flex;gap:8px;margin-top:8px}
+.rate button{flex:1;min-height:42px;border:1.5px solid #a9bac7;background:#fff;border-radius:10px;font-size:16px}
+.rate button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:8px}
+.stepper button{width:52px;height:48px;border-radius:12px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-size:24px;font-weight:700}
+.stepper span{font-size:26px;font-weight:800;min-width:36px;text-align:center}
+.zhta{font-family:inherit;font-size:18px;color:var(--ink)}
+
+.exp{margin-top:12px}
+.exp b{display:block}
+.mine{background:#f3f1ec;border-radius:10px;padding:8px 10px;margin-top:6px}
+.fxres{font-size:16px;margin-top:6px}
+.fxres.good{color:var(--good);font-weight:700}
+
+.w.on{border-color:var(--red);background:var(--red-bg)}
+.tapline.done .w{cursor:default;border-color:var(--line);background:#fff;padding:1px 5px}
+.w.hit{border-color:var(--good)!important;background:var(--good-bg)!important;font-weight:700}
+.w.missed{border:2px dashed var(--good)!important;font-weight:700}
+.w.bad{background:#e9edf1!important;color:var(--del)}
+.okbox{margin-top:10px;padding:10px 12px;background:var(--good-bg);border-radius:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.two>div{border-radius:12px;padding:10px 12px;background:var(--blue-light)}
+.two b{display:block;font-size:16px;color:var(--blue)}
+.pick2{display:flex;gap:8px;margin-top:8px}
+.pick2 button{flex:1;min-height:64px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;font-size:17px;line-height:1.4;padding:6px}
+.pick2 button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.rchip{display:block;width:100%;text-align:left;min-height:48px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;margin-top:8px}
+.rchip .en{font-size:18px;display:block}
+.rchip.on{background:var(--good-bg);border-color:var(--good)}
+.chip{text-align:left}
+.cs,.must u.cs{color:#b45309;font-weight:700}.cr,.must u.cr{color:#0e7a55;font-weight:700}.ce,.must u.ce{color:#6d28d9;font-weight:700}
+.n.cs,.n.cr,.n.ce{font-size:15.5px}
+.vt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+#mycard>div{margin-bottom:4px}
+.cheer{background:var(--warn);border-radius:14px;padding:12px 16px;font-weight:700;font-size:19px;line-height:1.7;margin:10px 0 14px}
+.lim{color:var(--red);font-weight:700;font-size:17px;text-align:right}
+.nudge{display:none;position:fixed;left:12px;right:12px;top:12px;max-width:696px;margin:0 auto;z-index:15;background:#fff;border:2.5px solid var(--red);border-radius:16px;padding:14px 16px;box-shadow:0 8px 28px rgba(27,39,51,.28);font-weight:700}
+.nudge.open{display:block}.nudge .btn{margin-top:8px;width:100%}
+.vline{line-height:2.2;font-size:19px}
+.vline .w.pick{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:700}
+.sigdemo,.vline .w.sig{border-bottom:3px solid #e07b00}
+.numq{display:flex;gap:8px;margin-top:8px}
+.numq button{flex:1;min-height:46px;border:1.5px solid #a9bac7;background:#fff;color:var(--ink);border-radius:10px;font-size:16.5px;line-height:1.35;padding:4px 6px}
+.numq .numl{flex:none;align-self:center;font-size:16.5px;font-weight:700}
+.numq button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.vres{font-size:17px;margin-top:8px;border-radius:10px;padding:8px 12px}
+.vres.ok{background:var(--good-bg);color:var(--good);font-weight:700}
+.vres.no{background:var(--red-bg);color:var(--red);font-weight:700}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← 回課程首頁</a>
+<div class="course-id">GSAT ENGLISH · DAY 29 · 25 分鐘內</div>
+<h1>每天上課 9.5 小時，<br>該不該縮短？</h1>
+<div class="cheer">上一課 23 分鐘就寫完兩段，主詞和動詞也只剩兩個沒對上。你有在進步，今天再穩一點。加油！</div>
+
+<div class="card goal">
+<b>今天的路線</b>（每一段都會自動儲存）<br>
+① 上一課的訂正（2 分）→ ② 拆題＋我的卡（3 分）→ ③ 寫兩段（14 分）→ ④ 逐句檢查（3 分）→ ⑤ 翻譯一句（3 分）
+</div>
+
+<section data-sec="1">
+<div class="step">01 / 2 分鐘 / 看＋點五題</div>
+<h2>一、上一課的訂正</h2>
+<div class="card praise"><ul>
+<li>兩段合計 133 字，全課約 23 分鐘，都在範圍內。</li>
+<li><span class="en">Picture A shows</span>、<span class="en">both of them seem</span>、<span class="en">there are</span>，主詞和動詞都對。</li>
+<li><span class="en">Under the trees …</span> 把地點放在句首，寫得很好。<span class="en">make me feel bored</span> 也用對了。</li>
+</ul></div>
+
+<div class="card">
+<b>今天主打：很多個，名詞就加 s</b>
+<div class="note" style="margin-top:4px">上一課 <span class="en">two site</span>、<span class="en">different kind</span>、<span class="en">many kind</span>，同一個錯出現三次。看到 <span class="en">two、many、different</span> 這種字，就回頭看後面的名詞。</div>
+</div>
+
+<div class="card">
+<b>要動手的：你自己的五個句子（用點的）</b>
+<div class="zh">點錯沒關係，再點一次就好。</div>
+<div id="fbq"></div>
+</div>
+
+<div class="card">
+<b>其他地方（看過就好）</b>
+<div class="fixed"><div class="en">choose <span class="fix">from</span>　·　stay <span class="fix">in</span> a park　·　<span class="fix">for</span> a whole day　·　in <del>the</del> nature</div>
+<div class="zh">前三個少了介系詞；「大自然」的 <span class="en">nature</span> 不加 <span class="en">the</span>。</div></div>
+<div class="fixed"><div class="en">I <del>will prefer</del> <span class="fix">prefer</span> amusement parks.　The main <span class="fix">reason is</span> that ….</div>
+<div class="zh">喜好用現在式。你只說了一個理由，所以用 <span class="en">reason is</span>。</div></div>
+<div class="fixed"><div class="en">Under the trees <del>is</del> <span class="fix">are</span> a picnic blanket and some food and drinks.</div>
+<div class="zh">主詞在後面，有好幾樣東西，用 <span class="en">are</span>。</div></div>
+<div class="fixed"><div class="en"><span class="fix">F</span>erris wheel　·　merry<span class="fix">-</span>go<span class="fix">-</span>round　·　<span class="fix">P</span>icture B</div></div>
+<div class="fixed"><div class="zh">內容：題目的圖 B 是<b>野餐</b>，你第二段寫成 <span class="en">normal parks</span>。選項的名稱要和題目一樣（<span class="en">a picnic</span>）。</div></div>
+</div>
+</section>
+
+<section data-sec="2">
+<div class="step">02 / 3 分鐘 / 點＋打一句中文</div>
+<h2>二、拆題＋我的卡</h2>
+<div class="card">
+<span class="pt">111 學年度模擬考作文</span>
+<div class="prompt" style="line-height:2">下圖顯示 2021 年各國高中生每日平均上課時數，請依據圖表內容寫一篇至少 120 個單字的英文作文。文分兩段，第一段<span class="circ">描述圖表內容<sup>①</sup></span>，並<span class="circ">指出該圖所呈現之特別現象<sup>②</sup></span>；第二段請說明整體而言，你<span class="circ">是否贊成臺灣高中生縮短上課時數<sup>③</sup></span>，並<span class="circ">說明其理由<sup>④</sup></span>。</div>
+<figure style="margin:10px 0 0"><img src="img/hours.jpg" alt="橫條圖：2021 各國高中生每日平均上課時數。巴西 5 小時、日本 6 小時、美國 6.5 小時、臺灣 9.5 小時。" class="zoomable" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block"><figcaption class="zh" style="text-align:center">點圖放大</figcaption></figure>
+</div>
+
+<div class="card">
+<span class="n cr">① 四個國家的數字都要寫到</span>
+<div class="en">Brazil 5　·　Japan 6　·　the United States 6.5　·　Taiwan 9.5</div>
+<div class="zh">臺灣學生 <span class="en">Taiwanese students</span>。第一段只寫圖表，還不用說贊不贊成。</div>
+</div>
+<div class="card">
+<span class="n cs">② 特別現象</span>
+<div>選 <b>1–2 個</b>。</div>
+<div id="advd"></div>
+</div>
+<div class="card">
+<span class="n ce">③ 贊成縮短嗎</span>
+<div id="stad"></div>
+</div>
+<div class="card">
+<span class="n cw">④ 兩個理由，各接一件具體的事</span>
+<div class="zh">上一課的理由說了兩次「有很多事可以做」，但沒說是什麼事。理由後面加一件<b>你自己的事</b>，內容就夠了。</div>
+<textarea id="expZh" class="zhta" rows="3" placeholder="用中文簡單寫。例：① 睡不夠，我每天六點起床，第一節常想睡 ② ……，我……"></textarea>
+</div>
+
+<div class="card pat"><span class="pt">可用可不用的句子</span>
+<div class="en must">The chart <u class="cr">shows</u> how many <u class="cr">hours</u> high school <u class="cr">students</u> spend in class each day.</div>
+<div class="en must" style="margin-top:6px">Students in ＿ <u class="cs">spend</u> ＿ <u class="cs">hours</u> a day in class, while those in ＿ spend only ＿.</div>
+<div class="en must" style="margin-top:6px">I agree (disagree) that school hours in Taiwan <u class="ce">should be shortened</u>.</div>
+<div class="zh">如果你寫了 <span class="en">in 2021</span>，那一句用過去式 <span class="en">spent</span>。</div>
+</div>
+</section>
+
+<section id="write" data-sec="3">
+<div class="step">03 / 14 分鐘 / 打字</div>
+<h2>三、寫兩段</h2>
+<p class="sub"><b>第一段約 50 字，第二段約 70 字，滿 120 就收尾。</b></p>
+<div class="dock">
+<div class="zh" id="live" style="text-align:center;font-weight:700;margin:0 0 6px"></div>
+<div class="tabs">
+<button data-p="p1">題目＋圖</button><button data-p="p3">我的卡</button><button data-p="p4">句子</button>
+</div>
+<div class="pane" id="p1"><img src="img/hours.jpg" alt="橫條圖：巴西 5、日本 6、美國 6.5、臺灣 9.5 小時" class="zoomable" style="width:100%;border-radius:10px;display:block"><b>第一段：描述圖表內容＋特別現象。<br>第二段：是否贊成臺灣高中生縮短上課時數＋理由。</b></div>
+<div class="pane" id="p3"><div id="mycard"></div></div>
+<div class="pane" id="p4">
+<div class="en must">The chart shows how many hours high school students spend in class each day.</div>
+<div class="en must" style="margin-top:4px">Students in … spend … hours a day in class, while those in … spend only ….</div>
+<div class="en must" style="margin-top:4px">I agree (disagree) that school hours in Taiwan should be shortened.</div>
+</div>
+</div>
+<div class="card">
+<span class="pt">第一段｜四國數字＋特別現象</span>
+<textarea id="e1" rows="6" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="用你自己的句子開始寫" style="margin-top:0"></textarea>
+<div class="count"><span id="wc1">0</span> 個英文單字（約 50 字）</div>
+<div class="lim" id="lim1"></div>
+</div>
+<div class="card">
+<span class="pt">第二段｜贊不贊成＋兩個理由</span>
+<textarea id="e2" rows="7" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="用你自己的句子開始寫" style="margin-top:0"></textarea>
+<div class="count"><span id="wc2">0</span> 個英文單字（約 70 字）</div>
+<div class="lim" id="lim2"></div>
+</div>
+
+<div class="step" id="chk">04 / 3 分鐘 / 每句點兩下</div>
+<h2>四、逐句檢查</h2>
+<div class="card">
+<div>上一課只有最後一句沒點，寫錯的動詞正好就在那一句（<span class="en">let → lets</span>）。今天<b>每一句都點完</b>：</div>
+<ol style="margin:6px 0;padding-left:24px">
+<li>點出<b>動詞</b>（只點最主要的一個）。</li>
+<li>選主詞是<b>一個還是很多個</b>，系統會告訴你對不對得上。</li>
+<li>字下面有<span class="sigdemo">橘線</span>，是「很多個」的記號。看它後面的名詞有沒有 <span class="en">s</span>。</li>
+</ol>
+<div class="zh">有錯直接在句子裡改。說得出理由才改。</div>
+<button class="btn" id="covGo" type="button" style="margin-top:8px">寫完了，開始檢查</button>
+<div id="cover" style="margin-top:8px"></div>
+</div>
+<div id="revWrap" style="display:none">
+<div class="card goal" style="position:sticky;top:0;z-index:6;padding:10px 14px">
+<b>動詞是哪一個？主詞幾個？橘線後面有 s 嗎？</b>
+<div class="zh" id="revCount" style="font-weight:700"></div>
+</div>
+<div id="rev"></div>
+<div class="zh" id="diffMsg" style="margin:8px 4px"></div>
+</div>
+</section>
+
+<section data-sec="4">
+<div class="step">05 / 3 分鐘 / 打字</div>
+<h2>五、翻譯一句</h2>
+<p class="sub" id="trTime">和今天的作文同一份模擬考。</p>
+<div class="card">
+<b>根據這份研究指出，氣候變遷在未來十年中將會對許多地區的農作物造成劇烈的影響。</b>
+<div class="zh">提示：農作物 crops　·　劇烈的 dramatic　·　先不看答案寫一次</div>
+<textarea id="tr1" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="每個意思都要翻到"></textarea>
+<button class="btn" id="trGo" style="margin-top:10px">寫好了，看解析</button>
+<div class="msg" id="trMsg"></div>
+<div id="trAns" style="display:none">
+<div class="fixed"><div class="zh">參考譯法（寫法不只一種）</div>
+<div class="en"><span class="fix">According to</span> the study, climate change <span class="fix">will have a dramatic impact on</span> crop<span class="fix">s</span> in many area<span class="fix">s</span> over the next ten year<span class="fix">s</span>.</div></div>
+<div class="note">對照你的句子，寫對的部分打勾：</div>
+<div class="check">
+<label><input type="checkbox" data-k="t1"><span><span class="en">According to the study,</span>：後面不再加 <span class="en">indicates</span>。寫 <span class="en">The study indicates that …</span> 也對。</span></label>
+<label><input type="checkbox" data-k="t2"><span><span class="en">have a dramatic impact on</span>：有 <span class="en">a</span>，也有 <span class="en">on</span>。寫 <span class="en">affect … dramatically</span> 也對。</span></label>
+<label><input type="checkbox" data-k="t3"><span><span class="en">crops</span>、<span class="en">many areas</span>：兩個都加 <span class="en">s</span>。</span></label>
+<label><input type="checkbox" data-k="t4"><span><span class="en">over / in the next ten years</span>：<span class="en">years</span> 加 <span class="en">s</span>；前面用 <span class="en">will</span>。</span></label>
+</div>
+</div>
+</div>
+</section>
+
+<div class="card">
+<b>交給老師</b>
+<div class="btns"><button class="btn" id="copy">複製我的作答</button><button class="btn ghost" id="export">匯出 TXT</button></div>
+<div class="msg" id="msg"></div>
+<div class="zh">作答只暫存在這個瀏覽器，完成後請複製貼到 LINE。</div>
+</div>
+
+<div class="card">
+<b>交出後再看：兩段參考寫法（想看再看）</b>
+<div class="zh">內容是老師編的，你的要用自己的。</div>
+<button class="show">看參考寫法</button><div class="ans"><div class="en" id="ref1">The chart shows how many hours high school students in four countries spend in class each day. Students in Brazil spend 5 hours a day in class, while those in Japan and the United States spend 6 and 6.5 hours. Surprisingly, Taiwanese students spend 9.5 hours a day in class, almost twice as long as Brazilian students.</div>
+<div class="en" id="ref2" style="margin-top:10px">I agree that school hours in Taiwan should be shortened. First, long school hours leave students too little time to sleep. I get up at six every morning, and I often feel sleepy in my first class. Second, students need time for their own interests. My best friend quit the basketball team because he had no time to practice. If school ended two hours earlier, he could play again and still finish his homework.</div></div>
+</div>
+
+<p class="foot">Day 29｜很多個，名詞就加 s</p>
+</div>
+<div class="nudge" id="nudge"><div id="nudgeT"></div><button class="btn" id="nudgeB" type="button"></button></div>
+<div class="zoom" id="zoom"><img alt=""><div class="x">點一下任何地方關閉</div></div>
+<script>
+(function(){
+var KEY='gsat-day29-v1',data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function words(v){return v.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g)||[]}
+function toks(v){return v.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*|\d+(?:\.\d+)?/g)||[]}
+function count(v){return toks(v).length}
+
+var zoom=document.getElementById('zoom');
+document.querySelectorAll('.zoomable').forEach(function(im){im.addEventListener('click',function(){zoom.firstChild.src=im.src;zoom.classList.add('open')})});
+zoom.addEventListener('click',function(){zoom.classList.remove('open')});
+
+function quiz(boxId,list,doneKey,missKey){
+  data[doneKey]=data[doneKey]||{};data[missKey]=data[missKey]||0;
+  var box=document.getElementById(boxId);
+  list.forEach(function(o){
+    var q=el('div','q');q.appendChild(el('div',o.zh?null:'en',o.q));
+    var cs=el('div','chips'),why=el('span','why');why.style.display='none';
+    o.o.forEach(function(t,i){
+      var c=el('button','chip',t);c.type='button';
+      if(data[doneKey][o.k]&&i===o.a){c.classList.add('on');why.textContent='✓ '+o.w;why.style.display='block'}
+      c.addEventListener('click',function(){
+        if(data[doneKey][o.k])return;
+        if(i===o.a){data[doneKey][o.k]=true;c.classList.add('on');why.textContent='✓ '+o.w}
+        else{data[missKey]++;c.classList.add('miss');why.textContent='再想一下。'}
+        why.style.display='block';save();
+      });
+      cs.appendChild(c);
+    });
+    q.appendChild(cs);q.appendChild(why);box.appendChild(q);
+  });
+}
+var FB=[
+ {k:'f1',q:'Although these two ____ are different, both of them are popular.',o:['site','sites'],a:1,w:'two 是很多個，加 s。'},
+ {k:'f2',q:'There are many ____ of facilities in amusement parks.',o:['kinds','kind'],a:0,w:'many 後面加 s。different kinds of parks 也一樣。'},
+ {k:'f3',q:'____ in nature is not a bad thing.',o:['Being','Be'],a:0,w:'「在大自然裡」這件事當主詞，be 要變成 being。'},
+ {k:'f4',q:'Staying in an amusement park ____ me do many things.',o:['let','lets'],a:1,w:'「待在遊樂園」是一件事，算一個，加 s。'},
+ {k:'f5',q:'Both of them seem ____.',o:['fun','funny'],a:0,w:'fun 是好玩，funny 是好笑。'}
+];
+quiz('fbq',FB,'fb','fbMiss');
+
+/* 我的卡 */
+var ADV=[['Taiwanese students have the longest school hours.','臺灣學生上課時數最長'],['almost twice as long as in Brazil','幾乎是巴西的兩倍'],['three hours more than in the United States','比美國多三小時'],['The other three numbers are all below seven.','其他三國都不到七小時']];
+var STA=[['I agree.','贊成縮短'],['I disagree.','不贊成縮短']];
+var mycard=document.getElementById('mycard'),expZh=document.getElementById('expZh');
+function got(list,key){return list.filter(function(x,j){return data[key]&&data[key][j]})}
+function names(list,key){return got(list,key).map(function(x){return x[0]}).join(' / ')}
+function drawCard(){
+  mycard.innerHTML='';
+  function row(cls,label,text,en){var d=el('div');d.appendChild(el('span','n '+cls,label+'　'));d.appendChild(el('span',en?'en':null,text));mycard.appendChild(d)}
+  var a=names(ADV,'adv'),s=data.sta!=null?STA[data.sta]:null;
+  row('cr','① 四國','Brazil 5 · Japan 6 · the United States 6.5 · Taiwan 9.5',true);
+  row('cs','② 特別現象',a||'（還沒選）',!!a);
+  row('ce','③ 立場',s?s[1]:'（還沒選）',false);
+  row('cw','④ 理由',(data.expZh||'').trim()||'（還沒寫）',false);
+}
+function multi(boxId,list,key){
+  data[key]=data[key]||{};var box=document.getElementById(boxId);
+  list.forEach(function(r,i){
+    var b=el('button','rchip'+(data[key][i]?' on':''));b.type='button';
+    b.appendChild(el('span','en',r[0]));b.appendChild(el('span','zh',r[1]));
+    b.addEventListener('click',function(){
+      if(!data[key][i]&&got(list,key).length>=2)return;
+      data[key][i]=!data[key][i];b.classList.toggle('on',!!data[key][i]);save();drawCard();
+    });
+    box.appendChild(b);
+  });
+}
+multi('advd',ADV,'adv');
+(function(){
+  var box=document.getElementById('stad'),btns=[];
+  STA.forEach(function(r,i){
+    var b=el('button','rchip'+(data.sta===i?' on':''));b.type='button';
+    b.appendChild(el('span','en',r[0]));b.appendChild(el('span','zh',r[1]));
+    b.addEventListener('click',function(){data.sta=data.sta===i?null:i;btns.forEach(function(x,j){x.classList.toggle('on',data.sta===j)});save();drawCard()});
+    btns.push(b);box.appendChild(b);
+  });
+})();
+if(data.expZh)expZh.value=data.expZh;
+expZh.addEventListener('input',function(){data.expZh=expZh.value;save();drawCard()});
+drawCard();
+
+/* 寫作 */
+var CN=[/\bbrazil/i,/\bjapan/i,/\b(america|united states|usa?\b|u\.s)/i,/\btaiwan/i];
+var COV=[
+ [1,'第一段｜① 四個國家的數字',function(a){return CN.every(function(r){return r.test(a)})&&/9\.5|nine and a half/i.test(a)&&/6\.5|six and a half/i.test(a)},'系統沒有找齊四個國家，或少了 9.5、6.5。'],
+ [1,'第一段｜② 特別現象',function(a){return /\b(most|longest|highest|twice|double|largest|shortest|least|far|much|more than|longer than|less than|fewer than|only|under|surpris\w*|however|in contrast)\b/i.test(a)},'系統沒找到特別現象。'],
+ [2,'第二段｜③ 贊不贊成',function(a,b){return /\b(agree|disagree|favou?r|support|against|oppose|should|approve)\b/i.test(b)},'系統沒找到你贊不贊成。'],
+ [2,'第二段｜④ 理由',function(a,b){return /\bbecause\b|\breasons?\b|\bsince\b|\bfirst(ly)?\b|\bso\b|\btherefore\b|\bhelps?\b/i.test(b)},'系統沒找到理由。']
+];
+var DET={a:1,an:1,the:1,my:1,his:1,her:1,its:1,our:1,their:1,your:1,this:1,that:1,one:1,each:1,every:1,any:1,no:1,another:1,some:1,which:1,what:1,whose:1,per:1,either:1,neither:1};
+var SING={country:1,chart:1,graph:1,student:1,reason:1,phenomenon:1,problem:1,opinion:1,choice:1,decision:1,friend:1,person:1,place:1,difference:1,advantage:1,disadvantage:1,activity:1,club:1,burden:1,system:1,schedule:1,habit:1,skill:1,test:1,hobby:1,teacher:1,classmate:1,phone:1,classroom:1,teenager:1,hour:1};
+var NEXT=/^(life|lives|scores?|pressure|activities|papers?|results?|hours?|time|clubs?|years?|days?|systems?|periods?|boards?|rooms?)$/i;
+function bare(s){
+  var w=words(s),out=[];
+  for(var i=0;i<w.length;i++){
+    var x=w[i].toLowerCase();if(!SING[x]||(i&&/^[A-Z]/.test(w[i])))continue;
+    if(i+1<w.length&&(SING[w[i+1].toLowerCase()]||NEXT.test(w[i+1])))continue;
+    if(x==='person'&&i&&w[i-1].toLowerCase()==='in')continue;
+    if(x==='place'&&i&&/^(take|takes|took|taking|in|of)$/i.test(w[i-1]))continue;
+    var ok=false;
+    for(var j=i-1;j>=Math.max(0,i-4);j--){var p=w[j].toLowerCase();if(DET[p]||/['’]s$/.test(p)){ok=true;break}}
+    if(!ok&&out.indexOf(w[i])<0)out.push(w[i]);
+  }
+  return out;
+}
+var NN={site:1,kind:1,thing:1,student:1,country:1,hour:1,reason:1,subject:1,'class':1,friend:1,teacher:1,activity:1,club:1,problem:1,way:1,chance:1,hobby:1,skill:1,teenager:1,day:1,week:1,year:1,minute:1,month:1,advantage:1,disadvantage:1,test:1,exam:1,parent:1,school:1,type:1,place:1,time:1,idea:1,lesson:1,course:1,habit:1,job:1,plan:1,choice:1,book:1,game:1,sport:1,point:1,difference:1,kid:1,night:1,task:1,assignment:1,report:1,area:1,region:1,crop:1,goal:1,issue:1,example:1,benefit:1,effect:1,experience:1,opinion:1,question:1,park:1,tree:1,interest:1,talent:1,classmate:1,adult:1,language:1,project:1,expert:1,period:1};
+var SIG=/^(two|three|four|five|six|seven|eight|nine|ten|many|several|these|those|various|different|few|both)$/i;
+var STOP=/^(of|in|at|on|to|for|from|with|and|or|but|who|that|which|is|are|was|were|can|will|would|should|have|has|had|do|does|make|help|give|a|an|the|my|our|their|his|her|your|its|this|than|as|because|if|when|while|i|we|they|he|she|it|you|more|per|each|every)$/i;
+function isSig(w,i){
+  var x=w[i],p=i?w[i-1].toLowerCase():'';
+  if(/^\d/.test(x))return !(x==='1'||/^(19|20)\d\d$/.test(x));
+  if(/^different$/i.test(x)&&/^(a|the|this|that|another|one|no|any|is|are|was|were|be|very|so|totally|completely|quite|seem|seems|look|looks)$/.test(p))return false;
+  return SIG.test(x);
+}
+function plural(s){
+  var out=[],seen={};
+  s.replace(/(\d),(\d)/g,'$1$2').split(/[,;:()]/).forEach(function(c){
+    var w=toks(c);
+    for(var i=0;i<w.length;i++){
+      var j=i+1;
+      if(isSig(w,i)){}
+      else if(/^(kinds|types|lots|lot|variety|number)$/i.test(w[i])&&/^of$/i.test(w[i+1]||''))j=i+2;
+      else continue;
+      for(var k=j;k<Math.min(w.length,j+3);k++){
+        var x=w[k].toLowerCase();if(STOP.test(x)||(/s$/.test(x)&&x!=='class'))break;
+        if(!NN[x])continue;
+        var nx=(w[k+1]||'').toLowerCase();
+        if(NN[nx]||NN[nx.replace(/s$/,'')]||/ies$/.test(nx)||nx==='classes'||NEXT.test(nx))break;
+        if(/of$/i.test(w[j-1])&&/^(time|experience|school|class|day|place)$/.test(x))break;
+        var t=w[i]+(j>i+1?' of':'')+' … '+w[k];if(k===j&&j===i+1)t=w[i]+' '+w[k];
+        if(!seen[x]){seen[x]=1;out.push('「'+t+'」：很多個，'+w[k]+' 要加 s')}break;
+      }
+    }
+  });
+  return out;
+}
+/* 數字和國家對不上圖表 */
+var REAL=[['5','five'],['6','six'],['6.5','six and a half'],['9.5','nine and a half']],CNZH=['巴西 5','日本 6','美國 6.5','臺灣 9.5'];
+function wrongNum(s){
+  var bad=[];
+  s.split(/, |;|\b(?:while|and|but|whereas)\b(?! a half)/i).forEach(function(c){
+    if(/\b(than|twice|times|more|less|fewer|as long)\b/i.test(c))return;
+    var cs=CN.map(function(r,i){return r.test(c)?i:-1}).filter(function(i){return i>=0});
+    var m=c.match(/\b(\d+(?:\.\d+)?|nine and a half|six and a half|five|six|seven|eight|nine|ten)(?: hours?| hrs?)\b/ig)||[];
+    if(cs.length!==1||m.length!==1)return;
+    var v=m[0].toLowerCase().replace(/ (hours?|hrs?)$/,'');
+    if(REAL[cs[0]].indexOf(v)<0)bad.push('數字再對一次圖（'+CNZH[cs[0]]+'）');
+  });
+  return bad;
+}
+var SUB=/^(If|When|Although|Though|Because|Since|While|As|After|Before|Whenever|Even|Unless|Once|By|To|With|Through|In order)\b/i;
+var RULES=[
+ [/\b(are|is|am|was|were) (probably|usually|often|always|seldom|also|rarely|never|sometimes|really) (think|like|love|enjoy|go|want|prefer|choose|feel|worry|care|need|help)\b/i,'一句裡有兩個動詞（be 動詞＋一般動詞）'],
+ [/^(?:[A-Z][^,]{0,25}, )?(be|shorten|reduce|study|sleep|cut|learn|attend|get|read|write|choose|use|go|have|see|make|take|ride|play|sit|lie|enjoy|eat|spend|walk|stay|wait|talk) [^,.]{0,50}\b(is|was|makes|helps|has|can|will|would|gives|brings)\b/i,'動作當主詞要用 V-ing'],
+ [/\b(?:although|though|that|because|since|if|think) be\b/i,'be 當主詞要用 being'],
+ [/\b(?:that|because|think) (shorten|reduce|study|sleep|cut|learn|attend|go|ride|have|write|sit|play|eat|spend|walk|stay|take)(?: \w+){1,5} (is|was|makes|helps|can|will|would|gives|brings)\b/i,'動作當主詞要用 V-ing'],
+ [/(?:^|, |\b(?:because|that|if|when|but|and|so|although|since|think) )(?:the|this|every|each|my|a|an|his|her|our|picture) (?:[\w'’]+ )?(?!(?:people|children|men|women|family|police|both|I|we|you|they|other|who|that|to|and|or|can|will|would|should|could|may|must|might|not)\b)[A-Za-z]*[a-rt-z] (say|make|give|have|need|want|think|help|look|seem|show|allow|bring|become|take|get|let|tell|feel|provide|attract|contain|include|don't)\b/i,'主詞是一個，動詞要加 s（或 doesn\'t）'],
+ [/\bthere (is|was) (many|several|two|three|four|trees|flowers|sandwiches|drinks|balloons|butterflies|birds|some (trees|flowers|sandwiches|drinks|butterflies|birds|balloons|rice balls))\b/i,'後面是很多個，用 There are'],
+ [/\bthere are (a|an|one) (?!lot|few|number|couple|pair|variety|group|series)(?![^.]*\band\b)/i,'後面是一個，用 There is'],
+ [/\b(know|decide|wonder|tell|understand|sure|ask|idea|see|matter)\b[^.?,]{0,25}\b(what|which|where|when|how|why|who)\b[^.,?]{0,25}\b(should|can|could|would|do|does|did|is|are|was|will) (I|we|you|they|he|she|it|people)\b/i,'問句放進句子裡，主詞要在前面（which … I should）'],
+ [/\b(I|we|they|he|she|it) (always |often |usually |also |never |just )?be\b/i,'be 要變成 am／is／are 或 have been'],
+ [/\bin my opinions\b|\bon the other hands\b/i,'固定說法，沒有 s'],
+ [/^in recent years,(?![^.]*\b(have|has)\b)/i,'In recent years 配 have／has＋過去分詞'],
+ [/\b(saw|see|heard|hear) (someone|people|my \w+|him|her|them) (said|went|did|was|were)\b/i,'see／hear＋人＋原形或 V-ing'],
+ [/\b(I|we|people|me|us|my (?:family|friends)) (am|are|is|feel|felt|was|were|(?:will|would|can) (?:be|feel)) (so |very |really |more )?(exciting|relaxing|boring|interesting|tiring|surprising)\b|\bmakes? (me|us|people) (feel )?(so |very |more )?(exciting|relaxing|boring|tiring)\b/i,'人的感覺用 excited／relaxed／tired'],
+ [/\b(park|picnic|activity|place|scene|trip) (is|was) (so |very |really |more )?(excited|relaxed|bored|tired)\b/i,'事物用 exciting／relaxing'],
+ [/\bprefer\b[^.]*\bthan\b/i,'prefer A to B'],
+ [/(?:^(?:[A-Z][^,]{0,25}, )?|, |\b(?:because|that|although|think|since|so|but) )(?!(?:during|nothing|something|anything|everything|according|including|regarding|evening|morning|spring|king)\b)[A-Za-z]{2,}ing (?:(?!(?:to|can|will|would|could|may|might|should|must|not|who|that|which|and|or|students|I|we|they|people|you|me|us|them|him|her|makes|lets|helps|gives|allows|means|takes|causes|brings|leads|is|are|was|were|has|does|do|did|how|what|when|where|if|because|but|so)\b)[\w'’.\-]+ ){0,7}(let|make|help|give|allow|cause|mean|become|bring|lead|waste|improve|affect|don't)\b/i,'V-ing 當主詞算一個，動詞要加 s（或 doesn\'t）'],
+ [/(^|[,;] |\b(?:because|that|if|when|but|although|since|while|think|and) )(?:the |some |many |most |all |these |those |high school |senior high |Taiwan(?:ese)? |Japan(?:ese)? |American? |Brazil(?:ian)? |other |our )*(students|teenagers|teachers|parents|countries|hours|classmates|friends)(?: in (?:the )?[A-Z][\w.]*(?: States)?)? (is|was|has|spends|goes|needs|studies|stays|takes|makes|doesn't|wants|sleeps|learns|attends|gets|feels)\b/i,'主詞是很多個，動詞不加 s'],
+ [/(^|[,;] |\b(?:that|while|but|because) )(Taiwan|Japan|Brazil|America|the (?:US|USA|U\.S\.|United States)|the (?:bar |following )?(?:chart|graph)|this (?:chart|graph)) (have|show|spend|need|are|give|make|don't|tell|indicate|reveal|illustrate)\b/i,'主詞是一個，動詞要加 s（或 doesn\'t）'],
+ [/\b(with|for|of|about|by|without|after|before) (shorten|reduce|spend|have|stay|go|be|make|do|learn|give|get)\b/i,'介系詞後面用 V-ing'],
+ [/\bagree (shorten|shortening|reduce|reducing|cut|cutting)\b/i,'agree that …／agree with V-ing'],
+ [/\b(spend|spends|spent|spending) [^.,]{0,25}\b(time|hours?|minutes)(?: a day| every day| each day| per day)? to (?!school|class|the|our|my)[a-z]+/i,'spend＋時間＋V-ing'],
+ [/\bin 2021\b[^.]*\b(spend|spends|have|has|is|are|stay|stays|study)\b|\b(spend|spends|have|has|is|are|stay|stays|study)\b[^.]*\bin 2021\b/i,'寫了 in 2021，那一句用過去式（spent）'],
+ [/\bmore (longer|shorter|better|higher|lower|easier|harder|less|fewer)\b/i,'比較級不用再加 more'],
+ [/\b(much|less) (hours|students|classes|subjects|activities|countries|clubs|tests|exams)\b/i,'可數的用 many／fewer'],
+ [/\bin average\b/i,'on average'],
+ [/^(?:[^,]{0,20}, )?compare (with|to)\b/i,'Compared with …'],
+ [/\b(Taiwan|Japan|Brazil|America) (students?|teenagers?|people)\b/i,'Taiwanese／Japanese／Brazilian／American students'],
+ [/\bin (United States|US|USA|U\.S)\b/i,'in the United States，前面有 the'],
+ [/\b(taiwan|japan|brazil|america)[a-z]*\b/,'國名開頭要大寫'],
+ [/\bin the nature\b/i,'in nature，不加 the'],
+ [/\bstay(s|ed|ing)? (?:(?:a|an|the|my|our) )?(?:amusement |normal )?(school|parks?|classrooms?|library|room)\b/i,'stay in／at＋地點'],
+ [/\bwill prefer\b/i,'喜好用現在式 prefer'],
+ [/\b(seems?|is|are|was|were|looks?) (so |very |really )?funny\b/i,'funny 是好笑，好玩用 fun'],
+ [/\b(homeworks|knowledges)\b/i,'homework／knowledge 不可數，不加 s'],
+ [/\b(because of|for|with|of|have|has) following\b/i,'the following …'],
+ [/(^|[,;] |\b(?:because|that|if|when|but|so|although|since|think|thought) )(he|she|it|everyone|my (?:mom|mother|dad|father|friend|sister|brother|cousin|aunt|uncle|classmate)|the (?:food)) (don't|do not|have|need|want|like|think|go|make|give|say|help|save|look|taste|seem)\b/i,'主詞是一個，動詞要加 s（或 doesn\'t）'],
+ [/(^|[,;] |\b(?:because|that|if|when|but|although|since) )(?:the |some |many |most |these |those |online |fake |good |bad |other |positive |negative )*(pictures|scenes|trees|flowers|rides|friends|activities|people|they|we|children|students) (is|was|has|helps|makes|doesn't|says|gives|saves)\b/i,'主詞是很多個，動詞不加 s'],
+ [/\b(I|we|they|he|she) (?!during|nothing|something|evening|morning|bring|sing|ring|swing|cling)[a-z]{2,}ing\b/i,'V-ing 前面少了動詞（或改成一般動詞）'],
+ [/\binformations\b/i,'information 不可數，不加 s'],
+ [/\bsometime\b/i,'sometimes'],
+ [/\b(make|makes|made) (me|them|us|him|her|people|customers) (annoy|disappoint|satisfy|excite|surprise|happily)\b/i,'make＋人＋形容詞（annoyed、disappointed）'],
+ [/\b(that|which) (I|we|they) (think|thought) it (is|was)\b/i,'that／which 後面多了一個 it'],
+ [/\b(was|were|is|am|are) [^.]*\bsince I was\b/i,'since（從…到現在）配 have／has＋過去分詞'],
+ [/\b(ago|last (year|month|week|summer|semester|winter|time)|yesterday|when I was)\b[^.]*\b(it|he|she|they|we|I|food|weather|people|family) (is|are|am|go|eat|buy|choose|find|see|want|have|feel|order|decide)\b/i,'過去的事用過去式'],
+ [/\b(an? |many |some |several )?(good |useful |helpful )?advices\b|\ban? (good |useful |helpful |piece of )?advice\b/i,'advice 不可數'],
+ [/\b(can|could|may|might|will|would|should|must) (helps|makes|gives|tells|listens|reminds|is|has|solves|analyzes|knows|keeps)\b/i,'助動詞後面用原形'],
+ [/\bone of (my|the|these|those|his|her|their) (problem|reason|friend|picture|place|classmate|way|advantage|disadvantage|activity|choice)\b/i,'one of 後面用複數名詞'],
+ [/\bsuch as (time|problem|situation|restaurant|place|friend)\b/i,'such a＋名詞'],
+ [/\bpeaple\b|\bbecuase\b|\bfreind\b|\bresturant\w*\b|\brestaurent\w*\b|\brestraunt\w*\b|\brecieve\b|\bexpri?ence\w*\b|\bdiffrent\b|\badvertisment\w*\b|\bbeleive\b|\bthier\b|\brecomend\w*\b|\bdilicious\b|\bdelicous\b|\bdicision\w*\b|\bnagetive\b|\bamusment\b|\bcoster\w*\b|\brollar\b|\bfarris\b|\bpicinic\w*\b|\bpicnick\b|\bbeautyful\b|\bbeatiful\b|\bconfortable\b|\bcomfotable\b|\bexicting\b|\bexiting\b|\benviro[^n]\w*\b|\bstuden\b|\bcontries\b|\bcountrys\b|\bcoutries\b|\bshorted\b|\bpreasure\b|\bpressue\b|\bstressfull\b|\bacheive\w*\b|\bknowlege\b|\bhomwork\b|\benought\b|\bscenary\b|\brelex\w*\b/i,'拼字'],
+ [/\ba (?!one\b|once\b|uni|use|eu)[aeio][a-z]+|\ba hour\b|\ban (useful|good|bad|real|new|Japanese)\b/,'a / an'],
+ [/(^|\s)i(\s|')/,'I 的大小寫']];
+function splice(s){
+  var t=s;var m=t.match(/^([^,]*),\s*/);
+  if(SUB.test(t))return false;
+  if(m&&words(m[1]).length<=4)t=t.slice(m[0].length);
+  if(SUB.test(t))return false;
+  var m2=t.match(/^(.*?[a-z]), (?:I|it|they|he|she|we|this|that) /);
+  if(m2&&/\b(if|when|although|though|because|since|while|as|after|before|whenever|unless|once)\b/i.test(m2[1]))return false;
+  return /[a-z], (I|it|they|he|she|we|this|that) (\w+ )?(am|is|are|was|were|like|think|want|need|feel|hope|would|can|will|don't|do|have|often|always|really)\b/.test(t)&&!/, (and|but|so|or|because|which|who|while|when|if|although|since)\b/i.test(t);
+}
+function hints(s){
+  var out=[];RULES.forEach(function(r){if(r[0].test(s))out.push(r[1])});
+  var pl=plural(s),pt=pl.join(' ');pl.concat(wrongNum(s)).forEach(function(x){out.push(x)});
+  var b=bare(s).filter(function(x){return pt.indexOf(x+' 要加')<0});if(b.length)out.push(b.join('、')+' 前面好像沒有 a／the／my');
+  if(splice(s))out.push('逗號好像直接接了兩個句子');
+  if(/^(while|although|though|because|since|unless|whereas)\b[^,]*$/i.test(s)&&words(s).length<=12)out.push(words(s)[0]+' 開頭的只有半句，後面要再接一句');
+  out=out.filter(function(x,i){return out.indexOf(x)===i});
+  return out;
+}
+var covBox=document.getElementById('cover'),e1=document.getElementById('e1'),e2=document.getElementById('e2'),live=document.getElementById('live'),rev=document.getElementById('rev'),revWrap=document.getElementById('revWrap'),revCount=document.getElementById('revCount');
+function sents(v){
+  v=v.replace(/\bU\.\s?S\.(A\.)?(?=\s+[A-Z]|\s*$)/g,'U·S.').replace(/\bU\.\s?S\.(A\.)?/g,'U·S·').replace(/\b([ap])\.m\.(?=\s+[A-Z]|\s*$)/g,'$1·m.').replace(/\b([ap])\.m\./g,'$1·m·').replace(/\be\.g\./g,'e·g·').replace(/(\d)\.(\d)/g,'$1·$2');
+  return (v.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim().replace(/·/g,'.')}).filter(function(x){return x});
+}
+function allHints(){var out=[];[[e1,'第一段'],[e2,'第二段']].forEach(function(p){sents(p[0].value).forEach(function(s,i){hints(s).forEach(function(h){out.push(p[1]+'第 '+(i+1)+' 句：'+h)})})});return out}
+function missing(){var a=e1.value.trim(),b=e2.value.trim();return COV.filter(function(c){return (c[0]===1?a:b)&&!c[2](a,b)}).map(function(c){return c[1]})}
+function drawCover(){
+  var a=e1.value.trim(),b=e2.value.trim();covBox.innerHTML='';
+  COV.forEach(function(c){
+    if(!(c[0]===1?a:b))return;
+    var ok=c[2](a,b);
+    var row=el('div','item '+(ok?'ok':''));row.appendChild(el('div','t',c[1]+(ok?'':'　？')));
+    if(!ok)row.appendChild(el('div','zh',c[3]+'如果你用別的說法寫了，就不用改。'));
+    covBox.appendChild(row);
+  });
+  if(!a)covBox.appendChild(el('div','res','第一段還沒寫。'));
+  if(!b)covBox.appendChild(el('div','res','第二段還沒寫。'));
+  var n1=count(a),n2=count(b);
+  if(a&&!/[.!?]\s*$/.test(a))covBox.appendChild(el('div','res','第一段最後一句好像沒有句點。'));
+  if(b&&!/[.!?]\s*$/.test(b))covBox.appendChild(el('div','res','第二段最後一句好像沒有句點。'));
+  covBox.appendChild(el('div','res','第一段 '+n1+' 字、第二段 '+n2+' 字，合計 '+(n1+n2)+' 字。'+(a&&b&&n1+n2<120?'還不到 120，把理由寫具體一點。':'')+' 接下來往下，每一句都點完。'));
+}
+data.vb=data.vb||{};data.vn=data.vn||{};
+var PAST=/^(went|saw|had|did|found|took|made|said|told|thought|felt|got|came|ate|bought|chose|gave|knew|spent|became|began|sat|ran|quit|slept|left|kept|lost|met|wrote|studied)$/;
+var MOD=/^(can|could|will|would|should|may|might|must|can't|cannot|won't|wouldn't|shouldn't|couldn't)$/;
+var NOTV=/^(the|a|an|in|on|at|of|for|from|with|and|but|or|because|that|which|who|if|when|while|although|students|countries|hours|taiwan|brazil|japan|taiwanese|chart|i|we|they|he|she|it|you|my|more|most|very|too|so|not|first|second|however|therefore|school|class|\d.*)$/;
+/* 回傳 [類型, 提示]：sg／pl 要再選主詞幾個，done 不用選，bad 不是主要動詞 */
+function vkind(w,i){
+  var v=w[i].toLowerCase().replace('’',"'"),p=i?w[i-1].toLowerCase().replace('’',"'"):'',pp=i>1?w[i-2].toLowerCase():'';
+  if(/^(not|always|often|usually|also|never|really|only|still|even|just)$/.test(p))p=pp;
+  if(NOTV.test(v))return ['bad','「'+w[i]+'」不是動詞，再找一次。'];
+  if(/ing$/.test(v)&&!/^(bring|sing|ring)$/.test(v))return /^(am|is|are|was|were|be|been)$/.test(p)?['bad','這裡請點前面的「'+p+'」。']:['bad','V-ing 不能自己當動詞。這句真正的動詞是哪一個？'];
+  if(MOD.test(v))return ['done','「'+w[i]+'」後面的動詞用原形，不加 s。看一下對不對。'];
+  if(MOD.test(p))return /[^s]s$/.test(v)?['bad','「'+p+'」後面用原形，不加 s。']:['done','前面有「'+p+'」，用原形，對。'];
+  if(p==='to')return ['bad','to 後面的不是主要動詞，再找一次。'];
+  if(v==='be')return ['bad','be 前面有 would／can／will 才能用原形；沒有就要改成 am／is／are。'];
+  if(v==='am')return ['done','I am，對。'];
+  if(/^(is|was|has|does|isn't|wasn't|hasn't|doesn't)$/.test(v))return ['sg',''];
+  if(/^(are|were|have|do|aren't|weren't|haven't|don't)$/.test(v))return ['pl',''];
+  if(PAST.test(v)||(/ed$/.test(v)&&!/^(need|speed|feed|succeed|exceed|proceed)$/.test(v)))return ['done','這是過去式。這句是在說過去的事嗎？'];
+  if(/s$/.test(v)&&!/(ss|us)$/.test(v))return ['sg',''];
+  return ['pl',''];
+}
+function vmsg(w,i,n){
+  var k=vkind(w,i)[0],x=w[i],v=x.toLowerCase();
+  if((k==='sg')===(n===1))return ['ok','✓ 對得上：'+(n===1?'一個':'很多個')+' → '+x];
+  if(n===1){var f={are:'is',were:'was',have:'has','do':'does',"don't":"doesn't","aren't":"isn't","haven't":"hasn't","weren't":"wasn't"}[v];return ['no','對不上。主詞是一個，'+(f?'「'+x+'」要用 '+f:'「'+x+'」要加 s')+'。在下面改。']}
+  var g={is:'are',was:'were',has:'have',does:'do',"doesn't":"don't","isn't":"aren't","hasn't":"haven't","wasn't":"weren't"}[v];
+  return ['no','對不上。主詞是很多個（或 I、you），'+(g?'「'+x+'」要用 '+g:'「'+x+'」不加 s')+'。在下面改。'];
+}
+function done(s){var i=data.vb[s];if(i==null)return false;var w=toks(s);if(!w[i])return false;var k=vkind(w,i)[0];return k==='done'||(k!=='bad'&&data.vn[s]!=null)}
+function todo(){var out=[];[[e1,'第一段'],[e2,'第二段']].forEach(function(p){sents(p[0].value).forEach(function(s,i){if(!done(s))out.push(p[1]+'第 '+(i+1)+' 句')})});return out}
+function seenCount(){var all=sents(e1.value).concat(sents(e2.value));return [all.filter(done).length,all.length]}
+function drawCount(){var c=seenCount(),t=todo();revCount.textContent='已點完 '+c[0]+' / '+c[1]+' 句'+(c[1]&&!t.length?'　✓ 可以往下了':(t.length&&t.length<=2?'，還有'+t.join('、'):''))}
+function drawRev(){
+  rev.innerHTML='';
+  [[e1,'第一段',1],[e2,'第二段',2]].forEach(function(p){
+    var list=sents(p[0].value);
+    list.forEach(function(s,i){
+      var card=el('div','card');card.style.margin='8px 0';
+      card.appendChild(el('span','pt',p[1]+'　第 '+(i+1)+' 句'));
+      var line=el('div','en vline'),tip=el('div','res'),numq=el('div','numq'),sigb=el('div','zh','橘線是「很多個」的記號：後面的名詞有沒有 s？'),hb=el('div','res'),cur=s;hb.style.color='#b3261e';
+      function drawV(){
+        line.innerHTML='';numq.innerHTML='';numq.appendChild(el('span','numl','主詞是'));var w=toks(cur),sel=data.vb[cur],has=false;
+        w.forEach(function(x,j){
+          var sg=isSig(w,j);if(sg)has=true;
+          var c=el('span','w'+(sel===j?' pick':'')+(sg?' sig':''),x);c.setAttribute('role','button');
+          c.addEventListener('click',function(){if(data.vb[cur]!==j)delete data.vn[cur];data.vb[cur]=j;save();drawV();drawCount()});
+          line.appendChild(c);line.appendChild(document.createTextNode(' '));
+        });
+        tip.className='res';tip.textContent='';numq.style.display='none';
+        if(sel!=null&&w[sel]){
+          var k=vkind(w,sel);
+          if(k[0]==='sg'||k[0]==='pl'){
+            numq.style.display='flex';
+            [[1,'一個（V-ing 也算）'],[2,'很多個（或 I、you）']].forEach(function(o){
+              var b=el('button',data.vn[cur]===o[0]?'on':null,o[1]);b.type='button';
+              b.addEventListener('click',function(){data.vn[cur]=o[0];save();drawV();drawCount()});
+              numq.appendChild(b);
+            });
+            if(data.vn[cur]!=null){var r=vmsg(w,sel,data.vn[cur]);tip.className='vres '+r[0];tip.textContent=r[1];if(r[0]==='no'&&!(data.vbad||{})[cur]){data.vbad=data.vbad||{};data.vbad[cur]=1;save()}}
+          }else{tip.className='vres'+(k[0]==='bad'?' no':'');tip.textContent=k[1]}
+        }
+        tip.style.display=tip.textContent?'block':'none';
+        sigb.style.display=has?'block':'none';
+      }
+      var ta=el('textarea','');ta.rows=Math.max(2,Math.ceil(s.length/34));ta.value=s;
+      ['autocapitalize','autocorrect','autocomplete'].forEach(function(k){ta.setAttribute(k,'off')});ta.spellcheck=false;
+      function drawH(){var h=hints(ta.value);hb.textContent=h.length?'系統提醒（不一定對）：'+h.join('；'):'';hb.style.display=h.length?'block':'none'}
+      drawH();drawV();
+      ta.addEventListener('input',function(){
+        var nx=ta.value.trim(),sel=data.vb[cur];
+        if(sel!=null&&nx!==cur){var vn=data.vn[cur];delete data.vb[cur];delete data.vn[cur];if(toks(nx).length===toks(cur).length){data.vb[nx]=sel;if(vn!=null)data.vn[nx]=vn}}
+        cur=nx;list[i]=nx;p[0].value=list.filter(function(x){return x}).join(' ');
+        touch(p[0],p[2]);drawH();drawV();drawCount();
+      });
+      card.appendChild(line);card.appendChild(numq);card.appendChild(tip);card.appendChild(sigb);card.appendChild(hb);card.appendChild(ta);rev.appendChild(card);
+    });
+  });
+  drawCount();
+}
+function verbs(){return [[e1,'第一段'],[e2,'第二段']].map(function(p){return p[1]+'：'+(sents(p[0].value).map(function(s){if(data.vb[s]==null)return '（未點）';var w=toks(s),i=data.vb[s],k=w[i]?vkind(w,i)[0]:'';return w[i]+(k==='sg'||k==='pl'?(data.vn[s]==null?'（主詞沒選）':(data.vn[s]===1?'（一個':'（很多個')+(vmsg(w,i,data.vn[s])[0]==='no'?'✗）':'）')):(k==='bad'?'（點錯位置）':''))}).join('、')||'無')}).join('；')}
+/* 字數提醒：第一段 60、合計 130，各跳一次 */
+var nudge=document.getElementById('nudge'),nudgeT=document.getElementById('nudgeT'),nudgeB=document.getElementById('nudgeB'),nudgeGo=null;
+function openNudge(t,b,go){nudgeT.textContent=t;nudgeB.textContent=b;nudgeGo=go;nudge.classList.add('open')}
+nudgeB.addEventListener('click',function(){nudge.classList.remove('open');if(nudgeGo)nudgeGo()});
+function limits(){
+  if(data.covShown){nudge.classList.remove('open');document.getElementById('lim1').textContent='';document.getElementById('lim2').textContent='';return}
+  var n1=count(e1.value),n=n1+count(e2.value);
+  document.getElementById('lim1').textContent=n1>=60?'第一段夠了，寫完這句就換第二段':'';
+  document.getElementById('lim2').textContent=n>=130?'夠了，寫完這句就去檢查':'';
+  if(n1>=60&&!data.nd1&&!count(e2.value)){data.nd1=n1;save();openNudge('第一段 '+n1+' 字，夠了。把這句寫完，換第二段。','好，去第二段',function(){e2.focus();e2.scrollIntoView({block:'center'})})}
+  if(n>=130&&!data.nd2&&count(e2.value)){data.nd2=n;save();openNudge('合計 '+n+' 字，夠了。把這句寫完，就去檢查。','好，寫完這句就檢查',function(){e2.focus()})}
+}
+document.getElementById('covGo').addEventListener('click',function(){
+  var a=e1.value.trim(),b=e2.value.trim();
+  if(!a&&!b){covBox.textContent='先寫完再按。';return}
+  drawCover();data.covPress=(data.covPress||0)+1;
+  var now=Date.now();
+  if(data.first==null)data.first={miss:missing().join('、')||'無',fl:allHints().join('；')||'無',both:!!(a&&b)};
+  if(a&&data.d1==null){data.d1=a;data.wCov1=now}
+  if(b&&data.d2==null){data.d2=b;data.wCov2=now}
+  data.covShown=true;save();drawLive();limits();showRev();drawDiff();
+});
+function lcs(a,b){var m=a.length,n=b.length,p=[],i,j,c;for(j=0;j<=n;j++)p[j]=0;
+  for(i=1;i<=m;i++){c=[0];for(j=1;j<=n;j++)c[j]=a[i-1]===b[j-1]?p[j-1]+1:Math.max(p[j],c[j-1]);p=c}return p[n]}
+function diff1(d,cur){if(d==null)return null;var a=toks(d),b=toks(cur);return Math.max(a.length,b.length)-lcs(a,b)}
+function diffN(){var x=diff1(data.d1,e1.value),y=diff1(data.d2,e2.value);if(x==null&&y==null)return null;return (x||0)+(y||0)}
+function drawDiff(){var d=diffN(),m=document.getElementById('diffMsg');m.textContent=d==null?'':(d===0?'按下「寫完了」之後，你還沒有改任何字。':'按下「寫完了」之後，你改了 '+d+' 個字。')}
+var tabs=document.querySelectorAll('.dock .tabs button');
+tabs.forEach(function(b){
+  b.addEventListener('click',function(){
+    var id=b.getAttribute('data-p'),open=!document.getElementById(id).classList.contains('open');
+    document.querySelectorAll('.dock .pane').forEach(function(p){p.classList.remove('open')});
+    tabs.forEach(function(x){x.classList.remove('on')});
+    if(open){document.getElementById(id).classList.add('open');b.classList.add('on');
+      if(id==='p4'){data.peek=(data.peek||0)+1;save()}}
+  });
+});
+document.querySelectorAll('.show').forEach(function(b){
+  if(b.id||b.nextElementSibling==null||!b.nextElementSibling.classList.contains('ans'))return;
+  var label=b.textContent;
+  b.addEventListener('click',function(){var a=b.nextElementSibling,open=a.classList.toggle('open');b.textContent=open?'收起':label});
+});
+if(data.e1)e1.value=data.e1;
+if(data.e2)e2.value=data.e2;
+function drawLive(){
+  var n1=count(e1.value),n2=count(e2.value),n=n1+n2,mn=Math.floor((data.tw||0)/60000);
+  document.getElementById('wc1').textContent=n1;document.getElementById('wc2').textContent=n2;
+  live.textContent='第一段 '+n1+' ／ 第二段 '+n2+' ／ 合計 '+n+' 字'+(n>=120?' ✓ 夠了，收尾':'（要 120）')+(data.covShown?'':'｜已寫 '+mn+' 分'+(mn>=15?'，寫完這句就去檢查':''));live.style.color=n>=120?'#0e7a55':'';
+}
+drawLive();
+function touch(ta,k){
+  var now=Date.now();if(!data.wStart)data.wStart=now;if(!data['s'+k])data['s'+k]=now;
+  if(data.wLast&&now-data.wLast<60000){if(data.covShown)data.actRev=(data.actRev||0)+(now-data.wLast);else data['act'+k]=(data['act'+k]||0)+(now-data.wLast)}
+  if(data.wLast&&!data.covShown)data.tw=(data.tw||0)+Math.min(now-data.wLast,120000);
+  data.wLast=now;data['l'+k]=now;data['e'+k]=ta.value;save();drawLive();limits();drawDiff();
+}
+function track(ta,k){ta.addEventListener('input',function(){touch(ta,k);if(data.covShown){drawRev()}})}
+track(e1,1);track(e2,2);
+function showRev(){revWrap.style.display='block';document.querySelector('.dock').style.position='static';drawRev()}
+if(data.covShown){drawCover();showRev();drawDiff()}
+document.querySelectorAll('.check input').forEach(function(c){
+  var k=c.getAttribute('data-k');c.checked=!!data[k];
+  c.addEventListener('change',function(){data[k]=c.checked;save()});
+});
+
+/* 各部分使用時間：每次停頓最多算 2 分鐘 */
+data.tt=data.tt||{};var tickAt=Date.now();
+function tick(ev){var now=Date.now(),t=ev.target,s=t&&t.closest?t.closest('[data-sec]'):null;if(s){var k=s.getAttribute('data-sec');data.tt[k]=(data.tt[k]||0)+Math.min(now-tickAt,120000);save()}tickAt=now}
+document.addEventListener('click',tick,true);document.addEventListener('input',tick,true);
+
+var tr1=document.getElementById('tr1'),trAns=document.getElementById('trAns'),trMsg=document.getElementById('trMsg'),trGo=document.getElementById('trGo');
+if(data.tr1)tr1.value=data.tr1;
+function lockTr(){tr1.readOnly=true;tr1.style.background='#f3f1ec';trAns.style.display='block';trGo.style.display='none'}
+if(data.trFirst1!=null)lockTr();
+tr1.addEventListener('input',function(){if(data.trFirst1==null){if(!data.trStart)data.trStart=Date.now();data.trLast=Date.now();data.tr1=tr1.value;save()}});
+trGo.addEventListener('click',function(){
+  if(!tr1.value.trim()){trMsg.textContent='先寫一次再看解析，寫不完整也沒關係。';return}
+  data.trFirst1=tr1.value.trim();save();trMsg.textContent='';lockTr();
+});
+
+var trTime=document.getElementById('trTime');
+function drawTime(){var T=data.tt,m=Math.round(((T[1]||0)+(T[2]||0)+(T[3]||0))/60000);if(data.trFirst1!=null||data.trStart||!data.covShown)return;
+  trTime.textContent=m>=24?'前面已經用了約 '+m+' 分鐘，今天夠了。可以先交，這句不做也沒關係。':'和今天的作文同一份模擬考。前面用了約 '+m+' 分鐘。'}
+drawTime();document.addEventListener('click',drawTime);
+function ms(x){x=Math.round(x/1000);return Math.floor(x/60)+' 分 '+(x%60)+' 秒'}
+function output(){
+  var c1=e1.value.trim(),c2=e2.value.trim(),n1=count(c1),n2=count(c2);
+  var cov1=data.wCov1||data.wCov2;
+  var tm=!data.wStart?'未開始':('開始 '+new Date(data.wStart).toLocaleString('zh-TW',{hour12:false})+'；第一段連續打字約 '+ms(data.act1||0)+'、第二段約 '+ms(data.act2||0)+'（停頓超過 1 分鐘不計）；開始到第一次按「寫完了」'+(cov1?ms(cov1-data.wStart):'（未按）')+'；逐句檢查時修改約 '+ms(data.actRev||0)+'；到最後一次輸入 '+(data.wLast?ms(data.wLast-data.wStart):'0'));
+  var fd=FB.filter(function(o){return data.fb[o.k]}).length;
+  var T=data.tt,tot=(T[1]||0)+(T[2]||0)+(T[3]||0)+(T[4]||0),use='全課約 '+ms(tot)+'（訂正 '+ms(T[1]||0)+'、拆題 '+ms(T[2]||0)+'、寫作與檢查 '+ms(T[3]||0)+'、翻譯 '+ms(T[4]||0)+'；每次停頓最多算 2 分鐘）';
+  var dn=diffN(),nowMiss=missing(),nowFl=allHints(),sc=seenCount();
+  var cov=data.first==null?'未按「寫完了，逐句檢查」':('共按 '+(data.covPress||0)+' 次；第一次按時'+(data.first.both?'':'（當時只寫了一段）')+'系統沒找到：'+data.first.miss+'、系統提醒：'+data.first.fl+'；目前系統沒找到：'+(nowMiss.join('、')||'無')+'、系統提醒：'+(nowFl.join('；')||'無')+'（系統只認部分說法，提醒不一定對）');
+  var d1='';
+  if(data.d1!=null&&data.d1!==c1)d1+='\n\n【第一段｜第一次寫完時的版本（系統自動留存）】\n'+data.d1;
+  if(data.d2!=null&&data.d2!==c2)d1+='\n\n【第二段｜第一次寫完時的版本（系統自動留存）】\n'+data.d2;
+  var card='② 特別現象：'+(names(ADV,'adv')||'（未選）')+'\n③ 立場：'+(data.sta!=null?STA[data.sta][1]:'（未選）')+'\n④ 理由（中文）：'+((data.expZh||'').trim()||'（空白）');
+  var tp=['t1','t2','t3','t4'].filter(function(k){return data[k]}).length,bads=Object.keys(data.vbad||{}).length;
+  return 'Day29｜學生作答\n題目：111 模擬考｜高中生上課時數（兩段：圖表＋特別現象；是否贊成縮短＋理由）\n使用時間（系統記錄）：'+use+'\n\n【上一課訂正｜自己的五個句子】\n完成 '+fd+' / '+FB.length+'，點錯 '+data.fbMiss+' 次\n\n【我的卡】\n'+card+''+'\n\n【第一段英文】\n'+(c1||'（未作答）')+'\n\n【第二段英文】\n'+(c2||'（未作答）')+'\n\n字數：第一段 '+n1+'、第二段 '+n2+'、合計 '+(n1+n2)+'\n寫作時間（系統記錄）：'+tm+'\n寫作時點開「句子」：'+(data.peek||0)+' 次\n系統比對：'+cov+'\n字數提醒：第一段滿 60 '+(data.nd1?'有跳出':'沒有跳出')+'、合計滿 130 '+(data.nd2?'有跳出':'沒有跳出')+'\n逐句檢查：點完 '+sc[0]+' / '+sc[1]+' 句（'+verbs()+'）；檢查時跳出「對不上」'+bads+' 句\n檢查後更動（系統比對）：'+(dn==null?'無法比對':dn+' 個字')+d1+'\n\n【翻譯一句｜首答（未看解析）】\n'+(data.trFirst1||(tr1.value.trim()?tr1.value.trim()+'（未按看解析）':'（未作答）'))+'\n翻譯時間（第一個字到最後一個字）：'+(data.trStart?ms(data.trLast-data.trStart):'0')+'\n自評寫對的部分：'+(data.trFirst1!=null?tp+' / 4':'（未對照）');
+}
+window.__day29out=output;
+var msg=document.getElementById('msg');
+function fallback(v){var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+function copyText(v){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(v).then(function(){return true},function(){return fallback(v)})}
+  return Promise.resolve(fallback(v));
+}
+document.getElementById('copy').addEventListener('click',function(){
+  copyText(output()).then(function(ok){msg.textContent=ok?'已複製，請貼到 LINE 傳給老師。'+(data.covShown&&todo().length?'（還有'+todo().join('、')+'沒點完，可以點完再複製一次。）':''):'無法自動複製，請改用匯出 TXT 或手動選取。'});
+});
+document.getElementById('export').addEventListener('click',function(){
+  var blob=new Blob(['\ufeff'+output()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='Day29_我的作答.txt';document.body.appendChild(a);a.click();a.remove();
+  msg.textContent='已匯出 Day29_我的作答.txt。';
+});
+})();
+</script>
+</body>
+</html>
